@@ -1,12 +1,14 @@
 """
-Trading-date fraction experiment: schedule generator, manifest and checks.
+Trading-date fraction experiment: schedule generator, manifest and checks, and the
+evaluation path (step 3).
 
 Protocol (prespecified, authoritative):
 /home/main/Dropbox/phd/ResearchFinRL/paper/docs/experiments/trading_date_fraction_protocol.md
 (Section 4 "Random schedules", Section 5 check A4).
 
-This module holds the step-2 code (random schedules and the schedule manifest).
-The step-4 analysis code (contrast curves, block aggregation, theta and b, Holm
+This module holds the step-2 code (random schedules and the schedule manifest) and the
+step-3 evaluation path (`load_policy`, `evaluate_schedule`: one rollout, both valuations of
+protocol Section 3a). The step-4 analysis code (contrast curves, block aggregation, theta and b, Holm
 families, summary tables) will be added to this same module, so keep it free of
 notebook state and of any dependency on trained models.
 
@@ -23,8 +25,14 @@ Specification (fixed):
 """
 from __future__ import annotations
 
+import contextlib
 import hashlib
+import io
 import math
+import pickle
+import time
+import warnings
+from dataclasses import dataclass
 from fractions import Fraction
 from itertools import combinations
 from pathlib import Path
@@ -242,3 +250,235 @@ def schedule_gap_stats(manifest: pd.DataFrame, eligible_by_window: dict[str, lis
                          'label': label, 'n': n, 'first_gap': idx[0],
                          'mean_gap': (idx[-1] - idx[0]) / (n - 1) if n > 1 else float('nan')})
     return pd.DataFrame(rows)
+
+
+# ---------------------------------------------------------------------------
+# Step 3: evaluation path (protocol Sections 3, 3a and 4)
+# ---------------------------------------------------------------------------
+# One rollout = one policy on one schedule, evaluated under BOTH valuations of protocol
+# Section 3a from the same environment run:
+#   * legacy    : reconstruct_daily_curve on FinRL's own (aliased) env.state_memory, the
+#                 convention of the existing exports that came from run_prediction_vecnorm_reconstructed;
+#   * corrected : reconstruct_daily_curve_corrected on a copy of env.state taken after every
+#                 step (entry k = position after the trade on d_k).
+# The loop replicates utils.common.run_prediction_vecnorm_reconstructed exactly (same
+# df preparation, same env kwargs, VecNormalize with training=False and norm_reward=False,
+# deterministic predict, the same n_steps iterations); the only additions are the
+# per-step state copies and a model/VecNormalize load that is done once per policy.
+
+MONEY_RTOL = 1e-6          # corrected curve vs FinRL's asset_memory on selected dates
+RETURN_RTOL = 1e-9         # legacy vs corrected final value (Return%)
+
+
+@dataclass
+class LoadedPolicy:
+    """A saved SB3 model plus the bytes of its VecNormalize statistics.
+
+    The VecNormalize pickle is read once; every rollout un-pickles a fresh copy from the
+    bytes and attaches it to a new environment (exactly what VecNormalize.load does), so no
+    normalisation state can leak between rollouts."""
+    model: object
+    vecnorm_bytes: bytes
+    indicators: list
+    name: str = ''
+
+
+def load_policy(model_path, vecnorm_path, algo_cls, indicators, device='cpu', name='') -> LoadedPolicy:
+    """Load an SB3 model and its VecNormalize statistics once (protocol Section 4: a faster
+    helper that loads each model once is allowed if it gives identical results)."""
+    model = algo_cls.load(str(model_path), device=device)
+    vecnorm_bytes = Path(vecnorm_path).read_bytes()
+    return LoadedPolicy(model=model, vecnorm_bytes=vecnorm_bytes, indicators=list(indicators),
+                        name=name or Path(str(model_path)).name)
+
+
+def _env_kwargs_quiet(df, indicators) -> dict:
+    """utils.common.make_env_kwargs without its print()."""
+    from utils.common import make_env_kwargs
+    with contextlib.redirect_stdout(io.StringIO()):
+        return make_env_kwargs(df, indicators)
+
+
+def select_schedule_rows(daily_df: pd.DataFrame, schedule_dates, stock_dim: int | None = None) -> pd.DataFrame:
+    """Rows of the daily test dataframe on the schedule's dates (all tickers); checks that the
+    selection contains exactly the schedule's dates, each with a full ticker panel."""
+    wanted = {str(d) for d in schedule_dates}
+    sparse = daily_df[daily_df['date'].astype(str).isin(wanted)].copy()
+    found = set(sparse['date'].astype(str).unique())
+    if found != wanted:
+        raise ValueError(f'{len(wanted - found)} schedule dates are missing from the daily dataframe '
+                         f'and {len(found - wanted)} are unexpected')
+    if stock_dim is not None:
+        counts = sparse.groupby('date')['tic'].nunique()
+        if not (counts == stock_dim).all():
+            raise ValueError('some schedule dates do not have a full ticker panel')
+    return sparse
+
+
+def _rollout(policy: LoadedPolicy, sparse_df: pd.DataFrame) -> dict:
+    """Replicates run_prediction_vecnorm_reconstructed's environment loop and, in addition,
+    copies env.state after every non-terminal step.
+
+    DummyVecEnv resets the environment on the terminal step (which clears asset_memory,
+    date_memory and actions_memory), so everything is captured at i == n_steps - 2, before
+    that step; the snapshots are taken for steps 0 .. n_steps-2 only."""
+    import torch
+    from stable_baselines3.common.vec_env import VecNormalize
+    from finrl.meta.env_stock_trading.env_stocktrading import StockTradingEnv
+
+    env_kwargs = _env_kwargs_quiet(sparse_df, policy.indicators)
+    df_eval = sparse_df.copy().sort_values(['date', 'tic'], ignore_index=True)
+    df_eval['day'] = df_eval['date'].factorize()[0]
+    df_indexed = df_eval.set_index('day')
+
+    plain_env = StockTradingEnv(df=df_indexed, **env_kwargs)
+    test_venv, _ = plain_env.get_sb_env()
+    assert test_venv.envs[0] is plain_env
+    vecnorm = pickle.loads(policy.vecnorm_bytes)
+    vecnorm.set_venv(test_venv)
+    vecnorm.training = False
+    vecnorm.norm_reward = False
+
+    n_steps = len(plain_env.df.index.unique())
+    if n_steps < 2:
+        raise ValueError('a schedule needs at least two dates (n dates give n-1 decisions)')
+    obs = vecnorm.reset()
+    snapshots = []
+    captured = None
+    with torch.no_grad():
+        for i in range(n_steps):
+            action, _ = policy.model.predict(obs, deterministic=True)
+            obs, _, _, _ = vecnorm.step(action)
+            if i <= n_steps - 2:
+                snapshots.append(np.array(plain_env.state, dtype=float))
+            if i == n_steps - 2:
+                captured = {
+                    'date_memory': list(plain_env.date_memory),
+                    'state_memory': list(plain_env.state_memory),      # FinRL's aliased entries
+                    'asset_memory': [float(v) for v in plain_env.asset_memory],
+                    'actions_memory': [np.array(a) for a in plain_env.actions_memory],
+                }
+    captured['snapshots'] = snapshots
+    captured['env_kwargs'] = env_kwargs
+    captured['n_steps'] = n_steps
+    return captured
+
+
+def curve_metrics(curve: pd.Series) -> dict:
+    """Return%, Sharpe, MaxDD% of a daily equity curve (utils.tables.compute_metrics).
+    Protocol Section 3: a curve with zero volatility (an all-cash run) keeps its return and
+    gets Sharpe = NaN."""
+    from utils.tables import compute_metrics
+    with warnings.catch_warnings(), np.errstate(all='ignore'):
+        warnings.simplefilter('ignore')
+        m = compute_metrics(curve)
+    daily_ret = curve.pct_change().dropna()
+    sharpe = float(m['Sharpe'])
+    if not (daily_ret.std() > 0):
+        sharpe = float('nan')
+    return {'Return%': float(m['Return%']), 'Sharpe': sharpe, 'MaxDD%': float(m['MaxDD%'])}
+
+
+def count_trades(holdings_levels: np.ndarray) -> int:
+    """Ticker-level trades: every change in a ticker's holdings along the rows of
+    `holdings_levels` (first row = the holdings BEFORE the first trade, normally zeros).
+    This is utils.tables.compute_trade_stats(...)['total_trades'], the rule of all existing exports."""
+    from utils.tables import compute_trade_stats
+    return int(compute_trade_stats(pd.DataFrame(np.asarray(holdings_levels, dtype=float)))['total_trades'])
+
+
+def evaluate_schedule(policy: LoadedPolicy, daily_df: pd.DataFrame, schedule_dates,
+                      full_price_wide: pd.DataFrame, full_dates, keep_raw: bool = False) -> dict:
+    """One rollout of `policy` on `schedule_dates` (rows taken from `daily_df`), both valuations.
+
+    Parameters
+    ----------
+    policy          : LoadedPolicy (indicator columns in policy.indicators).
+    daily_df        : daily test dataframe of the window (the mvx2 / bollx data); restricted here to the
+                      schedule's dates (protocol step 1, section 6b: crossover-date rows equal daily rows).
+    schedule_dates  : the dates on which the policy may act (n dates give n-1 decisions).
+    full_price_wide : (date x ticker) close prices of the full daily calendar (build_full_price_wide).
+    full_dates      : that calendar's DatetimeIndex.
+
+    Returns a dict with keys n_dates, n_decisions, all_cash, 'legacy' and 'corrected'; each of the last
+    two holds Return%, Sharpe, MaxDD%, trades, invested_fraction (mean over the daily calendar, as a
+    fraction in [0, 1]). With keep_raw=True also 'raw' (curves, FinRL memories, snapshots).
+
+    Assertions: the corrected curve equals FinRL's asset_memory on every selected date (relative
+    tolerance MONEY_RTOL), and legacy and corrected give the same final account value (so the same Return%).
+    """
+    from utils.common import (reconstruct_daily_curve, reconstruct_daily_curve_corrected,
+                              legacy_invested_fraction_series)
+
+    full_dates = pd.DatetimeIndex(full_dates)
+    stock_dim = full_price_wide.shape[1]
+    sparse_df = select_schedule_rows(daily_df, schedule_dates, stock_dim=stock_dim)
+    r = _rollout(policy, sparse_df)
+    date_mem, aliased, snaps = r['date_memory'], r['state_memory'], r['snapshots']
+    initial = r['env_kwargs']['initial_amount']
+    n_dates = len(date_mem)
+    assert n_dates == r['n_steps'] == len(set(str(d) for d in schedule_dates))
+    assert len(snaps) == len(aliased) == n_dates - 1
+
+    # ---- legacy valuation: FinRL's aliased state_memory, existing sparse-path conventions ----
+    legacy_curve = reconstruct_daily_curve(date_mem, aliased, stock_dim, initial, full_price_wide, full_dates)
+    assert legacy_curve.index.min() == full_dates.min() and legacy_curve.index.max() == full_dates.max()
+    legacy_inv = float(legacy_invested_fraction_series(date_mem, aliased, stock_dim, initial,
+                                                       full_price_wide, full_dates).mean())
+    legacy_holdings = np.vstack([np.zeros(stock_dim)] +
+                                [np.asarray(s, dtype=float)[1 + stock_dim:1 + 2 * stock_dim] for s in aliased])
+    legacy = {**curve_metrics(legacy_curve), 'trades': count_trades(legacy_holdings), 'invested_fraction': legacy_inv}
+
+    # ---- corrected valuation: per-step snapshots ----
+    corr = reconstruct_daily_curve_corrected(date_mem, snaps, stock_dim, initial, full_price_wide, full_dates)
+    corr_curve = corr['total_value']
+    snap_holdings = np.vstack([np.zeros(stock_dim)] +
+                              [s[1 + stock_dim:1 + 2 * stock_dim] for s in snaps])
+    corrected = {**curve_metrics(corr_curve), 'trades': count_trades(snap_holdings),
+                 'invested_fraction': float(corr['invested_fraction'].mean())}
+
+    # ---- assertions (protocol Section 5, B) ----
+    selected_ts = pd.to_datetime(date_mem)
+    np.testing.assert_allclose(corr_curve.loc[selected_ts].values, np.asarray(r['asset_memory']),
+                               rtol=MONEY_RTOL, atol=0.0,
+                               err_msg='corrected curve differs from FinRL asset_memory on selected dates')
+    np.testing.assert_allclose(legacy_curve.iloc[-1], corr_curve.iloc[-1], rtol=RETURN_RTOL, atol=0.0,
+                               err_msg='legacy and corrected final account value differ')
+    np.testing.assert_allclose(legacy_curve.iloc[0], corr_curve.iloc[0], rtol=0.0, atol=0.0)
+
+    out = {'n_dates': n_dates, 'n_decisions': n_dates - 1,
+           'all_cash': bool(not np.any(snap_holdings != 0)),
+           'legacy': legacy, 'corrected': corrected}
+    if keep_raw:
+        out['raw'] = {'legacy_curve': legacy_curve, 'corrected_frame': corr, 'date_memory': date_mem,
+                      'state_memory': aliased, 'snapshots': snaps, 'asset_memory': r['asset_memory'],
+                      'actions_memory': r['actions_memory'], 'legacy_holdings': legacy_holdings,
+                      'corrected_holdings': snap_holdings, 'initial_amount': initial}
+    return out
+
+
+def evaluate_many(policy: LoadedPolicy, daily_df: pd.DataFrame, schedules: dict,
+                  full_price_wide: pd.DataFrame, full_dates) -> dict:
+    """Evaluate one loaded policy on many schedules {label: dates}. Returns {label: (result, seconds)}."""
+    out = {}
+    for label, dates in schedules.items():
+        t0 = time.perf_counter()
+        res = evaluate_schedule(policy, daily_df, dates, full_price_wide, full_dates)
+        out[label] = (res, time.perf_counter() - t0)
+    return out
+
+
+def timing_task(task: dict) -> dict:
+    """Process-pool worker used for the runtime estimate: load one checkpoint, evaluate it on the given
+    schedules, return timings only (no metric values). `task` holds model_path, vecnorm_path, algo,
+    indicators, daily_df, full_price_wide, full_dates and schedules {label: dates}."""
+    import torch
+    torch.set_num_threads(1)
+    from stable_baselines3 import A2C, PPO, SAC
+    algo_cls = {'a2c': A2C, 'ppo': PPO, 'sac': SAC}[task['algo']]
+    t0 = time.perf_counter()
+    policy = load_policy(task['model_path'], task['vecnorm_path'], algo_cls, task['indicators'])
+    load_s = time.perf_counter() - t0
+    res = evaluate_many(policy, task['daily_df'], task['schedules'], task['full_price_wide'], task['full_dates'])
+    return {'name': task.get('name', ''), 'algo': task['algo'], 'load_s': load_s,
+            'rollout_s': {label: sec for label, (_, sec) in res.items()}}
