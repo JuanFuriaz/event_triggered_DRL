@@ -62,13 +62,14 @@ def compute_metrics(
         Annual risk-free rate (default 2%).
     baselines : dict, optional
         Reference equity curves, e.g. {"DJIA": Series, "MVO": Series, "all": Series}.
-        Each gets a Corr_<key> column via Pearson on overlapping daily returns.
+        Each gets a Corr_<key> column (Pearson) and a Beta_<key> column (cov/var of
+        daily returns against that baseline) on overlapping daily returns.
 
     Returns
     -------
     dict with keys:
         Return%, CAGR, Sharpe, Sortino, Calmar, MaxDD%, Volatility%,
-        [Corr_<key>] for each baseline provided.
+        [Corr_<key>, Beta_<key>] for each baseline provided.
     """
     ec = equity_curve.dropna()
     nan_keys = ["Return%", "CAGR", "Sharpe", "Sortino", "Calmar", "MaxDD%", "Volatility%"]
@@ -129,6 +130,7 @@ def compute_metrics(
         for bname, bec in baselines.items():
             if bec is None:
                 result[f"Corr_{bname}"] = np.nan
+                result[f"Beta_{bname}"] = np.nan
                 continue
             bec_s = bec.iloc[:, 0] if isinstance(bec, pd.DataFrame) else bec
             bec_s = bec_s.copy()
@@ -140,8 +142,14 @@ def compute_metrics(
             combined = pd.concat([strat_ret, b_ret], axis=1, join="inner")
             if len(combined) < 5:
                 result[f"Corr_{bname}"] = np.nan
+                result[f"Beta_{bname}"] = np.nan
             else:
                 result[f"Corr_{bname}"] = round(float(combined.corr().iloc[0, 1]), 3)
+                bench_var = combined["bsln"].var()
+                result[f"Beta_{bname}"] = (
+                    round(float(combined.cov().iloc[0, 1] / bench_var), 3)
+                    if bench_var > 0 else np.nan
+                )
 
     return result
 

@@ -248,6 +248,70 @@ def actions_to_positions(df_actions):
     return pd.concat([opening, positions])
 
 
+def compute_exposure_and_cost(positions_df, full_price_wide, full_dates, total_value,
+                               cost_pct=0.001):
+    """
+    Reconstruct mean daily invested fraction and total transaction cost from a
+    holdings-levels frame (as cached in actions_store / produced by
+    run_prediction_vecnorm_reconstructed or actions_to_positions). Works for both
+    sparse (filtered-schedule) and dense (daily) positions_df: both carry a synthetic
+    all-zero opening row one step before the first real trade date, which anchors
+    diff()/ffill() but is not itself a priced calendar date, so it is excluded from
+    the cost sum explicitly rather than risking a stray NaN price from reindex().
+
+    Parameters
+    ----------
+    positions_df : pd.DataFrame
+        Index=dates (opening row + real trade dates), columns=tickers, values=shares held.
+    full_price_wide : pd.DataFrame
+        (date x ticker) close-price panel, DatetimeIndex, covering full_dates.
+    full_dates : pd.DatetimeIndex
+        The full daily calendar to mark exposure against.
+    total_value : pd.Series
+        Daily total account value (cash + holdings), date-indexed -- pass the same
+        curve already cached in `results` for this seed, so the invested-fraction
+        denominator stays consistent with the reported performance numbers.
+    cost_pct : float
+        Per-side transaction cost fraction (0.001 matches buy_cost_pct/sell_cost_pct
+        in make_env_kwargs).
+
+    Returns
+    -------
+    mean_invested_fraction : float
+        Time-average of (holdings value / total value) over full_dates.
+    total_cost : float
+        Dollar transaction cost summed over all real trade dates and tickers.
+    """
+    idx = full_dates.sort_values()
+    tickers = list(positions_df.columns)
+
+    # The daily (unfiltered) code path's positions_df inherits FinRL's raw string
+    # date_memory and is never parsed to Timestamp upstream (actions_to_positions /
+    # save_action_memory), unlike the reconstructed/filtered path's pd.Timestamp
+    # index -- reindexing a string-object index against a Timestamp idx silently
+    # returns all-NaN instead of raising, so normalize explicitly rather than rely
+    # on reindex()'s one-directional string/Timestamp coercion.
+    positions_df = positions_df.copy()
+    positions_df.index = pd.to_datetime(positions_df.index)
+
+    holdings_daily = positions_df.reindex(idx).ffill().fillna(0.0)
+    invested_value = (holdings_daily * full_price_wide.loc[idx, tickers]).sum(axis=1)
+
+    tv = total_value.copy()
+    tv.index = pd.to_datetime(tv.index)
+    tv = tv.reindex(idx).ffill()
+    invested_fraction = (invested_value / tv).clip(lower=0.0, upper=1.0)
+
+    real = positions_df.iloc[1:]  # drop the synthetic zero-holdings opening row
+    delta = real.diff()
+    delta.iloc[0] = real.iloc[0]  # first real trade = first holdings - zero (opening)
+    trade_prices = full_price_wide.reindex(real.index)[tickers]
+    assert not trade_prices.isna().any().any(), "Trade date missing from price panel."
+    total_cost = float((trade_prices * delta.abs()).sum(axis=1).sum() * cost_pct)
+
+    return float(invested_fraction.mean()), total_cost
+
+
 def read_csv(path):
     """Load CSV and set index correctly"""
     df = pd.read_csv(path)
