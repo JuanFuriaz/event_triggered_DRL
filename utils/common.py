@@ -162,6 +162,149 @@ def reconstruct_daily_curve(date_memory, state_memory, stock_dim, initial_amount
     return values
 
 
+def _decision_alignment(date_memory, state_memory, stock_dim, full_dates):
+    """
+    Shared helper for the corrected valuation (protocol Section 3a).
+
+    Required input layout. With n selected dates d_0 .. d_{n-1}, StockTradingEnv.step()
+    trades at the close of d_k, then advances to d_{k+1}. date_memory = [d_0, ..., d_{n-1}]
+    (n entries) and state_memory[k] (k = 0 .. n-2, n-1 entries) must be the SNAPSHOT of
+    the state right after the trade on d_k: cash and holdings after that trade (the price
+    block is ignored here; prices come from the full daily panel). The last selected date
+    is terminal: no trade, so there are n-1 decisions.
+
+    WARNING: FinRL's own env.state_memory attribute is NOT such a snapshot. step() appends
+    a reference to self.state, and the next step() mutates that same list in place (cash and
+    holdings of the next trade), so after the rollout env.state_memory[j] holds the
+    position AFTER THE TRADE ON d_{j+1} (j <= n-3) and only the last entry is
+    post-trade d_{n-2}; the post-trade position of d_0 is not stored at all. A corrected
+    rollout must copy env.state after every step (see tests/test_valuation.py).
+
+    Returns (idx, k_of_day, cash, holdings) where, for the sorted calendar idx,
+    k_of_day[i] is the index k of the decision whose post-trade position is held on
+    calendar date idx[i] (-1 = no decision yet, starting cash), and cash[k] / holdings[k]
+    are that decision's post-trade cash and share vector.
+
+    Rule: position k is held on every date t with d_k < t <= d_{k+1}; the position after
+    the LAST decision (k = n-2) is held on every date after d_{n-2} to the end of the
+    calendar. Dates <= d_0 carry the starting cash (k = -1).
+    """
+    idx = pd.DatetimeIndex(full_dates).sort_values()
+    n_dec = len(state_memory)
+    if len(date_memory) != n_dec + 1:
+        raise ValueError(
+            f"date_memory must have one more entry than state_memory "
+            f"({len(date_memory)} vs {n_dec})."
+        )
+    if n_dec == 0:  # a single selected date: no decision, the account stays in cash
+        return idx, np.full(len(idx), -1), np.zeros(0), np.zeros((0, stock_dim))
+    states = np.asarray([np.asarray(s, dtype=float) for s in state_memory])
+    cash = states[:, 0]
+    holdings = states[:, 1 + stock_dim: 1 + 2 * stock_dim]
+    decision_dates = pd.DatetimeIndex(pd.to_datetime(list(date_memory[:-1])))
+    # number of decision dates strictly before t, minus one = latest decision k with d_k < t
+    k_of_day = np.searchsorted(decision_dates.values, idx.values, side="left") - 1
+    return idx, k_of_day, cash, holdings
+
+
+def reconstruct_daily_curve_corrected(date_memory, state_memory, stock_dim, initial_amount,
+                                      full_price_wide, full_dates):
+    """
+    Corrected daily valuation of a sparse (selected-dates) rollout; protocol Section 3a
+    (docs/experiments/trading_date_fraction_protocol.md). Same inputs and state layout as
+    reconstruct_daily_curve (state = [cash, prices(stock_dim), holdings(stock_dim),
+    indicators...]); the legacy function is left unchanged so existing exports can still
+    be reproduced.
+
+    state_memory must hold post-trade SNAPSHOTS (state_memory[k] = cash and holdings right
+    after the trade on d_k); FinRL's env.state_memory attribute is aliased and does not
+    have this layout (see _decision_alignment and tests/test_valuation.py).
+
+    Timing convention. FinRL trades at the close of the selected date d_k. The cash and
+    holdings after that trade therefore apply to every calendar date t with
+    d_k < t <= d_{k+1}. Dates up to and including the first selected date d_0 carry the
+    starting cash. The position after the last decision d_{n-2} applies to every date
+    after d_{n-2}, up to the end of the calendar (the last selected date d_{n-1} only
+    ends the episode, without a trade). The legacy function instead gives the position
+    after d_k to [d_{k+1}, d_{k+2}), so days strictly between selected dates are valued
+    with the previous position IF it is fed snapshots. The existing pipeline feeds it
+    FinRL's aliased env.state_memory instead (entry j = position after the trade on
+    d_{j+1}), which makes the legacy curve correct between selected dates except on the
+    first interval [d_0, d_1), valued as starting cash although the d_0 trade is already
+    held, and puts post-trade (cost-deducted) values on selected dates.
+
+    On selected dates this corrected curve equals FinRL's own asset_memory (pre-trade
+    value at the close), the convention of the existing daily exports. The first and
+    last values, and therefore Return%, agree with the legacy curve.
+
+    Returns
+    -------
+    pd.DataFrame indexed by the full daily calendar (sorted) with columns
+    total_value (cash + holdings * close), holdings_value (holdings * close) and
+    invested_fraction (holdings_value / total_value, clipped to [0, 1]).
+    """
+    idx, k_of_day, cash, holdings = _decision_alignment(
+        date_memory, state_memory, stock_dim, full_dates
+    )
+    n_tickers = full_price_wide.shape[1]
+    if n_tickers != stock_dim:
+        raise ValueError(f"full_price_wide has {n_tickers} tickers, stock_dim={stock_dim}.")
+    prices = full_price_wide.loc[idx].values
+
+    day_cash = np.full(len(idx), float(initial_amount))
+    day_holdings = np.zeros((len(idx), stock_dim))
+    held = k_of_day >= 0
+    if held.any():
+        day_cash[held] = cash[k_of_day[held]]
+        day_holdings[held] = holdings[k_of_day[held]]
+
+    holdings_value = (prices * day_holdings).sum(axis=1)
+    total_value = day_cash + holdings_value
+    invested_fraction = np.clip(holdings_value / total_value, 0.0, 1.0)
+    return pd.DataFrame(
+        {
+            "total_value": total_value,
+            "holdings_value": holdings_value,
+            "invested_fraction": invested_fraction,
+        },
+        index=idx,
+    )
+
+
+def legacy_invested_fraction_series(date_memory, state_memory, stock_dim, initial_amount,
+                                    full_price_wide, full_dates):
+    """
+    Daily invested fraction under the LEGACY valuation (reconstruct_daily_curve), so it
+    can be compared with the corrected one (protocol Section 3a). Legacy alignment: the
+    holdings in state_memory[k] are held on [d_{k+1}, d_{k+2}), the last one through the
+    end of the calendar; before d_1 the account is cash (fraction 0). Feed it the same
+    state_memory the existing pipeline used (FinRL's aliased env.state_memory) to
+    reproduce the existing exposure exports.
+    Total value is the legacy curve from reconstruct_daily_curve, and the fraction is
+    clipped to [0, 1] exactly as compute_exposure_and_cost does, so
+    legacy_invested_fraction_series(...).mean() equals the invested fraction that
+    compute_exposure_and_cost returns for the matching legacy positions frame.
+
+    Returns a pd.Series indexed by the sorted full daily calendar.
+    """
+    idx = pd.DatetimeIndex(full_dates).sort_values()
+    total_value = reconstruct_daily_curve(
+        date_memory, state_memory, stock_dim, initial_amount, full_price_wide, idx
+    )
+    # position index per day under the legacy rule: latest k with d_{k+1} <= t, -1 before d_1
+    legacy_dates = pd.DatetimeIndex(pd.to_datetime(list(date_memory[1:])))
+    k_of_day = np.searchsorted(legacy_dates.values, idx.values, side="right") - 1
+    holdings_value = np.zeros(len(idx))
+    held = k_of_day >= 0
+    if held.any():
+        states = np.asarray([np.asarray(s, dtype=float) for s in state_memory])
+        holdings = states[:, 1 + stock_dim: 1 + 2 * stock_dim]
+        prices = full_price_wide.loc[idx].values
+        holdings_value[held] = (prices[held] * holdings[k_of_day[held]]).sum(axis=1)
+    fraction = pd.Series(holdings_value, index=idx) / total_value
+    return fraction.clip(lower=0.0, upper=1.0)
+
+
 def run_prediction_vecnorm_reconstructed(model_path, vecnorm_path, algo_cls, sparse_df, indicators,
                                           full_price_wide, full_dates, device="cpu"):
     """
