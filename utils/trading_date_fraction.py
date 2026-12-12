@@ -9,8 +9,9 @@ Protocol (prespecified, authoritative):
 This module holds the step-2 code (random schedules and the schedule manifest) and the
 step-3 evaluation path (`load_policy`, `evaluate_schedule`: one rollout, both valuations of
 protocol Section 3a). The step-4 analysis code (contrast curves, block aggregation, theta and b, Holm
-families, summary tables) will be added to this same module, so keep it free of
-notebook state and of any dependency on trained models.
+families, summary tables, completeness check C1, Monte Carlo diagnostic C2) is the last section of this
+module ("Step 4: analysis"); it is pure pandas/numpy/scipy, free of notebook state and of any
+dependency on trained models, and runs on the runs table `tdf_runs.csv`.
 
 Specification (fixed):
   * families 'moving_average' and 'bollinger'; windows 'w1', 'w4', 'w3';
@@ -482,3 +483,405 @@ def timing_task(task: dict) -> dict:
     res = evaluate_many(policy, task['daily_df'], task['schedules'], task['full_price_wide'], task['full_dates'])
     return {'name': task.get('name', ''), 'algo': task['algo'], 'load_s': load_s,
             'rollout_s': {label: sec for label, (_, sec) in res.items()}}
+
+
+# =====================================================================================================
+# Step 4: analysis
+# =====================================================================================================
+# Protocol Sections 2, 3, 4 ("Aggregation", "Multiple testing"), 5C and 7. Pure pandas/numpy/scipy: input
+# is the runs table `tdf_runs.csv` (one row per rollout and valuation), output are the tables
+# `tdf_blocks.csv` and `tdf_summary.csv` plus the check-C1 report and the check-C2 diagnostic.
+# Only `valuation == 'corrected'` rows are analysed.
+#
+# Pipeline (each stage is a function and can be used alone):
+#   paired_differences  runs -> one row per paired run difference (question, contrast, label, draw, 5 metrics)
+#   block_values        mean over draws within (block, algo, label), then mean over the three algos
+#   block_statistics    per block: value at each label, level theta, trend b           -> `tdf_blocks`
+#   summarize           t intervals, pooled (15 blocks of a family) and per window, Holm -> `tdf_summary`
+#   monte_carlo_ratio   check C2
+#   analyse             all of the above on a runs table
+#
+# Column conventions of the output tables. `contrast` is the policy or contrast name (e.g. 'DC-DI').
+# `statistic` is 'level' (theta), 'trend' (b per 10 pp of fraction), 'crossover_point' (Q3), 'estimate'
+# (Q4), or 'at_<label>' (the block value at one fraction or label).
+from collections import OrderedDict
+
+from scipy import stats
+
+try:                                                  # package import (notebook, tests)
+    from .seed_paired_stats import holm
+except ImportError:                                   # module put on sys.path directly
+    from seed_paired_stats import holm
+
+ALGOS = ('a2c', 'ppo', 'sac')
+POLICIES = ('DI', 'DC', 'EC', 'RC')
+SCHEDULES = ('daily', 'crossover', 'random')
+VALUATIONS = ('corrected', 'legacy')
+RUN_COLUMNS = ('family', 'window', 'seed', 'algo', 'policy', 'schedule', 'label', 'fraction', 'n_dates',
+               'draw', 'valuation', 'all_cash', 'Return%', 'Sharpe', 'MaxDD%', 'trades', 'invested_fraction')
+# metric in the runs table -> (factor applied to every difference, reported unit)
+METRICS = OrderedDict([('Return%', (1.0, 'pp')), ('Sharpe', (1.0, 'Sharpe units')), ('MaxDD%', (1.0, 'pp')),
+                       ('trades', (1.0, 'trades')), ('invested_fraction', (100.0, 'pp'))])
+REDUCED = ('f10', 'f20', 'f40', 'f60', 'f80')
+CURVE = REDUCED + ('daily',)                          # the six points of every contrast curve
+CURVE_F = {'f10': 0.1, 'f20': 0.2, 'f40': 0.4, 'f60': 0.6, 'f80': 0.8, 'daily': 1.0}   # nominal, not n/N
+BLOCK = ['family', 'window', 'seed']
+PAIR_KEY = ['family', 'window', 'seed', 'algo']
+DEFAULT_OUT_DIR = Path('tables_mv2boll/trading_date_fraction/v1')
+BLOCK_COLUMNS = ('question', 'metric', 'family', 'contrast', 'window', 'seed', 'statistic', 'value',
+                 'n_pairs', 'n_dropped_pairs')
+SUMMARY_COLUMNS = ('question', 'metric', 'unit', 'family', 'contrast', 'statistic', 'scope', 'n_blocks',
+                   'estimate', 'ci_low', 'ci_high', 'p', 'p_holm', 'holm_family', 'holm_m', 'tested',
+                   'n_dropped_pairs')
+MC_COLUMNS = ('question', 'metric', 'family', 'contrast', 'label', 'n_blocks', 'mc_se', 'between_block_sd',
+              'ratio')
+
+
+def _spec(question, name, left, right, labels, ref=None, curve=True, tested=()):
+    """One contrast. At each label x the pair is (left policy @ x) - (right policy @ (ref or x)).
+    `curve`: the labels REDUCED + daily form a curve with a level and a trend. `tested`: the statistics that
+    enter Holm (pooled only)."""
+    return dict(question=question, name=name, left=left, right=right, labels=tuple(labels), ref=ref,
+                curve=curve, tested=tuple(tested))
+
+
+SPECS = ([_spec('Q1', 'DC-DI', 'DC', 'DI', CURVE + ('obs',), tested=('level', 'trend'))]
+         + [_spec('Q2', f'{p}@f-{p}@daily', p, p, CURVE, ref='daily',
+                  tested=('level', 'trend') if p in ('DI', 'DC') else ()) for p in POLICIES]
+         + [_spec('Q3', 'EC-RC', 'EC', 'RC', CURVE + ('crossover',),
+                  tested=('level', 'trend', 'crossover_point'))]
+         + [_spec('Q4', f'{p}@obs-{p}@crossover', p, p, ('obs',), ref='crossover', curve=False,
+                  tested=('estimate',)) for p in ('DI', 'DC')]
+         + [_spec('X', 'EC-DC', 'EC', 'DC', CURVE), _spec('X', 'RC-DC', 'RC', 'DC', CURVE)])
+
+
+def _stat_name(spec, label):
+    if label == 'crossover':
+        return 'crossover_point'
+    return f'at_{label}' if spec['curve'] else 'estimate'
+
+
+def _as_bool(series):
+    if series.dtype == object:
+        series = series.map({True: True, False: False, 'True': True, 'False': False})
+    return series.astype(bool)
+
+
+def _sorted(df, specs, columns):
+    """Stable, readable row order: spec order of the contrasts, then family, metric, statistic, scope."""
+    order = {'contrast': [sp['name'] for sp in specs], 'family': list(FAMILIES), 'metric': list(METRICS),
+             'statistic': ['level', 'trend', 'crossover_point', 'estimate'] + [f'at_{lab}' for lab in CURVE + ('obs',)],
+             'window': list(WINDOWS), 'scope': ['pooled'] + list(WINDOWS)}
+    def key(col):
+        return col.map({v: i for i, v in enumerate(order[col.name])}) if col.name in order else col
+    return df.sort_values(columns, key=key, kind='stable', ignore_index=True)
+
+
+# ---------------------------------------------------------------------------------------------- check C1
+def check_runs_complete(runs: pd.DataFrame, window: str) -> dict:
+    """Check C1 (protocol Section 5C) for one window, corrected valuation. Raises ValueError listing every
+    failure. Requires: 14,640 rows; unique key (family, window, seed, algo, policy, label, draw, valuation);
+    every expected key present and no other; no missing Return%, MaxDD%, trades, invested_fraction;
+    Sharpe NaN exactly where all_cash is True. Also checks that schedule matches label and that
+    invested_fraction lies in [0, 1]. Returns the report as a dict."""
+    missing_cols = [c for c in RUN_COLUMNS if c not in runs.columns]
+    if missing_cols:
+        raise ValueError(f'C1 {window}: runs table lacks columns {missing_cols}')
+    df = runs[(runs['window'] == window) & (runs['valuation'] == 'corrected')]
+    cells = [('daily', 0), ('crossover', 0)] + [(lab, d) for lab in LABELS for d in DRAWS]
+    expected = pd.MultiIndex.from_tuples(
+        [(f, window, s, a, p, lab, d) for f in FAMILIES for s in SEEDS for a in ALGOS for p in POLICIES
+         for lab, d in cells], names=['family', 'window', 'seed', 'algo', 'policy', 'label', 'draw'])
+    key = ['family', 'window', 'seed', 'algo', 'policy', 'label', 'draw']
+    got = pd.MultiIndex.from_frame(df[key])
+    all_cash = _as_bool(df['all_cash']).to_numpy()
+    sharpe_nan = df['Sharpe'].isna().to_numpy()
+    sched_ok = df['schedule'].eq(np.where(df['label'] == 'daily', 'daily',
+                                          np.where(df['label'] == 'crossover', 'crossover', 'random')))
+    required = ['Return%', 'MaxDD%', 'trades', 'invested_fraction']
+    report = dict(window=window, n_rows=len(df), n_expected=len(expected),
+                  n_duplicate_keys=int(got.duplicated().sum()),
+                  n_missing_keys=len(expected.difference(got)), n_unexpected_keys=len(got.difference(expected)),
+                  n_missing_values=int(df[required].isna().sum().sum()),
+                  n_sharpe_nan=int(sharpe_nan.sum()), n_all_cash=int(all_cash.sum()),
+                  n_sharpe_nan_without_all_cash=int((sharpe_nan & ~all_cash).sum()),
+                  n_all_cash_with_sharpe=int((all_cash & ~sharpe_nan).sum()),
+                  n_schedule_label_mismatch=int((~sched_ok).sum()),
+                  n_invested_outside_01=int(((df['invested_fraction'] < -1e-9)
+                                            | (df['invested_fraction'] > 1 + 1e-9)).sum()))
+    failures = [f'{k}={v}' for k, v in report.items()
+                if k in ('n_duplicate_keys', 'n_missing_keys', 'n_unexpected_keys', 'n_missing_values',
+                         'n_sharpe_nan_without_all_cash', 'n_all_cash_with_sharpe',
+                         'n_schedule_label_mismatch', 'n_invested_outside_01') and v]
+    if report['n_rows'] != report['n_expected']:
+        failures.insert(0, f"n_rows={report['n_rows']} (expected {report['n_expected']})")
+    if failures:
+        raise ValueError(f'C1 failed for window {window}: ' + '; '.join(failures))
+    return report
+
+
+# --------------------------------------------------------------------------------- paired differences
+def _cell(runs, policy, label):
+    d = runs[(runs['policy'] == policy) & (runs['label'] == label)]
+    if d.empty:
+        raise ValueError(f'No corrected runs for policy {policy} at label {label}')
+    return d[PAIR_KEY + ['draw'] + list(METRICS)]
+
+
+def paired_differences(runs: pd.DataFrame, specs=SPECS) -> pd.DataFrame:
+    """Run-level paired differences (left - right) for every contrast in `specs`, corrected valuation only.
+
+    Pairing key: family, window, seed, algo, plus the draw when both sides have draws; a single fixed run
+    (daily or crossover) is paired with every draw of the other side. Differences are multiplied by the
+    metric's scale (invested fraction in percentage points). A NaN Sharpe on either side gives a NaN
+    difference, which later stages drop and count; any other NaN raises."""
+    corrected = runs[runs['valuation'] == 'corrected']
+    frames = []
+    for spec in specs:
+        for label in spec['labels']:
+            left = _cell(corrected, spec['left'], label)
+            right = _cell(corrected, spec['right'], spec['ref'] or label)
+            left_draws, right_draws = left['draw'].max() > 0, right['draw'].max() > 0
+            if left_draws and right_draws:                         # draw-by-draw pairs
+                m = left.merge(right, on=PAIR_KEY + ['draw'], suffixes=('_l', '_r'), validate='one_to_one')
+                draw = m['draw']
+            else:                                                  # one fixed run paired with every draw
+                m = left.merge(right, on=PAIR_KEY, suffixes=('_l', '_r'),
+                               validate='many_to_one' if left_draws else
+                               ('one_to_many' if right_draws else 'one_to_one'))
+                draw = np.maximum(m['draw_l'], m['draw_r'])
+            if len(m) != max(len(left), len(right)):
+                raise ValueError(f"Unmatched pairs in {spec['name']} at {label}: {len(m)} of "
+                                 f'{len(left)} / {len(right)} runs')
+            out = m[PAIR_KEY].copy()
+            out['draw'] = draw
+            for metric, (scale, _) in METRICS.items():
+                out[metric] = (m[f'{metric}_l'] - m[f'{metric}_r']) * scale
+                if metric != 'Sharpe' and out[metric].isna().any():
+                    raise ValueError(f"NaN {metric} difference in {spec['name']} at {label}")
+            out.insert(0, 'label', label)
+            out.insert(0, 'contrast', spec['name'])
+            out.insert(0, 'question', spec['question'])
+            frames.append(out)
+    return pd.concat(frames, ignore_index=True)
+
+
+# --------------------------------------------------------------------------------- block aggregation
+def block_values(pairs: pd.DataFrame) -> pd.DataFrame:
+    """Mean over the valid draws within (block, algo, label), then mean over the algos with a valid value.
+    Long table: question, contrast, family, window, seed, label, metric, value (NaN if no valid pair),
+    n_pairs, n_dropped_pairs (NaN-difference pairs, Sharpe only)."""
+    metrics = list(METRICS)
+    keys = ['question', 'contrast', 'family', 'window', 'seed', 'label']
+    per_algo = pairs.groupby(keys + ['algo'], sort=False)[metrics].mean()          # draws first
+    value = per_algo.groupby(keys, sort=False).mean()                              # then algos
+    total = pairs.groupby(keys, sort=False).size()
+    valid = pairs.groupby(keys, sort=False)[metrics].count()
+    out = []
+    for metric in metrics:
+        out.append(pd.DataFrame({'metric': metric, 'value': value[metric], 'n_pairs': total,
+                                 'n_dropped_pairs': total - valid[metric]}).reset_index())
+    return pd.concat(out, ignore_index=True)
+
+
+def block_statistics(bv: pd.DataFrame, specs=SPECS) -> pd.DataFrame:
+    """Per block: the value at each label, and for curves the level theta (mean over the five reduced
+    fractions) and the trend b (OLS slope over the six nominal fractions, times 0.1 = per 10 pp). theta is
+    NaN if a reduced point is NaN; b is NaN if any of the six points is NaN. Returns BLOCK_COLUMNS."""
+    idx = ['family', 'window', 'seed', 'metric']
+    x = np.array([CURVE_F[lab] for lab in CURVE])
+    xc = x - x.mean()
+    frames = []
+    for spec in specs:
+        sub = bv[(bv['question'] == spec['question']) & (bv['contrast'] == spec['name'])]
+        if sub.empty:
+            raise ValueError(f"No block values for {spec['question']} {spec['name']}")
+        val = sub.pivot(index=idx, columns='label', values='value')
+        npair = sub.pivot(index=idx, columns='label', values='n_pairs')
+        ndrop = sub.pivot(index=idx, columns='label', values='n_dropped_pairs')
+
+        def add(statistic, values, labels):
+            frames.append(pd.DataFrame({'question': spec['question'], 'contrast': spec['name'],
+                                        'statistic': statistic, 'value': values,
+                                        'n_pairs': npair[list(labels)].sum(axis=1),
+                                        'n_dropped_pairs': ndrop[list(labels)].sum(axis=1)}).reset_index())
+        for label in spec['labels']:
+            add(_stat_name(spec, label), val[label], [label])
+        if spec['curve']:
+            absent = [lab for lab in CURVE if lab not in val.columns]
+            if absent:
+                raise ValueError(f"{spec['name']}: curve labels missing: {absent}")
+            y = val[list(CURVE)].to_numpy()
+            add('level', pd.Series(y[:, :5].mean(axis=1), index=val.index), REDUCED)
+            add('trend', pd.Series((xc * y).sum(axis=1) / (xc ** 2).sum() * 0.1, index=val.index), CURVE)
+    out = pd.concat(frames, ignore_index=True)[list(BLOCK_COLUMNS)]
+    return _sorted(out, specs, ['question', 'contrast', 'family', 'metric', 'statistic', 'window', 'seed'])
+
+
+# ---------------------------------------------------------------------------------------- inference
+def contrast(values) -> dict:
+    """Mean of the block values with a 95% Student-t interval and a two-sided p, as `contrast()` in
+    docs/analysis/feature_timing_returns.py (`ttest_1samp(values, 0)`, `confidence_interval()`).
+    NaN blocks are dropped (n_blocks counts the rest). With one block only the estimate is reported;
+    with zero variance the interval collapses to [estimate, estimate] and p is NaN (undefined)."""
+    v = np.asarray(values, dtype=float)
+    v = v[~np.isnan(v)]
+    out = dict(n_blocks=len(v), estimate=np.nan, ci_low=np.nan, ci_high=np.nan, p=np.nan)
+    if len(v) == 0:
+        return out
+    out['estimate'] = float(v.mean())
+    if len(v) < 2:
+        return out
+    if np.ptp(v) == 0:
+        out['ci_low'] = out['ci_high'] = out['estimate']
+        return out
+    test = stats.ttest_1samp(v, 0)
+    ci = test.confidence_interval()
+    out.update(ci_low=float(ci.low), ci_high=float(ci.high), p=float(test.pvalue))
+    return out
+
+
+def summarize(blocks: pd.DataFrame, specs=SPECS) -> pd.DataFrame:
+    """`tdf_summary`: one row per question, metric, family, contrast, statistic and scope (pooled = all
+    blocks of the family; w1/w4/w3 = that window's blocks). Holm (`seed_paired_stats.holm`) is applied to
+    the pooled tested rows only, separately per (question, metric); the rest are descriptive (tested False,
+    p_holm NaN). A NaN p is excluded from its Holm family (holm_m = number of p-values used) with a warning."""
+    tested = {(s['question'], s['name']): set(s['tested']) for s in specs}
+    windows = [w for w in WINDOWS if w in set(blocks['window'])]
+    rows = []
+    group_cols = ['question', 'metric', 'family', 'contrast', 'statistic']
+    for (question, metric, family, name, statistic), g in blocks.groupby(group_cols, sort=False):
+        for scope in ['pooled'] + windows:
+            sub = g if scope == 'pooled' else g[g['window'] == scope]
+            if sub.empty:
+                continue
+            rows.append(dict(question=question, metric=metric, unit=METRICS[metric][1], family=family,
+                             contrast=name, statistic=statistic, scope=scope, **contrast(sub['value']),
+                             tested=bool(scope == 'pooled' and statistic in tested[(question, name)]),
+                             n_dropped_pairs=int(sub['n_dropped_pairs'].sum())))
+    summary = pd.DataFrame(rows)
+    summary['p_holm'] = np.nan
+    summary['holm_family'] = pd.Series([None] * len(summary), dtype=object)
+    summary['holm_m'] = pd.array([pd.NA] * len(summary), dtype='Int64')
+    for (question, metric), g in summary[summary['tested']].groupby(['question', 'metric']):
+        usable = g[g['p'].notna()]
+        if len(usable) < len(g):
+            warnings.warn(f'Holm family {question}|{metric}: {len(g) - len(usable)} NaN p-value(s) excluded')
+        summary.loc[usable.index, 'p_holm'] = holm(usable['p'].to_numpy())
+        summary.loc[usable.index, 'holm_family'] = f'{question}|{metric}'
+        summary.loc[usable.index, 'holm_m'] = len(usable)
+    return _sorted(summary[list(SUMMARY_COLUMNS)], specs,
+                   ['question', 'contrast', 'family', 'metric', 'statistic', 'scope'])
+
+
+# ------------------------------------------------------------------------------------------ check C2
+def monte_carlo_ratio(pairs: pd.DataFrame, bv: pd.DataFrame | None = None) -> pd.DataFrame:
+    """Check C2 (diagnostic only). For each question, metric, family, contrast and label that has draws:
+    within each block the SD across draws of the algo-averaged difference, divided by sqrt(number of
+    draws), is the Monte Carlo standard error of the block value; `mc_se` is the root mean square of these
+    over blocks, `between_block_sd` the SD of the block values across blocks, `ratio` = mc_se / between."""
+    if bv is None:
+        bv = block_values(pairs)
+    drawn = pairs[pairs['draw'] > 0]
+    keys = ['question', 'contrast', 'family', 'window', 'seed', 'label']
+    per_draw = drawn.groupby(keys + ['draw'], sort=False)[list(METRICS)].mean()    # average over algos
+    se = per_draw.groupby(keys, sort=False).agg(['std', 'count'])
+    rows = []
+    for metric in METRICS:
+        s = (se[(metric, 'std')] / np.sqrt(se[(metric, 'count')])).rename('se').reset_index()
+        s['se2'] = s['se'] ** 2
+        mc = s.groupby(['question', 'contrast', 'family', 'label'], sort=False)['se2'].mean().pow(0.5)
+        b = bv[bv['metric'] == metric]
+        between = b.groupby(['question', 'contrast', 'family', 'label'], sort=False)['value'].agg(['std', 'count'])
+        d = pd.DataFrame({'mc_se': mc}).join(between.rename(columns={'std': 'between_block_sd',
+                                                                      'count': 'n_blocks'}))
+        d['ratio'] = d['mc_se'] / d['between_block_sd'].where(d['between_block_sd'] > 0)
+        d.insert(0, 'metric', metric)
+        rows.append(d.reset_index())
+    out = pd.concat(rows, ignore_index=True)
+    return out[list(MC_COLUMNS)]
+
+
+# --------------------------------------------------------------------------------------- driver, I/O
+def analyse(runs: pd.DataFrame, specs=SPECS, check: bool = True) -> dict:
+    """Run the whole analysis on a runs table. With `check`, check C1 must pass for every window present.
+    Returns dict(pairs, block_values, blocks, summary, monte_carlo, c1)."""
+    c1 = [check_runs_complete(runs, w) for w in WINDOWS if (runs['window'] == w).any()] if check else []
+    pairs = paired_differences(runs, specs)
+    bv = block_values(pairs)
+    blocks = block_statistics(bv, specs)
+    return dict(pairs=pairs, block_values=bv, blocks=blocks, summary=summarize(blocks, specs),
+                monte_carlo=monte_carlo_ratio(pairs, bv), c1=pd.DataFrame(c1))
+
+
+def write_tables(blocks, summary, monte_carlo=None, out_dir=DEFAULT_OUT_DIR) -> list:
+    """Write tdf_blocks.csv and tdf_summary.csv (and tdf_monte_carlo.csv if given) into `out_dir`."""
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    written = []
+    for name, frame in (('tdf_blocks.csv', blocks), ('tdf_summary.csv', summary),
+                        ('tdf_monte_carlo.csv', monte_carlo)):
+        if frame is not None:
+            frame.to_csv(out_dir / name, index=False, float_format='%.12g')
+            written.append(out_dir / name)
+    return written
+
+
+# ------------------------------------------------------------------------------------ synthetic data
+SYNTHETIC_N = {'w1': 213, 'w4': 251, 'w3': 250}
+SYNTHETIC_OBS = {('moving_average', 'w1'): 82, ('moving_average', 'w4'): 111, ('moving_average', 'w3'): 105,
+                 ('bollinger', 'w1'): 120, ('bollinger', 'w4'): 146, ('bollinger', 'w3'): 170}
+_BASE = {'Return%': 5.0, 'Sharpe': 0.5, 'MaxDD%': -10.0, 'trades': 100.0, 'invested_fraction': 0.5}
+_NOISE_SCALE = {'Return%': 1.0, 'Sharpe': 0.1, 'MaxDD%': 1.0, 'trades': 5.0, 'invested_fraction': 0.01}
+
+
+def synthetic_runs(effects=None, noise=1.0, rng_seed=0, shared_noise=None, legacy=False,
+                   windows=WINDOWS, families=FAMILIES, seeds=SEEDS, draws=DRAWS) -> pd.DataFrame:
+    """SYNTHETIC runs table (the `tdf_runs.csv` schema), complete for the given subsets (default: the full
+    3-window grid, 14,640 corrected rows per window). Every metric is a constant plus Gaussian noise
+    (`noise` times a per-metric scale) plus planted effects.
+    effects: {(policy, label): shift}; a float shifts Return%, a dict {metric: shift} shifts those metrics
+             (in the metric's own units, e.g. invested_fraction 0.01 = one percentage point).
+    shared_noise: None (independent per row), 'key' (identical for all policies at one family, window, seed,
+             algo, label, draw: cancels in same-label contrasts) or 'block' (identical for all rows of one
+             family, window, seed, algo: cancels in every contrast).
+    legacy: add a 'legacy' valuation copy with shifted Sharpe and trades (to prove it is ignored).
+    No run is all-cash. Not related to any real result."""
+    cells = [('daily', 'daily', 0), ('crossover', 'crossover', 0)] + [
+        (lab, 'random', d) for lab in LABELS for d in draws]
+    rows = [(f, w, s, a, p, sched, lab, d) for f in families for w in windows for s in seeds for a in ALGOS
+            for p in POLICIES for lab, sched, d in cells]
+    df = pd.DataFrame(rows, columns=['family', 'window', 'seed', 'algo', 'policy', 'schedule', 'label', 'draw'])
+    rng = np.random.default_rng(rng_seed)
+    n = len(df)
+    metrics = list(METRICS)
+    if shared_noise is None:
+        eps = rng.normal(size=(n, len(metrics)))
+    else:
+        cols = {'key': PAIR_KEY + ['label', 'draw'], 'block': PAIR_KEY}[shared_noise]
+        codes = df.groupby(cols, sort=False).ngroup().to_numpy()
+        eps = rng.normal(size=(codes.max() + 1, len(metrics)))[codes]
+    for j, metric in enumerate(metrics):
+        df[metric] = _BASE[metric] + noise * _NOISE_SCALE[metric] * eps[:, j]
+    for (policy, label), shift in (effects or {}).items():
+        shift = {'Return%': shift} if not isinstance(shift, dict) else shift
+        mask = (df['policy'] == policy) & (df['label'] == label)
+        for metric, value in shift.items():
+            df.loc[mask, metric] += value
+    df['invested_fraction'] = df['invested_fraction'].clip(0, 1)
+    N = df['window'].map(SYNTHETIC_N)
+    obs = pd.Series(list(zip(df['family'], df['window']))).map(SYNTHETIC_OBS)
+    df['n_dates'] = np.select(
+        [df['label'] == 'daily', df['label'] == 'crossover', df['label'] == 'obs'],
+        [N, obs, obs], default=np.floor(df['label'].map(
+            {k: float(v) for k, v in FRACTIONS.items()}).fillna(0) * N + 0.5)).astype(int)
+    df['fraction'] = df['n_dates'] / N
+    df['all_cash'] = False
+    df['valuation'] = 'corrected'
+    if legacy:
+        old = df.copy()
+        old['valuation'] = 'legacy'
+        old['Sharpe'] += 0.25
+        old['trades'] -= 1.0
+        df = pd.concat([df, old], ignore_index=True)
+    return df[list(RUN_COLUMNS)]
