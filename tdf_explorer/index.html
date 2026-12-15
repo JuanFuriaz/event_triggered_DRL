@@ -50,6 +50,8 @@
 
 <div class="tabs">
   <button class="tab active" data-tab="compare">Compare any two cells</button>
+  <button class="tab" data-tab="training">Training and trading frequency</button>
+  <button class="tab" data-tab="lines">Policy comparisons</button>
   <button class="tab" data-tab="levels">Levels (no difference)</button>
   <button class="tab" data-tab="pre">Prespecified Q1–Q4</button>
 </div>
@@ -67,7 +69,8 @@
   <details class="note" style="margin:0 0 10px"><summary>What the labels mean</summary>
     <p><b>D·I</b>: trained on every day; per stock sees the two family indicators (MA: SMA-30, SMA-60; Bollinger: upper and lower band).
     <b>D·C</b>: trained on every day; the same two indicators <i>plus</i> the two crossover values. D·C − D·I therefore differs only by the crossover information.
-    <b>E·C</b>: trained only on crossover dates, inputs as D·C. <b>R·C</b>: trained on as many random dates, inputs as D·C.</p>
+    <b>E·C</b>: trained only on crossover dates, inputs as D·C. <b>R·C</b>: trained on as many random dates, inputs as D·C.
+    <b>B</b>: the daily benchmark (daily training, ten indicators), evaluated on each family's schedules (addendum B, exploratory).</p>
     <p><b>f</b> (10–80%): the policy may rebalance only on a random f% of the daily test dates (20 nested draws); on the other days it holds,
     and the portfolio is still valued every day. 100% = daily. <b>crossover</b>: rebalances on crossover dates.
     <b>random, as many as crossover</b>: as many random dates as the crossover schedule has. Training is never changed by the test schedule.</p>
@@ -89,8 +92,23 @@
     draw, a fixed run paired with every draw), averaged over the draws within each algorithm and then over the
     algorithms: one value per block (window × seed). Intervals are 95% Student-t over the blocks; p is two-sided and
     unadjusted. "every fraction (curve)" evaluates the side at 10, 20, 40, 60, 80 and 100% (daily); <b>level</b> = mean of
-    the five reduced fractions, <b>trend</b> = OLS slope per 10 pp. The blocks of one window share one market path, so
+    the five reduced fractions, <b>trend</b> = OLS slope per 10 pp. The combined series averages the two families within window and seed and has exploratory intervals. The blocks of one window share one market path, so
     pooled intervals describe these three periods only. Per-window values are descriptive.</p>
+</section>
+
+<section id="tab-lines" class="hidden">
+  <p id="training-note" class="note hidden">Each curve uses the daily-trained indicators-only policy trading daily as its reference. D·I shows the effect of changing its trading calendar. D·C, E·C and R·C see the same crossover inputs and train on daily, crossover and matched-count random dates respectively. The table gives paired gaps at common trading fractions. The family-specific D·I level and trend under the original full grid were prespecified in Q2. Intervals and p-values displayed here are unadjusted.</p>
+  <p id="comparisons-note" class="note">Policies trade on common random dates at 10–80% and daily at 100%. D·I − D·C compares inputs.
+    E·C − R·C compares crossover-date and random-date training at matched counts.
+    R·C − D·C compares random-date and daily training. The other curves compare each daily-trained representation with B.
+    The combined estimate averages the two families within each window and seed. Intervals and p-values here are unadjusted.</p>
+  <div id="lines-err" class="err"></div>
+  <div class="grid2">
+    <div id="plot-lines-0" style="height:400px"></div>
+    <div id="plot-lines-1" style="height:400px"></div>
+    <div id="plot-lines-2" style="height:400px"></div>
+  </div>
+  <div id="lines-table"></div>
 </section>
 
 <section id="tab-levels" class="hidden">
@@ -106,8 +124,8 @@
 </section>
 
 <script>
-const COLORS = { moving_average: '#257de0', bollinger: '#f47230' };
-const SYMBOL = { moving_average: 'circle', bollinger: 'square' };
+const COLORS = { moving_average: '#257de0', bollinger: '#f47230', combined: '#404859' };
+const SYMBOL = { moving_average: 'circle', bollinger: 'square', combined: 'diamond' };
 const WCOL = { w1: '#5b5b5b', w4: '#9a9a9a', w3: '#c7c7c7' };
 let META = null;
 const $ = (id) => document.getElementById(id);
@@ -123,7 +141,7 @@ function checked(id) { return [...$(id).querySelectorAll('input:checked')].map(i
 function options(sel, obj) { $(sel).innerHTML = Object.entries(obj).map(([k, v]) => `<option value="${k}">${v}</option>`).join(''); }
 
 function query(extra) {
-  const p = new URLSearchParams({ metric: $('metric').value, valuation: $('valuation').value,
+  const p = new URLSearchParams({ metric: $('metric').value, valuation: $('valuation').value, combine: '1',
     families: checked('families').join(','), windows: checked('windows').join(','),
     algos: checked('algos').join(','), seeds: checked('seeds').join(','), ...extra });
   return p.toString();
@@ -133,14 +151,27 @@ const PRESETS = [
   ['Q1 crossover inputs', 'DC', 'curve', 'DI', 'curve'],
   ['Q2 restrict D·I', 'DI', 'curve', 'DI', 'daily'],
   ['Q2 restrict D·C', 'DC', 'curve', 'DC', 'daily'],
-  ['Q3 training dates', 'EC', 'curve', 'RC', 'curve'],
+  ['Q3 training on common random calendars', 'EC', 'curve', 'RC', 'curve'],
+  ['Q3 matched-count random dates', 'EC', 'obs', 'RC', 'obs'],
+  ['Q4 timing after random training', 'RC', 'obs', 'RC', 'crossover'],
+  ['Q4 timing after crossover training', 'EC', 'obs', 'EC', 'crossover'],
   ['Q3 on crossover dates', 'EC', 'crossover', 'RC', 'crossover'],
   ['Q4 when, D·I', 'DI', 'obs', 'DI', 'crossover'],
   ['Q4 when, D·C', 'DC', 'obs', 'DC', 'crossover'],
   ['E·C − D·C', 'EC', 'curve', 'DC', 'curve'],
   ['R·C − D·C', 'RC', 'curve', 'DC', 'curve'],
   ['E·C on crossover − D·C daily', 'EC', 'crossover', 'DC', 'daily'],
+  ['B1 restrict B', 'B', 'curve', 'B', 'daily'],
+  ['B2 D·C − B', 'DC', 'curve', 'B', 'curve'],
+  ['B2 D·I − B', 'DI', 'curve', 'B', 'curve'],
+  ['B3 when, B', 'B', 'obs', 'B', 'crossover'],
+  ['E·C on crossover − B daily', 'EC', 'crossover', 'B', 'daily'],
 ];
+const LINE_STYLE = [{ color: '#6a4ce2', symbol: 'circle', dash: 'solid' },
+                    { color: '#00b894', symbol: 'diamond', dash: 'dash' },
+                    { color: '#f2a600', symbol: 'square', dash: 'dot' },
+                    { color: '#2369a5', symbol: 'triangle-up', dash: 'dashdot' },
+                    { color: '#aa4779', symbol: 'cross', dash: 'solid' }];
 
 async function getJSON(url) {
   const r = await fetch(url); const j = await r.json();
@@ -161,7 +192,9 @@ async function runCompare() {
   // badge
   if (res.prespecified) {
     const rows = res.prespecified.rows.map(r => `${META.families[r.family]} ${r.statistic}: ${fmt(r.estimate, d)} [${fmt(r.ci_low, d)}, ${fmt(r.ci_high, d)}], Holm p ${fmtp(r.p_holm)} (m=${r.holm_m})`).join(' · ');
-    $('badge').innerHTML = `<span class="badge pre">Prespecified ${res.prespecified.question}. ${rows}</span>`;
+    $('badge').innerHTML = `<span class="badge pre">Prespecified family-specific ${res.prespecified.question}. ${rows}</span>`;
+  } else if (res.addendum && res.query.full_grid) {
+    $('badge').innerHTML = `<span class="badge exp">Addendum ${res.addendum} (exploratory; fixed on 15 Dec 2026 before the benchmark rollouts). p-values are unadjusted.</span>`;
   } else {
     $('badge').innerHTML = `<span class="badge exp">Exploratory: not one of the prespecified tests (or filters/valuation differ from the frozen analysis). p-values are unadjusted.</span>`;
   }
@@ -252,6 +285,81 @@ async function runLevels() {
   $('levels-wrap').innerHTML = html + '<p class="note">Hover a value for its 95% interval over blocks.</p>';
 }
 
+let linesRequest = 0;
+async function trainingLines() {
+  const policies = ['DI', 'DC', 'EC', 'RC'];
+  function contrast(left, right, rightSchedule) {
+    return getJSON('/api/contrast?' + query({
+      left_policy: left, left_sched: 'curve', right_policy: right, right_sched: rightSchedule
+    }));
+  }
+  const lines = await Promise.all(policies.map(async policy => {
+    const [curve, gapDI, gapDC] = await Promise.all([
+      contrast(policy, 'DI', 'daily'),
+      policy === 'DI' ? null : contrast(policy, 'DI', 'curve'),
+      ['EC', 'RC'].includes(policy) ? contrast(policy, 'DC', 'curve') : null
+    ]);
+    return { ...curve, name: META.policies[policy].split(' (')[0] + ' − D·I@daily', gapDI, gapDC };
+  }));
+  return { lines, unit: lines[0].unit };
+}
+
+async function runLines(training = false) {
+  const request = ++linesRequest;
+  $('training-note').classList.toggle('hidden', !training);
+  $('comparisons-note').classList.toggle('hidden', training);
+  $('lines-err').textContent = '';
+  let res;
+  try {
+    res = training ? await trainingLines() : await getJSON('/api/lines?' + query({}));
+    if (request !== linesRequest) return;
+  } catch (e) {
+    if (request !== linesRequest) return;
+    $('lines-err').textContent = e.message;
+    [0, 1, 2].forEach(i => Plotly.purge('plot-lines-' + i));
+    $('lines-table').innerHTML = '';
+    return;
+  }
+  const metric = $('metric').value, d = dec(metric);
+  const fams = Object.keys(res.lines[0].families);
+  [0, 1, 2].forEach(i => { if (i >= fams.length) Plotly.purge('plot-lines-' + i); });
+  let html = '<table><tr><th>Family</th><th>Curve</th><th>Level [95% CI]</th><th>p</th><th>Trend / 10 pp [95% CI]</th><th>p</th>' +
+    (training ? '<th>Gap to D·I at same f [95% CI], p</th><th>Gap to D·C at same f [95% CI], p</th>' : '') +
+    ['f10', 'f20', 'f40', 'f60', 'f80', 'daily'].map(l => `<th>${l === 'daily' ? '100%' : l.slice(1) + '%'}</th>`).join('') + '</tr>';
+  fams.forEach((fam, i) => {
+    const traces = res.lines.map((L, j) => {
+      const pts = L.families[fam].points, st = LINE_STYLE[j], off = (j - (res.lines.length - 1) / 2) * 1.2;
+      return { x: pts.map(p => p.x + off), y: pts.map(p => p.pooled.estimate), type: 'scatter', mode: 'lines+markers', name: L.name,
+        line: { color: st.color, width: 2, dash: st.dash }, marker: { color: st.color, symbol: st.symbol, size: 8 },
+        error_y: { type: 'data', symmetric: false, array: pts.map(p => p.pooled.ci_high - p.pooled.estimate),
+                   arrayminus: pts.map(p => p.pooled.estimate - p.pooled.ci_low), color: st.color, thickness: 1.1, width: 0 },
+        customdata: pts.map(p => [p.pooled.ci_low, p.pooled.ci_high, p.pooled.p, p.x]),
+        hovertemplate: `%{customdata[3]}%: %{y:.${d}f} [%{customdata[0]:.${d}f}, %{customdata[1]:.${d}f}], p %{customdata[2]:.3f}<extra>${L.name}</extra>` };
+    });
+    Plotly.react('plot-lines-' + i, traces, { margin: { l: 60, r: 10, t: 70, b: 75 }, font: { family: 'system-ui, sans-serif', size: 12 },
+      title: { text: META.families[fam], font: { size: 13, color: COLORS[fam] }, x: 0.01, xanchor: 'left', y: 0.97 },
+      legend: { orientation: 'h', x: 0, y: 1.0, yanchor: 'bottom' }, plot_bgcolor: '#fff', paper_bgcolor: '#fff',
+      xaxis: { title: { text: 'Trading dates (% of daily; 100 = daily)', standoff: 6 }, automargin: true, tickvals: [10, 20, 40, 60, 80, 100], range: [0, 108], showgrid: false },
+      yaxis: { title: `Difference (${res.unit})`, zeroline: true, zerolinecolor: '#9c9c9c', zerolinewidth: 1, gridcolor: '#f0f0f0' } },
+      { displayModeBar: false, responsive: true });
+    res.lines.forEach((L, j) => {
+      const F = L.families[fam];
+      function gapCell(result) {
+        if (!result) return '<td>—</td>';
+        const s = result.families[fam].level.pooled;
+        return '<td>' + fmt(s.estimate, d) + ' [' + fmt(s.ci_low, d) + ', ' + fmt(s.ci_high, d) + '], ' + fmtp(s.p) + '</td>';
+      }
+      html += `<tr><td><span class="swatch" style="background:${COLORS[fam]}"></span>${META.families[fam]}</td>` +
+        `<td><span class="swatch" style="background:${LINE_STYLE[j].color}"></span>${L.name}</td>` +
+        `<td>${fmt(F.level.pooled.estimate, d)} [${fmt(F.level.pooled.ci_low, d)}, ${fmt(F.level.pooled.ci_high, d)}]</td><td>${fmtp(F.level.pooled.p)}</td>` +
+        `<td>${fmt(F.trend.pooled.estimate, d)} [${fmt(F.trend.pooled.ci_low, d)}, ${fmt(F.trend.pooled.ci_high, d)}]</td><td>${fmtp(F.trend.pooled.p)}</td>` +
+        (training ? gapCell(L.gapDI) + gapCell(L.gapDC) : '') +
+        F.points.map(p => `<td title="[${fmt(p.pooled.ci_low, d)}, ${fmt(p.pooled.ci_high, d)}], p ${fmtp(p.pooled.p)}">${fmt(p.pooled.estimate, d)}</td>`).join('') + '</tr>';
+    });
+  });
+  $('lines-table').innerHTML = html + '</table><p class="note">Level = mean over 10–80%; trend = OLS slope over the six points per 10 pp. Hover a point value for its interval.</p>';
+}
+
 async function runPre() {
   const res = await getJSON('/api/prespecified');
   let html = '<table><tr><th>Question</th><th>Metric</th><th>Family</th><th>Contrast</th><th>Statistic</th><th>Estimate [95% CI]</th><th>p</th><th>Holm p</th><th>m</th></tr>';
@@ -266,7 +374,7 @@ async function runPre() {
 
 let active = 'compare';
 function refresh() {
-  if (active === 'compare') runCompare(); else if (active === 'levels') runLevels(); else runPre();
+  if (active === 'compare') runCompare(); else if (active === 'lines' || active === 'training') runLines(active === 'training'); else if (active === 'levels') runLevels(); else runPre();
 }
 
 async function init() {
@@ -275,6 +383,7 @@ async function init() {
   options('metric', Object.fromEntries(Object.entries(META.metrics).map(([k, v]) => [k, `${k} (${v.unit})`])));
   options('valuation', { corrected: 'corrected (used in all results)', legacy: 'legacy (existing exports)' });
   checks('families', Object.keys(META.families), META.families);
+  META.families.combined = 'MA and Bollinger mean';
   checks('windows', Object.keys(META.windows), META.windows);
   checks('algos', META.algos);
   checks('seeds', META.seeds.map(String));
@@ -294,7 +403,7 @@ async function init() {
   document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
     document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x === t));
     active = t.dataset.tab;
-    for (const k of ['compare', 'levels', 'pre']) $('tab-' + k).classList.toggle('hidden', k !== active);
+    for (const k of ['compare', 'lines', 'levels', 'pre']) $('tab-' + k).classList.toggle('hidden', k !== (active === 'training' ? 'lines' : active));
     $('filters').style.opacity = active === 'pre' ? 0.45 : 1;
     refresh();
   }));

@@ -9,6 +9,8 @@ families, windows, algorithms and seeds. The paired differences, the block aggre
 then algorithms) and the t intervals reuse the frozen analysis code of
 utils/trading_date_fraction.py, so with the full grid the prespecified Q1-Q4 values are
 reproduced exactly. Everything else is exploratory and unadjusted (no Holm).
+Policy B (the daily benchmark, addendum B in docs/experiments/trading_date_fraction_addendum_benchmark.md)
+is loaded from tdf_runs_benchmark.csv when present; every B view is exploratory.
 Binds to 127.0.0.1 only; reads tables_mv2boll/trading_date_fraction/v1/.
 """
 from __future__ import annotations
@@ -40,7 +42,8 @@ WINDOW_NAMES = {'w1': '2020', 'w4': '2022', 'w3': '2025'}
 POLICY_NAMES = {'DI': 'D·I (daily training, Indicators)',
                 'DC': 'D·C (daily training, Indicators & crossovers)',
                 'EC': 'E·C (crossover-date training, Indicators & crossovers)',
-                'RC': 'R·C (random-date training, Indicators & crossovers)'}
+                'RC': 'R·C (random-date training, Indicators & crossovers)',
+                'B': 'B (daily benchmark: daily training, ten indicators)'}
 SCHEDULE_NAMES = {'daily': 'daily (100%)', 'crossover': 'crossover dates', 'f10': 'random 10%',
                   'f20': 'random 20%', 'f40': 'random 40%', 'f60': 'random 60%', 'f80': 'random 80%',
                   'obs': 'random, as many as crossover', 'curve': 'every fraction (curve)'}
@@ -53,10 +56,18 @@ PRESPECIFIED = {('DC', 'curve', 'DI', 'curve'): ('Q1', 'DC-DI'),
                 ('EC', 'crossover', 'RC', 'crossover'): ('Q3', 'EC-RC'),
                 ('DI', 'obs', 'DI', 'crossover'): ('Q4', 'DI@obs-DI@crossover'),
                 ('DC', 'obs', 'DC', 'crossover'): ('Q4', 'DC@obs-DC@crossover')}
+# addendum B (exploratory, written before the benchmark rollouts): comparison -> code
+ADDENDUM = {('B', 'curve', 'B', 'daily'): 'B1', ('DC', 'curve', 'B', 'curve'): 'B2',
+            ('DI', 'curve', 'B', 'curve'): 'B2', ('B', 'obs', 'B', 'crossover'): 'B3'}
+# the three-lines view: what the crossover inputs add, and each representation against the benchmark
+LINES = [('DI', 'DC', 'D·I − D·C'), ('EC', 'RC', 'E·C − R·C'), ('RC', 'DC', 'R·C − D·C'), ('DC', 'B', 'D·C − B'), ('DI', 'B', 'D·I − B')]
 
 
 def load_runs() -> pd.DataFrame:
     runs = pd.read_csv(TABLES / 'tdf_runs.csv', float_precision='round_trip')
+    bench = TABLES / 'tdf_runs_benchmark.csv'
+    if bench.exists():
+        runs = pd.concat([runs, pd.read_csv(bench, float_precision='round_trip')], ignore_index=True)
     runs['all_cash'] = runs['all_cash'].astype(bool)
     return runs
 
@@ -110,12 +121,20 @@ def contrast_payload(runs, q):
     metric = q['metric']
     bv, pairs = block_table(runs, q['left_policy'], q['left_sched'], q['right_policy'], q['right_sched'])
     bv = bv[bv['metric'] == metric]
+    if q.get('combine') and set(q['families']) == set(tdf.FAMILIES):
+        # Both families share market windows and seeds. Give each half the block weight.
+        keys = ['window', 'seed', 'label']
+        by_family = bv.pivot(index=keys, columns='family', values='value')
+        combined = by_family[list(tdf.FAMILIES)].mean(axis=1, skipna=False).rename('value')
+        counts = bv.groupby(keys)[['n_pairs', 'n_dropped_pairs']].sum()
+        extra = counts.join(combined).reset_index().assign(family='combined', metric=metric)
+        bv = pd.concat([bv, extra], ignore_index=True)
     is_curve = 'curve' in (q['left_sched'], q['right_sched'])
     out = {'curve': is_curve, 'families': {}}
     for fam, g in bv.groupby('family', sort=False):
         fam_out = {'points': [], 'level': None, 'trend': None, 'blocks': []}
         labels = list(CURVE_LABELS) if is_curve else list(g['label'].unique())
-        val = g.pivot_table(index=['window', 'seed'], columns='label', values='value', aggfunc='first')
+        val = g.pivot(index=['window', 'seed'], columns='label', values='value')
         for lab in labels:
             gl = g[g['label'] == lab]
             pooled = tdf.contrast(gl['value'])
@@ -181,13 +200,16 @@ class App:
                      'families': FAMILY_NAMES, 'windows': WINDOW_NAMES, 'algos': list(tdf.ALGOS),
                      'seeds': list(tdf.SEEDS), 'policies': POLICY_NAMES, 'schedules': SCHEDULE_NAMES,
                      'valuations': ['corrected', 'legacy'], 'n_runs': int(len(self.runs)),
-                     'prespecified': [list(k) for k in PRESPECIFIED]}
+                     'prespecified': [list(k) for k in PRESPECIFIED],
+                     'addendum': [list(k) + [v] for k, v in ADDENDUM.items()],
+                     'has_benchmark': bool((self.runs['policy'] == 'B').any()),
+                     'lines': [list(x) for x in LINES]}
 
     def parse(self, qs):
         def lst(name, default):
             v = qs.get(name, [''])[0]
             return [x for x in v.split(',') if x] if v else list(default)
-        q = {'metric': qs.get('metric', ['Return%'])[0], 'valuation': qs.get('valuation', ['corrected'])[0],
+        q = {'combine': qs.get('combine', ['0'])[0] == '1', 'metric': qs.get('metric', ['Return%'])[0], 'valuation': qs.get('valuation', ['corrected'])[0],
              'families': lst('families', tdf.FAMILIES), 'windows': lst('windows', tdf.WINDOWS),
              'algos': lst('algos', tdf.ALGOS), 'seeds': [int(s) for s in lst('seeds', tdf.SEEDS)],
              'left_policy': qs.get('left_policy', ['DC'])[0], 'left_sched': qs.get('left_sched', ['curve'])[0],
@@ -214,8 +236,26 @@ class App:
             res = contrast_payload(runs, q)
         res['query'] = {k: v for k, v in q.items()}
         res['prespecified'] = prespecified_rows(self.summary, q, q['full_grid'])
+        res['addendum'] = ADDENDUM.get((q['left_policy'], q['left_sched'], q['right_policy'], q['right_sched']))
         res['unit'] = tdf.METRICS[q['metric']][1]
         return res
+
+    def lines(self, qs):
+        """The three curves of LINES for every selected family (each via contrast_payload)."""
+        q = self.parse(qs)
+        if not (self.runs['policy'] == 'B').any():
+            raise ValueError('no benchmark runs loaded (tdf_runs_benchmark.csv)')
+        runs = subset(self.runs, q['valuation'], q['families'], q['windows'], q['algos'], q['seeds'])
+        if runs.empty:
+            raise ValueError('the filters select no runs')
+        out = {'unit': tdf.METRICS[q['metric']][1], 'lines': []}
+        with warnings.catch_warnings():
+            warnings.simplefilter('ignore')
+            for left, right, name in LINES:
+                qq = {**q, 'left_policy': left, 'left_sched': 'curve', 'right_policy': right, 'right_sched': 'curve'}
+                out['lines'].append({'name': name, 'left': left, 'right': right, **contrast_payload(runs, qq)})
+        out['query'] = q
+        return out
 
     def levels(self, qs):
         q = self.parse(qs)
@@ -255,6 +295,8 @@ def make_handler(app: App):
                     self._json(app.meta)
                 elif url.path == '/api/contrast':
                     self._json(app.contrast(qs))
+                elif url.path == '/api/lines':
+                    self._json(app.lines(qs))
                 elif url.path == '/api/levels':
                     self._json(app.levels(qs))
                 elif url.path == '/api/prespecified':

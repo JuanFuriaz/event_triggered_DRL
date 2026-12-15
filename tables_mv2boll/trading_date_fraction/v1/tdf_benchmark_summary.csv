@@ -1,0 +1,1161 @@
+question,metric,unit,family,contrast,statistic,scope,n_blocks,estimate,ci_low,ci_high,p,p_holm,holm_family,holm_m,tested,n_dropped_pairs
+B1,Return%,pp,moving_average,B@f-B@daily,level,pooled,15,1.27052,-0.298076820802,2.8391168208,0.104287660865,,,,False,0
+B1,Return%,pp,moving_average,B@f-B@daily,level,w1,5,2.88344,0.586617315437,5.18026268456,0.0252242843495,,,,False,0
+B1,Return%,pp,moving_average,B@f-B@daily,level,w4,5,2.8175,1.19625966729,4.43874033271,0.00849151321047,,,,False,0
+B1,Return%,pp,moving_average,B@f-B@daily,level,w3,5,-1.88938,-4.44309201714,0.664332017142,0.109172213242,,,,False,0
+B1,Return%,pp,moving_average,B@f-B@daily,trend,pooled,15,0.0455715068493,-0.294354872061,0.385497885759,0.777914063847,,,,False,0
+B1,Return%,pp,moving_average,B@f-B@daily,trend,w1,5,0.259903013699,-0.251680411675,0.771486439072,0.231202925742,,,,False,0
+B1,Return%,pp,moving_average,B@f-B@daily,trend,w4,5,-0.649874794521,-0.987993753905,-0.311755835136,0.00593959740227,,,,False,0
+B1,Return%,pp,moving_average,B@f-B@daily,trend,w3,5,0.52668630137,0.0903035962384,0.963069006501,0.0285424894543,,,,False,0
+B1,Return%,pp,moving_average,B@f-B@daily,at_f10,pooled,15,-1.29285555556,-4.60560820322,2.01989709211,0.416631321634,,,,False,0
+B1,Return%,pp,moving_average,B@f-B@daily,at_f10,w1,5,-4.60603333333,-9.23769063674,0.0256239700728,0.0507930607534,,,,False,0
+B1,Return%,pp,moving_average,B@f-B@daily,at_f10,w4,5,5.81356666667,2.88121113602,8.74592219731,0.00531254675166,,,,False,0
+B1,Return%,pp,moving_average,B@f-B@daily,at_f10,w3,5,-5.0861,-9.18959475806,-0.982605241939,0.0262629540296,,,,False,0
+B1,Return%,pp,moving_average,B@f-B@daily,at_f20,pooled,15,1.29904444444,-1.00708597778,3.60517486667,0.246998617978,,,,False,0
+B1,Return%,pp,moving_average,B@f-B@daily,at_f20,w1,5,2.58876666667,-1.02429268176,6.20182601509,0.117540610938,,,,False,0
+B1,Return%,pp,moving_average,B@f-B@daily,at_f20,w4,5,4.5003,2.12044006521,6.88015993479,0.00629617144656,,,,False,0
+B1,Return%,pp,moving_average,B@f-B@daily,at_f20,w3,5,-3.19193333333,-6.80229043232,0.418423765658,0.0700922457524,,,,False,0
+B1,Return%,pp,moving_average,B@f-B@daily,at_f40,pooled,15,2.96635555556,0.782931680052,5.14977943106,0.0113273574524,,,,False,0
+B1,Return%,pp,moving_average,B@f-B@daily,at_f40,w1,5,7.3231,4.80518332803,9.84101667197,0.00127771206379,,,,False,0
+B1,Return%,pp,moving_average,B@f-B@daily,at_f40,w4,5,2.48473333333,0.668341907375,4.30112475929,0.0191359248785,,,,False,0
+B1,Return%,pp,moving_average,B@f-B@daily,at_f40,w3,5,-0.908766666667,-3.78588612561,1.96835279228,0.43001703186,,,,False,0
+B1,Return%,pp,moving_average,B@f-B@daily,at_f60,pooled,15,2.30853333333,0.583329602219,4.03373706445,0.0123530264068,,,,False,0
+B1,Return%,pp,moving_average,B@f-B@daily,at_f60,w1,5,6.2276,4.77085309374,7.68434690626,0.000288517105066,,,,False,0
+B1,Return%,pp,moving_average,B@f-B@daily,at_f60,w4,5,0.906466666667,-0.126426072938,1.93935940627,0.0714693910895,,,,False,0
+B1,Return%,pp,moving_average,B@f-B@daily,at_f60,w3,5,-0.208466666667,-2.10154667242,1.68461333908,0.775051436495,,,,False,0
+B1,Return%,pp,moving_average,B@f-B@daily,at_f80,pooled,15,1.07152222222,0.23380856761,1.90923587683,0.0158489046988,,,,False,0
+B1,Return%,pp,moving_average,B@f-B@daily,at_f80,w1,5,2.88376666667,1.65332447747,4.11420885587,0.00287831004077,,,,False,0
+B1,Return%,pp,moving_average,B@f-B@daily,at_f80,w4,5,0.382433333333,0.0234991342309,0.741367532436,0.041628074902,,,,False,0
+B1,Return%,pp,moving_average,B@f-B@daily,at_f80,w3,5,-0.0516333333333,-1.06631905208,0.963052385409,0.894476629898,,,,False,0
+B1,Return%,pp,moving_average,B@f-B@daily,at_daily,pooled,15,0,0,0,,,,,False,0
+B1,Return%,pp,moving_average,B@f-B@daily,at_daily,w1,5,0,0,0,,,,,False,0
+B1,Return%,pp,moving_average,B@f-B@daily,at_daily,w4,5,0,0,0,,,,,False,0
+B1,Return%,pp,moving_average,B@f-B@daily,at_daily,w3,5,0,0,0,,,,,False,0
+B1,Sharpe,Sharpe units,moving_average,B@f-B@daily,level,pooled,15,0.192511111111,0.0866180439108,0.298404178311,0.00160436743561,,,,False,0
+B1,Sharpe,Sharpe units,moving_average,B@f-B@daily,level,w1,5,0.436492,0.371064597976,0.501919402024,4.99961316803e-05,,,,False,0
+B1,Sharpe,Sharpe units,moving_average,B@f-B@daily,level,w4,5,0.108881333333,0.0407225863557,0.177040080311,0.0113754245369,,,,False,0
+B1,Sharpe,Sharpe units,moving_average,B@f-B@daily,level,w3,5,0.03216,-0.0709362260071,0.135256226007,0.435300059169,,,,False,0
+B1,Sharpe,Sharpe units,moving_average,B@f-B@daily,trend,pooled,15,-0.0352867640791,-0.0533397052797,-0.0172338228786,0.000904051098059,,,,False,0
+B1,Sharpe,Sharpe units,moving_average,B@f-B@daily,trend,w1,5,-0.0746216438356,-0.0929428035179,-0.0563004841533,0.000348529276099,,,,False,0
+B1,Sharpe,Sharpe units,moving_average,B@f-B@daily,trend,w4,5,-0.0254921826484,-0.040252372404,-0.0107319928928,0.00867869949633,,,,False,0
+B1,Sharpe,Sharpe units,moving_average,B@f-B@daily,trend,w3,5,-0.00574646575342,-0.0239843805315,0.0124914490247,0.431059685155,,,,False,0
+B1,Sharpe,Sharpe units,moving_average,B@f-B@daily,at_f10,pooled,15,0.304501111111,0.152894669434,0.456107552789,0.000722562375008,,,,False,0
+B1,Sharpe,Sharpe units,moving_average,B@f-B@daily,at_f10,w1,5,0.62958,0.464696607281,0.794463392719,0.000448091771934,,,,False,0
+B1,Sharpe,Sharpe units,moving_average,B@f-B@daily,at_f10,w4,5,0.223866666667,0.0972064568261,0.350526876507,0.00800221047329,,,,False,0
+B1,Sharpe,Sharpe units,moving_average,B@f-B@daily,at_f10,w3,5,0.0600566666667,-0.112723731979,0.232837065312,0.389163310384,,,,False,0
+B1,Sharpe,Sharpe units,moving_average,B@f-B@daily,at_f20,pooled,15,0.278692222222,0.125732651716,0.431651792728,0.00157735636168,,,,False,0
+B1,Sharpe,Sharpe units,moving_average,B@f-B@daily,at_f20,w1,5,0.622436666667,0.497304245963,0.747569087371,0.000159317814343,,,,False,0
+B1,Sharpe,Sharpe units,moving_average,B@f-B@daily,at_f20,w4,5,0.178996666667,0.0740840109532,0.28390932238,0.00905700071898,,,,False,0
+B1,Sharpe,Sharpe units,moving_average,B@f-B@daily,at_f20,w3,5,0.0346433333333,-0.118191677553,0.18747834422,0.563280856057,,,,False,0
+B1,Sharpe,Sharpe units,moving_average,B@f-B@daily,at_f40,pooled,15,0.205804444444,0.0855166603789,0.32609222851,0.0025249166516,,,,False,0
+B1,Sharpe,Sharpe units,moving_average,B@f-B@daily,at_f40,w1,5,0.487326666667,0.433468653632,0.541184679702,1.49053394418e-05,,,,False,0
+B1,Sharpe,Sharpe units,moving_average,B@f-B@daily,at_f40,w4,5,0.0975566666667,0.0220334192388,0.173079914095,0.0230345486429,,,,False,0
+B1,Sharpe,Sharpe units,moving_average,B@f-B@daily,at_f40,w3,5,0.03253,-0.0806359240529,0.145695924053,0.469511042614,,,,False,0
+B1,Sharpe,Sharpe units,moving_average,B@f-B@daily,at_f60,pooled,15,0.123486666667,0.0420718744886,0.204901458845,0.00577666819563,,,,False,0
+B1,Sharpe,Sharpe units,moving_average,B@f-B@daily,at_f60,w1,5,0.316066666667,0.289617199482,0.342516133851,4.92177963427e-06,,,,False,0
+B1,Sharpe,Sharpe units,moving_average,B@f-B@daily,at_f60,w4,5,0.0309933333333,-0.0142635584031,0.0762502250698,0.130029265876,,,,False,0
+B1,Sharpe,Sharpe units,moving_average,B@f-B@daily,at_f60,w3,5,0.0234,-0.0579410535062,0.104741053506,0.469189341911,,,,False,0
+B1,Sharpe,Sharpe units,moving_average,B@f-B@daily,at_f80,pooled,15,0.0500711111111,0.0160935651437,0.0840486570785,0.00694278929037,,,,False,0
+B1,Sharpe,Sharpe units,moving_average,B@f-B@daily,at_f80,w1,5,0.12705,0.0945599666977,0.159540033302,0.000408437346407,,,,False,0
+B1,Sharpe,Sharpe units,moving_average,B@f-B@daily,at_f80,w4,5,0.0129933333333,-0.00521560793313,0.0312022745998,0.118640663059,,,,False,0
+B1,Sharpe,Sharpe units,moving_average,B@f-B@daily,at_f80,w3,5,0.01017,-0.0321237983881,0.0524637983881,0.540916951229,,,,False,0
+B1,Sharpe,Sharpe units,moving_average,B@f-B@daily,at_daily,pooled,15,0,0,0,,,,,False,0
+B1,Sharpe,Sharpe units,moving_average,B@f-B@daily,at_daily,w1,5,0,0,0,,,,,False,0
+B1,Sharpe,Sharpe units,moving_average,B@f-B@daily,at_daily,w4,5,0,0,0,,,,,False,0
+B1,Sharpe,Sharpe units,moving_average,B@f-B@daily,at_daily,w3,5,0,0,0,,,,,False,0
+B1,MaxDD%,pp,moving_average,B@f-B@daily,level,pooled,15,4.48662888889,2.81144846179,6.16180931599,5.07412691578e-05,,,,False,0
+B1,MaxDD%,pp,moving_average,B@f-B@daily,level,w1,5,8.46732,7.56257292503,9.37206707497,1.30329775765e-05,,,,False,0
+B1,MaxDD%,pp,moving_average,B@f-B@daily,level,w4,5,2.90026666667,1.78540557839,4.01512775494,0.00194881222349,,,,False,0
+B1,MaxDD%,pp,moving_average,B@f-B@daily,level,w3,5,2.0923,1.15432328991,3.03027671009,0.00345554787413,,,,False,0
+B1,MaxDD%,pp,moving_average,B@f-B@daily,trend,pooled,15,-0.941411902588,-1.21185773318,-0.670966071993,3.03185671899e-06,,,,False,0
+B1,MaxDD%,pp,moving_average,B@f-B@daily,trend,w1,5,-1.54819780822,-1.7922981539,-1.30409746254,6.10777574128e-05,,,,False,0
+B1,MaxDD%,pp,moving_average,B@f-B@daily,trend,w4,5,-0.725314885845,-0.993436345584,-0.457193426106,0.0016817339251,,,,False,0
+B1,MaxDD%,pp,moving_average,B@f-B@daily,trend,w3,5,-0.550723013699,-0.799235051256,-0.302210976142,0.00353994334098,,,,False,0
+B1,MaxDD%,pp,moving_average,B@f-B@daily,at_f10,pooled,15,8.72688888889,6.50225432807,10.9515234497,7.57843553798e-07,,,,False,0
+B1,MaxDD%,pp,moving_average,B@f-B@daily,at_f10,w1,5,13.6394,11.8178019553,15.4609980447,3.16340108347e-05,,,,False,0
+B1,MaxDD%,pp,moving_average,B@f-B@daily,at_f10,w4,5,7.2125,5.07315507398,9.35184492602,0.00072549076815,,,,False,0
+B1,MaxDD%,pp,moving_average,B@f-B@daily,at_f10,w3,5,5.32876666667,2.87850392341,7.77902940993,0.00379336073678,,,,False,0
+B1,MaxDD%,pp,moving_average,B@f-B@daily,at_f20,pooled,15,6.51986666667,4.14904767298,8.89068566035,3.87967886327e-05,,,,False,0
+B1,MaxDD%,pp,moving_average,B@f-B@daily,at_f20,w1,5,11.9902666667,10.1363987221,13.8441346112,5.65286885202e-05,,,,False,0
+B1,MaxDD%,pp,moving_average,B@f-B@daily,at_f20,w4,5,4.3111,2.06530634092,6.55689365908,0.00596624036421,,,,False,0
+B1,MaxDD%,pp,moving_average,B@f-B@daily,at_f20,w3,5,3.25823333333,1.57149077695,4.94497588972,0.00583387796634,,,,False,0
+B1,MaxDD%,pp,moving_average,B@f-B@daily,at_f40,pooled,15,4.0229,2.02519368753,6.02060631247,0.000706966482505,,,,False,0
+B1,MaxDD%,pp,moving_average,B@f-B@daily,at_f40,w1,5,8.86896666667,7.84608848381,9.89184484952,1.76611497299e-05,,,,False,0
+B1,MaxDD%,pp,moving_average,B@f-B@daily,at_f40,w4,5,1.82193333333,0.867386703347,2.77647996332,0.00608975713171,,,,False,0
+B1,MaxDD%,pp,moving_average,B@f-B@daily,at_f40,w3,5,1.3778,0.947080144871,1.80851985513,0.000887947982844,,,,False,0
+B1,MaxDD%,pp,moving_average,B@f-B@daily,at_f60,pooled,15,2.26538888889,0.872180521966,3.65859725581,0.00362433240385,,,,False,0
+B1,MaxDD%,pp,moving_average,B@f-B@daily,at_f60,w1,5,5.62123333333,4.78817663698,6.45429002969,4.77927913126e-05,,,,False,0
+B1,MaxDD%,pp,moving_average,B@f-B@daily,at_f60,w4,5,0.7843,0.0541372919587,1.51446270804,0.040646200106,,,,False,0
+B1,MaxDD%,pp,moving_average,B@f-B@daily,at_f60,w3,5,0.390633333333,-0.0806374614755,0.861904128142,0.0828134644389,,,,False,0
+B1,MaxDD%,pp,moving_average,B@f-B@daily,at_f80,pooled,15,0.8981,0.308288901801,1.4879110982,0.00563229854568,,,,False,0
+B1,MaxDD%,pp,moving_average,B@f-B@daily,at_f80,w1,5,2.21673333333,1.45620583419,2.97726083247,0.00126717165348,,,,False,0
+B1,MaxDD%,pp,moving_average,B@f-B@daily,at_f80,w4,5,0.3715,-0.104142719823,0.847142719823,0.0959670196956,,,,False,0
+B1,MaxDD%,pp,moving_average,B@f-B@daily,at_f80,w3,5,0.106066666667,-0.365214787431,0.577348120765,0.56593493448,,,,False,0
+B1,MaxDD%,pp,moving_average,B@f-B@daily,at_daily,pooled,15,0,0,0,,,,,False,0
+B1,MaxDD%,pp,moving_average,B@f-B@daily,at_daily,w1,5,0,0,0,,,,,False,0
+B1,MaxDD%,pp,moving_average,B@f-B@daily,at_daily,w4,5,0,0,0,,,,,False,0
+B1,MaxDD%,pp,moving_average,B@f-B@daily,at_daily,w3,5,0,0,0,,,,,False,0
+B1,trades,trades,moving_average,B@f-B@daily,level,pooled,15,-300.67,-375.715703469,-225.624296531,5.89966877018e-07,,,,False,0
+B1,trades,trades,moving_average,B@f-B@daily,level,w1,5,-434.301333333,-605.571028481,-263.031638186,0.00214529772132,,,,False,0
+B1,trades,trades,moving_average,B@f-B@daily,level,w4,5,-287.053333333,-324.722580557,-249.38408611,2.95020301644e-05,,,,False,0
+B1,trades,trades,moving_average,B@f-B@daily,level,w3,5,-180.655333333,-256.900512117,-104.41015455,0.00276397901514,,,,False,0
+B1,trades,trades,moving_average,B@f-B@daily,trend,pooled,15,60.6580547945,46.1414051101,75.174704479,3.5655898192e-07,,,,False,0
+B1,trades,trades,moving_average,B@f-B@daily,trend,w1,5,87.1847305936,55.1738463987,119.195614788,0.00163913466254,,,,False,0
+B1,trades,trades,moving_average,B@f-B@daily,trend,w4,5,57.4728949772,49.4757570847,65.4700328696,3.72257658814e-05,,,,False,0
+B1,trades,trades,moving_average,B@f-B@daily,trend,w3,5,37.3165388128,23.3993514732,51.2337261523,0.0017389201502,,,,False,0
+B1,trades,trades,moving_average,B@f-B@daily,at_f10,pooled,15,-577.721111111,-707.053957836,-448.388264386,1.58390698954e-07,,,,False,0
+B1,trades,trades,moving_average,B@f-B@daily,at_f10,w1,5,-813.76,-1082.83848762,-544.681512377,0.00110087061893,,,,False,0
+B1,trades,trades,moving_average,B@f-B@daily,at_f10,w4,5,-560.383333333,-634.235388665,-486.531278001,3.00060661037e-05,,,,False,0
+B1,trades,trades,moving_average,B@f-B@daily,at_f10,w3,5,-359.02,-486.825894528,-231.214105472,0.00145802539804,,,,False,0
+B1,trades,trades,moving_average,B@f-B@daily,at_f20,pooled,15,-418.731111111,-529.957742195,-307.504480028,1.22934483169e-06,,,,False,0
+B1,trades,trades,moving_average,B@f-B@daily,at_f20,w1,5,-617.856666667,-881.273672234,-354.439661099,0.00286983577318,,,,False,0
+B1,trades,trades,moving_average,B@f-B@daily,at_f20,w4,5,-383.163333333,-451.402400066,-314.924266601,9.88488441893e-05,,,,False,0
+B1,trades,trades,moving_average,B@f-B@daily,at_f20,w3,5,-255.173333333,-370.188182565,-140.158484101,0.00352510749344,,,,False,0
+B1,trades,trades,moving_average,B@f-B@daily,at_f40,pooled,15,-265.55,-338.812208696,-192.287791304,1.90834075971e-06,,,,False,0
+B1,trades,trades,moving_average,B@f-B@daily,at_f40,w1,5,-393.403333333,-572.145933619,-214.660733048,0.0036302937406,,,,False,0
+B1,trades,trades,moving_average,B@f-B@daily,at_f40,w4,5,-255.633333333,-273.560256708,-237.706409959,2.43166168952e-06,,,,False,0
+B1,trades,trades,moving_average,B@f-B@daily,at_f40,w3,5,-147.613333333,-208.223582191,-87.0030844758,0.00249497587205,,,,False,0
+B1,trades,trades,moving_average,B@f-B@daily,at_f60,pooled,15,-165.444444444,-209.962768268,-120.92612062,1.42914055555e-06,,,,False,0
+B1,trades,trades,moving_average,B@f-B@daily,at_f60,w1,5,-239.633333333,-344.325836451,-134.940830215,0.00314178345971,,,,False,0
+B1,trades,trades,moving_average,B@f-B@daily,at_f60,w4,5,-159.33,-182.348194198,-136.311805802,4.32007240027e-05,,,,False,0
+B1,trades,trades,moving_average,B@f-B@daily,at_f60,w3,5,-97.37,-158.784934348,-35.9550656524,0.0116739041522,,,,False,0
+B1,trades,trades,moving_average,B@f-B@daily,at_f80,pooled,15,-75.9033333333,-97.1846409543,-54.6220257124,2.29701825291e-06,,,,False,0
+B1,trades,trades,moving_average,B@f-B@daily,at_f80,w1,5,-106.853333333,-151.18257222,-62.5240944469,0.00259283976478,,,,False,0
+B1,trades,trades,moving_average,B@f-B@daily,at_f80,w4,5,-76.7566666667,-89.467077167,-64.0462561664,7.41547851367e-05,,,,False,0
+B1,trades,trades,moving_average,B@f-B@daily,at_f80,w3,5,-44.1,-89.3277590867,1.12775908674,0.053691800192,,,,False,0
+B1,trades,trades,moving_average,B@f-B@daily,at_daily,pooled,15,0,0,0,,,,,False,0
+B1,trades,trades,moving_average,B@f-B@daily,at_daily,w1,5,0,0,0,,,,,False,0
+B1,trades,trades,moving_average,B@f-B@daily,at_daily,w4,5,0,0,0,,,,,False,0
+B1,trades,trades,moving_average,B@f-B@daily,at_daily,w3,5,0,0,0,,,,,False,0
+B1,invested_fraction,pp,moving_average,B@f-B@daily,level,pooled,15,-11.9939956515,-13.858285274,-10.1297060289,1.5278232018e-09,,,,False,0
+B1,invested_fraction,pp,moving_average,B@f-B@daily,level,w1,5,-15.4979340532,-18.0868604425,-12.9090076639,7.67660874682e-05,,,,False,0
+B1,invested_fraction,pp,moving_average,B@f-B@daily,level,w4,5,-11.68587392,-13.3650437654,-10.0067040745,4.22876102715e-05,,,,False,0
+B1,invested_fraction,pp,moving_average,B@f-B@daily,level,w3,5,-8.79817898121,-11.6452095957,-5.95114836672,0.00101356632639,,,,False,0
+B1,invested_fraction,pp,moving_average,B@f-B@daily,trend,pooled,15,3.04491648,2.63938646295,3.45044649705,1.98171099197e-10,,,,False,0
+B1,invested_fraction,pp,moving_average,B@f-B@daily,trend,w1,5,3.79989193132,3.34209942838,4.25768443426,2.10064547988e-05,,,,False,0
+B1,invested_fraction,pp,moving_average,B@f-B@daily,trend,w4,5,3.04290802281,2.67758117987,3.40823486576,2.07191269107e-05,,,,False,0
+B1,invested_fraction,pp,moving_average,B@f-B@daily,trend,w3,5,2.29194948586,1.6923509203,2.89154805142,0.000446209787095,,,,False,0
+B1,invested_fraction,pp,moving_average,B@f-B@daily,at_f10,pooled,15,-30.6045375701,-34.3114256831,-26.8976494572,5.56245303733e-11,,,,False,0
+B1,invested_fraction,pp,moving_average,B@f-B@daily,at_f10,w1,5,-37.6809847554,-41.0683117105,-34.2936578003,6.54794890948e-06,,,,False,0
+B1,invested_fraction,pp,moving_average,B@f-B@daily,at_f10,w4,5,-30.768373368,-33.7248801961,-27.81186654,8.53949804187e-06,,,,False,0
+B1,invested_fraction,pp,moving_average,B@f-B@daily,at_f10,w3,5,-23.364254587,-28.2614276162,-18.4670815578,0.000187692050613,,,,False,0
+B1,invested_fraction,pp,moving_average,B@f-B@daily,at_f20,pooled,15,-17.6064018171,-20.5514957377,-14.6613078964,3.97795969001e-09,,,,False,0
+B1,invested_fraction,pp,moving_average,B@f-B@daily,at_f20,w1,5,-22.7156960007,-26.983067211,-18.4483247904,0.00012200909428,,,,False,0
+B1,invested_fraction,pp,moving_average,B@f-B@daily,at_f20,w4,5,-17.400398997,-20.8611586645,-13.9396393295,0.000152732244843,,,,False,0
+B1,invested_fraction,pp,moving_average,B@f-B@daily,at_f20,w3,5,-12.7031104534,-17.7730555799,-7.63316532698,0.00224382423451,,,,False,0
+B1,invested_fraction,pp,moving_average,B@f-B@daily,at_f40,pooled,15,-7.15020572345,-8.8583655249,-5.442045922,3.49040315334e-07,,,,False,0
+B1,invested_fraction,pp,moving_average,B@f-B@daily,at_f40,w1,5,-10.152954688,-13.9218069657,-6.38410241038,0.00170844674855,,,,False,0
+B1,invested_fraction,pp,moving_average,B@f-B@daily,at_f40,w4,5,-6.29129734056,-7.92239971298,-4.66019496813,0.000430849129764,,,,False,0
+B1,invested_fraction,pp,moving_average,B@f-B@daily,at_f40,w3,5,-5.00636514178,-7.61787767903,-2.39485260454,0.00599526811409,,,,False,0
+B1,invested_fraction,pp,moving_average,B@f-B@daily,at_f60,pooled,15,-3.33818040421,-4.22517152885,-2.45118927956,1.23384520313e-06,,,,False,0
+B1,invested_fraction,pp,moving_average,B@f-B@daily,at_f60,w1,5,-5.02063509933,-6.69936832049,-3.34190187817,0.00114873630747,,,,False,0
+B1,invested_fraction,pp,moving_average,B@f-B@daily,at_f60,w4,5,-2.85696083329,-3.84228010526,-1.87164156133,0.00129265103333,,,,False,0
+B1,invested_fraction,pp,moving_average,B@f-B@daily,at_f60,w3,5,-2.13694528,-3.30827314926,-0.965617410738,0.00715398929694,,,,False,0
+B1,invested_fraction,pp,moving_average,B@f-B@daily,at_f80,pooled,15,-1.27065274245,-1.63329586498,-0.908009619909,2.81392882878e-06,,,,False,0
+B1,invested_fraction,pp,moving_average,B@f-B@daily,at_f80,w1,5,-1.91939972264,-2.51966930003,-1.31913014524,0.000889300487029,,,,False,0
+B1,invested_fraction,pp,moving_average,B@f-B@daily,at_f80,w4,5,-1.1123390609,-1.6084332483,-0.616244873503,0.00339045057743,,,,False,0
+B1,invested_fraction,pp,moving_average,B@f-B@daily,at_f80,w3,5,-0.7802194438,-1.40039560638,-0.160043281219,0.0250560092986,,,,False,0
+B1,invested_fraction,pp,moving_average,B@f-B@daily,at_daily,pooled,15,0,0,0,,,,,False,0
+B1,invested_fraction,pp,moving_average,B@f-B@daily,at_daily,w1,5,0,0,0,,,,,False,0
+B1,invested_fraction,pp,moving_average,B@f-B@daily,at_daily,w4,5,0,0,0,,,,,False,0
+B1,invested_fraction,pp,moving_average,B@f-B@daily,at_daily,w3,5,0,0,0,,,,,False,0
+B1,Return%,pp,bollinger,B@f-B@daily,level,pooled,15,1.28611111111,-0.223353493814,2.79557571604,0.0890250847434,,,,False,0
+B1,Return%,pp,bollinger,B@f-B@daily,level,w1,5,2.81988,0.360743725793,5.27901627421,0.0334155959209,,,,False,0
+B1,Return%,pp,bollinger,B@f-B@daily,level,w4,5,2.82173333333,1.39270218895,4.25076447771,0.0053904226609,,,,False,0
+B1,Return%,pp,bollinger,B@f-B@daily,level,w3,5,-1.78328,-3.96667148313,0.400111483129,0.0859500013901,,,,False,0
+B1,Return%,pp,bollinger,B@f-B@daily,trend,pooled,15,0.0435520852359,-0.283252759335,0.370356929807,0.779195550378,,,,False,0
+B1,Return%,pp,bollinger,B@f-B@daily,trend,w1,5,0.258292054795,-0.271910329339,0.788494438928,0.247599279194,,,,False,0
+B1,Return%,pp,bollinger,B@f-B@daily,trend,w4,5,-0.630177716895,-0.947372311998,-0.312983121792,0.00527245945948,,,,False,0
+B1,Return%,pp,bollinger,B@f-B@daily,trend,w3,5,0.502541917808,0.144967682584,0.860116153032,0.0175107704818,,,,False,0
+B1,Return%,pp,bollinger,B@f-B@daily,at_f10,pooled,15,-1.20782222222,-4.36795037417,1.95230592973,0.42609402035,,,,False,0
+B1,Return%,pp,bollinger,B@f-B@daily,at_f10,w1,5,-4.3042,-8.78214401814,0.173744018142,0.0558804455681,,,,False,0
+B1,Return%,pp,bollinger,B@f-B@daily,at_f10,w4,5,5.63376666667,2.846296556,8.42123677733,0.00495524107724,,,,False,0
+B1,Return%,pp,bollinger,B@f-B@daily,at_f10,w3,5,-4.95303333333,-8.4429226463,-1.46314402037,0.0169530085542,,,,False,0
+B1,Return%,pp,bollinger,B@f-B@daily,at_f20,pooled,15,1.33983333333,-0.908872128397,3.58853879506,0.222062150076,,,,False,0
+B1,Return%,pp,bollinger,B@f-B@daily,at_f20,w1,5,2.55156666667,-1.62934610022,6.73247943355,0.165430470955,,,,False,0
+B1,Return%,pp,bollinger,B@f-B@daily,at_f20,w4,5,4.39356666667,2.14107489091,6.64605844243,0.00563361396096,,,,False,0
+B1,Return%,pp,bollinger,B@f-B@daily,at_f20,w3,5,-2.92563333333,-6.17468730673,0.323420640061,0.0667615947797,,,,False,0
+B1,Return%,pp,bollinger,B@f-B@daily,at_f40,pooled,15,2.84733333333,0.885110358469,4.8095563082,0.00764414199635,,,,False,0
+B1,Return%,pp,bollinger,B@f-B@daily,at_f40,w1,5,6.7367,4.48875493887,8.98464506113,0.00113984007388,,,,False,0
+B1,Return%,pp,bollinger,B@f-B@daily,at_f40,w4,5,2.59366666667,1.23244941761,3.95488391572,0.006127468789,,,,False,0
+B1,Return%,pp,bollinger,B@f-B@daily,at_f40,w3,5,-0.788366666667,-3.25644370158,1.67971036825,0.425255305384,,,,False,0
+B1,Return%,pp,bollinger,B@f-B@daily,at_f60,pooled,15,2.29845555556,0.649948095724,3.94696301539,0.00973497359798,,,,False,0
+B1,Return%,pp,bollinger,B@f-B@daily,at_f60,w1,5,6.05436666667,4.71124190568,7.39749142766,0.00023448945056,,,,False,0
+B1,Return%,pp,bollinger,B@f-B@daily,at_f60,w4,5,1.06896666667,0.34353054297,1.79440279036,0.014960024914,,,,False,0
+B1,Return%,pp,bollinger,B@f-B@daily,at_f60,w3,5,-0.227966666667,-1.98481563686,1.52888230352,0.736864541175,,,,False,0
+B1,Return%,pp,bollinger,B@f-B@daily,at_f80,pooled,15,1.15275555556,0.325267756119,1.98024335499,0.00978416430088,,,,False,0
+B1,Return%,pp,bollinger,B@f-B@daily,at_f80,w1,5,3.06096666667,2.41444334907,3.70748998426,0.000193430304191,,,,False,0
+B1,Return%,pp,bollinger,B@f-B@daily,at_f80,w4,5,0.4187,0.126164749629,0.711235250371,0.0164852630901,,,,False,0
+B1,Return%,pp,bollinger,B@f-B@daily,at_f80,w3,5,-0.0214,-0.933557361568,0.890757361568,0.951189784401,,,,False,0
+B1,Return%,pp,bollinger,B@f-B@daily,at_daily,pooled,15,0,0,0,,,,,False,0
+B1,Return%,pp,bollinger,B@f-B@daily,at_daily,w1,5,0,0,0,,,,,False,0
+B1,Return%,pp,bollinger,B@f-B@daily,at_daily,w4,5,0,0,0,,,,,False,0
+B1,Return%,pp,bollinger,B@f-B@daily,at_daily,w3,5,0,0,0,,,,,False,0
+B1,Sharpe,Sharpe units,bollinger,B@f-B@daily,level,pooled,15,0.190494888889,0.0857454061731,0.295244371605,0.00160031298598,,,,False,0
+B1,Sharpe,Sharpe units,bollinger,B@f-B@daily,level,w1,5,0.430733333333,0.327487502172,0.533979164495,0.000317375846797,,,,False,0
+B1,Sharpe,Sharpe units,bollinger,B@f-B@daily,level,w4,5,0.10782,0.0504158549149,0.165224145085,0.00644998488564,,,,False,0
+B1,Sharpe,Sharpe units,bollinger,B@f-B@daily,level,w3,5,0.0329313333333,-0.0499418912825,0.115804557949,0.331816847249,,,,False,0
+B1,Sharpe,Sharpe units,bollinger,B@f-B@daily,trend,pooled,15,-0.034388021309,-0.0519990652259,-0.0167769773921,0.0009115771384,,,,False,0
+B1,Sharpe,Sharpe units,bollinger,B@f-B@daily,trend,w1,5,-0.072968456621,-0.0940582825543,-0.0518786306877,0.000656454320136,,,,False,0
+B1,Sharpe,Sharpe units,bollinger,B@f-B@daily,trend,w4,5,-0.0243474520548,-0.0373692217832,-0.0113256823264,0.00655537593523,,,,False,0
+B1,Sharpe,Sharpe units,bollinger,B@f-B@daily,trend,w3,5,-0.00584815525114,-0.0203519880737,0.00865567757144,0.325606470867,,,,False,0
+B1,Sharpe,Sharpe units,bollinger,B@f-B@daily,at_f10,pooled,15,0.296586666667,0.149165571734,0.444007761599,0.000712634626918,,,,False,0
+B1,Sharpe,Sharpe units,bollinger,B@f-B@daily,at_f10,w1,5,0.614223333333,0.423210771406,0.805235895261,0.000870281548434,,,,False,0
+B1,Sharpe,Sharpe units,bollinger,B@f-B@daily,at_f10,w4,5,0.214346666667,0.101045057021,0.327648276313,0.00628630043627,,,,False,0
+B1,Sharpe,Sharpe units,bollinger,B@f-B@daily,at_f10,w3,5,0.06119,-0.0759922686431,0.198372268643,0.283269485858,,,,False,0
+B1,Sharpe,Sharpe units,bollinger,B@f-B@daily,at_f20,pooled,15,0.275626666667,0.123055963843,0.428197369491,0.00168368515511,,,,False,0
+B1,Sharpe,Sharpe units,bollinger,B@f-B@daily,at_f20,w1,5,0.619463333333,0.463616424963,0.775310241703,0.000383282263363,,,,False,0
+B1,Sharpe,Sharpe units,bollinger,B@f-B@daily,at_f20,w4,5,0.172143333333,0.0751214184077,0.269165248259,0.00789444102285,,,,False,0
+B1,Sharpe,Sharpe units,bollinger,B@f-B@daily,at_f20,w3,5,0.0352733333333,-0.0915171806806,0.162063847347,0.48297396823,,,,False,0
+B1,Sharpe,Sharpe units,bollinger,B@f-B@daily,at_f40,pooled,15,0.204074444444,0.0861971453353,0.321951743554,0.00231623197367,,,,False,0
+B1,Sharpe,Sharpe units,bollinger,B@f-B@daily,at_f40,w1,5,0.477453333333,0.364824721304,0.590081945362,0.000298160231834,,,,False,0
+B1,Sharpe,Sharpe units,bollinger,B@f-B@daily,at_f40,w4,5,0.0996466666667,0.0492680712955,0.150025262038,0.00535728555522,,,,False,0
+B1,Sharpe,Sharpe units,bollinger,B@f-B@daily,at_f40,w3,5,0.0351233333333,-0.0608543796015,0.131101046268,0.367066129343,,,,False,0
+B1,Sharpe,Sharpe units,bollinger,B@f-B@daily,at_f60,pooled,15,0.122225555556,0.0417776569484,0.202673454163,0.00571406510715,,,,False,0
+B1,Sharpe,Sharpe units,bollinger,B@f-B@daily,at_f60,w1,5,0.307406666667,0.218755747625,0.396057585709,0.000650829158478,,,,False,0
+B1,Sharpe,Sharpe units,bollinger,B@f-B@daily,at_f60,w4,5,0.0383566666667,0.00359337427534,0.073119959058,0.0375323682748,,,,False,0
+B1,Sharpe,Sharpe units,bollinger,B@f-B@daily,at_f60,w3,5,0.0209133333333,-0.0524687950714,0.094295461738,0.473064490993,,,,False,0
+B1,Sharpe,Sharpe units,bollinger,B@f-B@daily,at_f80,pooled,15,0.0539611111111,0.0180038797938,0.0899183424284,0.00618628903684,,,,False,0
+B1,Sharpe,Sharpe units,bollinger,B@f-B@daily,at_f80,w1,5,0.13512,0.0920078740296,0.17823212597,0.000960314691984,,,,False,0
+B1,Sharpe,Sharpe units,bollinger,B@f-B@daily,at_f80,w4,5,0.0146066666667,-0.000963105916334,0.0301764392497,0.0597518715573,,,,False,0
+B1,Sharpe,Sharpe units,bollinger,B@f-B@daily,at_f80,w3,5,0.0121566666667,-0.0278682465396,0.0521815798729,0.446545997116,,,,False,0
+B1,Sharpe,Sharpe units,bollinger,B@f-B@daily,at_daily,pooled,15,0,0,0,,,,,False,0
+B1,Sharpe,Sharpe units,bollinger,B@f-B@daily,at_daily,w1,5,0,0,0,,,,,False,0
+B1,Sharpe,Sharpe units,bollinger,B@f-B@daily,at_daily,w4,5,0,0,0,,,,,False,0
+B1,Sharpe,Sharpe units,bollinger,B@f-B@daily,at_daily,w3,5,0,0,0,,,,,False,0
+B1,MaxDD%,pp,bollinger,B@f-B@daily,level,pooled,15,4.47794444444,2.7810540429,6.17483484599,5.88771247206e-05,,,,False,0
+B1,MaxDD%,pp,bollinger,B@f-B@daily,level,w1,5,8.4644,7.09106417053,9.83773582947,6.84059778703e-05,,,,False,0
+B1,MaxDD%,pp,bollinger,B@f-B@daily,level,w4,5,2.95804666667,1.81331941841,4.10277391492,0.00199861171466,,,,False,0
+B1,MaxDD%,pp,bollinger,B@f-B@daily,level,w3,5,2.01138666667,1.19548537629,2.82728795705,0.00238427972794,,,,False,0
+B1,MaxDD%,pp,bollinger,B@f-B@daily,trend,pooled,15,-0.940504079148,-1.21374924128,-0.667258917016,3.44476766297e-06,,,,False,0
+B1,MaxDD%,pp,bollinger,B@f-B@daily,trend,w1,5,-1.55680547945,-1.81443771179,-1.29917324712,7.39676227221e-05,,,,False,0
+B1,MaxDD%,pp,bollinger,B@f-B@daily,trend,w4,5,-0.726139817352,-0.996847889286,-0.455431745418,0.00173636506208,,,,False,0
+B1,MaxDD%,pp,bollinger,B@f-B@daily,trend,w3,5,-0.538566940639,-0.743948247059,-0.33318563422,0.00189121860871,,,,False,0
+B1,MaxDD%,pp,bollinger,B@f-B@daily,at_f10,pooled,15,8.70556666667,6.48478491068,10.9263484227,7.64261108652e-07,,,,False,0
+B1,MaxDD%,pp,bollinger,B@f-B@daily,at_f10,w1,5,13.6334,11.5411984013,15.7256015987,5.48780106313e-05,,,,False,0
+B1,MaxDD%,pp,bollinger,B@f-B@daily,at_f10,w4,5,7.16443333333,5.10063009368,9.22823657299,0.000648036782739,,,,False,0
+B1,MaxDD%,pp,bollinger,B@f-B@daily,at_f10,w3,5,5.31886666667,3.15966613648,7.47806719685,0.00239109660377,,,,False,0
+B1,MaxDD%,pp,bollinger,B@f-B@daily,at_f20,pooled,15,6.53793333333,4.10789305006,8.96797361661,4.84724718706e-05,,,,False,0
+B1,MaxDD%,pp,bollinger,B@f-B@daily,at_f20,w1,5,12.1433666667,10.0252009468,14.2615323866,9.10617768777e-05,,,,False,0
+B1,MaxDD%,pp,bollinger,B@f-B@daily,at_f20,w4,5,4.4038,2.1219294588,6.6856705412,0.00585304721377,,,,False,0
+B1,MaxDD%,pp,bollinger,B@f-B@daily,at_f20,w3,5,3.06663333333,1.77961892226,4.35364774441,0.0027068346431,,,,False,0
+B1,MaxDD%,pp,bollinger,B@f-B@daily,at_f40,pooled,15,4.0199,1.97653307263,6.06326692737,0.000857558326576,,,,False,0
+B1,MaxDD%,pp,bollinger,B@f-B@daily,at_f40,w1,5,8.8629,6.91608853838,10.8097114616,0.000225568669177,,,,False,0
+B1,MaxDD%,pp,bollinger,B@f-B@daily,at_f40,w4,5,1.95563333333,0.874658737111,3.03660792956,0.00736987848658,,,,False,0
+B1,MaxDD%,pp,bollinger,B@f-B@daily,at_f40,w3,5,1.24116666667,0.777338795485,1.70499453785,0.00175221935169,,,,False,0
+B1,MaxDD%,pp,bollinger,B@f-B@daily,at_f60,pooled,15,2.20268888889,0.8160625291,3.58931524868,0.00425287721195,,,,False,0
+B1,MaxDD%,pp,bollinger,B@f-B@daily,at_f60,w1,5,5.4362,3.79744971538,7.07495028462,0.000772114036742,,,,False,0
+B1,MaxDD%,pp,bollinger,B@f-B@daily,at_f60,w4,5,0.8414,0.189587853068,1.49321214693,0.0230848796768,,,,False,0
+B1,MaxDD%,pp,bollinger,B@f-B@daily,at_f60,w3,5,0.330466666667,-0.164427034482,0.825360367816,0.137354823571,,,,False,0
+B1,MaxDD%,pp,bollinger,B@f-B@daily,at_f80,pooled,15,0.923633333333,0.338582667258,1.50868399941,0.00443446739106,,,,False,0
+B1,MaxDD%,pp,bollinger,B@f-B@daily,at_f80,w1,5,2.24613333333,1.57167128945,2.92059537721,0.00076059589161,,,,False,0
+B1,MaxDD%,pp,bollinger,B@f-B@daily,at_f80,w4,5,0.424966666667,-0.0150678008916,0.865001134225,0.0551498358321,,,,False,0
+B1,MaxDD%,pp,bollinger,B@f-B@daily,at_f80,w3,5,0.0998,-0.365271370036,0.564871370036,0.583384692851,,,,False,0
+B1,MaxDD%,pp,bollinger,B@f-B@daily,at_daily,pooled,15,0,0,0,,,,,False,0
+B1,MaxDD%,pp,bollinger,B@f-B@daily,at_daily,w1,5,0,0,0,,,,,False,0
+B1,MaxDD%,pp,bollinger,B@f-B@daily,at_daily,w4,5,0,0,0,,,,,False,0
+B1,MaxDD%,pp,bollinger,B@f-B@daily,at_daily,w3,5,0,0,0,,,,,False,0
+B1,trades,trades,bollinger,B@f-B@daily,level,pooled,15,-299.963555556,-374.234623144,-225.692487967,5.36158290083e-07,,,,False,0
+B1,trades,trades,bollinger,B@f-B@daily,level,w1,5,-433.248,-600.32038632,-266.17561368,0.00197233322106,,,,False,0
+B1,trades,trades,bollinger,B@f-B@daily,level,w4,5,-285.438,-322.955480999,-247.920519001,2.96907663726e-05,,,,False,0
+B1,trades,trades,bollinger,B@f-B@daily,level,w3,5,-181.204666667,-258.124544457,-104.284788877,0.00282391461285,,,,False,0
+B1,trades,trades,bollinger,B@f-B@daily,trend,pooled,15,60.6396468798,46.2174861397,75.0618076199,3.30764206989e-07,,,,False,0
+B1,trades,trades,bollinger,B@f-B@daily,trend,w1,5,87.2319452055,55.6773899957,118.786500415,0.0015492669428,,,,False,0
+B1,trades,trades,bollinger,B@f-B@daily,trend,w4,5,57.1593150685,49.1324250499,65.1862050871,3.86069297721e-05,,,,False,0
+B1,trades,trades,bollinger,B@f-B@daily,trend,w3,5,37.5276803653,23.9576403101,51.0977204205,0.00154714579221,,,,False,0
+B1,trades,trades,bollinger,B@f-B@daily,at_f10,pooled,15,-576.886666667,-705.530500632,-448.242832702,1.50998328446e-07,,,,False,0
+B1,trades,trades,bollinger,B@f-B@daily,at_f10,w1,5,-812.563333333,-1077.88363316,-547.243033504,0.00104912731063,,,,False,0
+B1,trades,trades,bollinger,B@f-B@daily,at_f10,w4,5,-559.363333333,-632.826833217,-485.89983345,2.95974675712e-05,,,,False,0
+B1,trades,trades,bollinger,B@f-B@daily,at_f10,w3,5,-358.733333333,-485.423413874,-232.043252793,0.00141458190909,,,,False,0
+B1,trades,trades,bollinger,B@f-B@daily,at_f20,pooled,15,-418.691111111,-529.547868899,-307.834353323,1.18374484114e-06,,,,False,0
+B1,trades,trades,bollinger,B@f-B@daily,at_f20,w1,5,-619.32,-879.169783237,-359.470216763,0.00270418578635,,,,False,0
+B1,trades,trades,bollinger,B@f-B@daily,at_f20,w4,5,-380.866666667,-448.586827427,-313.146505907,9.82184512991e-05,,,,False,0
+B1,trades,trades,bollinger,B@f-B@daily,at_f20,w3,5,-255.886666667,-368.655084797,-143.118248537,0.00324426032472,,,,False,0
+B1,trades,trades,bollinger,B@f-B@daily,at_f40,pooled,15,-264.892222222,-336.131759356,-193.652685088,1.42018705622e-06,,,,False,0
+B1,trades,trades,bollinger,B@f-B@daily,at_f40,w1,5,-392.42,-562.085894796,-222.754105204,0.00302293080842,,,,False,0
+B1,trades,trades,bollinger,B@f-B@daily,at_f40,w4,5,-250.696666667,-272.922083239,-228.471250094,6.19518146256e-06,,,,False,0
+B1,trades,trades,bollinger,B@f-B@daily,at_f40,w3,5,-151.56,-211.009069371,-92.1109306294,0.00210257091438,,,,False,0
+B1,trades,trades,bollinger,B@f-B@daily,at_f60,pooled,15,-164.236666667,-208.039632003,-120.433701331,1.28886901913e-06,,,,False,0
+B1,trades,trades,bollinger,B@f-B@daily,at_f60,w1,5,-235.373333333,-337.633535137,-133.11313153,0.00307769929945,,,,False,0
+B1,trades,trades,bollinger,B@f-B@daily,at_f60,w4,5,-158.683333333,-185.752656642,-131.614010025,8.33926666315e-05,,,,False,0
+B1,trades,trades,bollinger,B@f-B@daily,at_f60,w3,5,-98.6533333333,-165.508800689,-31.7978659777,0.0148897740132,,,,False,0
+B1,trades,trades,bollinger,B@f-B@daily,at_f80,pooled,15,-75.1111111111,-96.7595574526,-53.4626647696,3.14668533934e-06,,,,False,0
+B1,trades,trades,bollinger,B@f-B@daily,at_f80,w1,5,-106.563333333,-148.027917662,-65.0987490042,0.00204006289281,,,,False,0
+B1,trades,trades,bollinger,B@f-B@daily,at_f80,w4,5,-77.58,-88.4193466287,-66.7406533713,3.78365537102e-05,,,,False,0
+B1,trades,trades,bollinger,B@f-B@daily,at_f80,w3,5,-41.19,-88.8735992957,6.49359929572,0.0744898452458,,,,False,0
+B1,trades,trades,bollinger,B@f-B@daily,at_daily,pooled,15,0,0,0,,,,,False,0
+B1,trades,trades,bollinger,B@f-B@daily,at_daily,w1,5,0,0,0,,,,,False,0
+B1,trades,trades,bollinger,B@f-B@daily,at_daily,w4,5,0,0,0,,,,,False,0
+B1,trades,trades,bollinger,B@f-B@daily,at_daily,w3,5,0,0,0,,,,,False,0
+B1,invested_fraction,pp,bollinger,B@f-B@daily,level,pooled,15,-11.7672048538,-13.6042865779,-9.93012312981,1.61819712192e-09,,,,False,0
+B1,invested_fraction,pp,bollinger,B@f-B@daily,level,w1,5,-15.2111004472,-17.7088360673,-12.7133648271,7.17262891841e-05,,,,False,0
+B1,invested_fraction,pp,bollinger,B@f-B@daily,level,w4,5,-11.4042037213,-12.9709707966,-9.83743664592,3.53913132299e-05,,,,False,0
+B1,invested_fraction,pp,bollinger,B@f-B@daily,level,w3,5,-8.68631039306,-11.733508556,-5.63911223014,0.00137908976493,,,,False,0
+B1,invested_fraction,pp,bollinger,B@f-B@daily,trend,pooled,15,2.97950147357,2.59125496534,3.36774798181,1.48086720286e-10,,,,False,0
+B1,invested_fraction,pp,bollinger,B@f-B@daily,trend,w1,5,3.71236472821,3.38807860083,4.03665085559,5.84043612298e-06,,,,False,0
+B1,invested_fraction,pp,bollinger,B@f-B@daily,trend,w4,5,2.95433433017,2.62864458355,3.28002407679,1.47578058274e-05,,,,False,0
+B1,invested_fraction,pp,bollinger,B@f-B@daily,trend,w3,5,2.27180536235,1.60882022239,2.9347905023,0.000681391135445,,,,False,0
+B1,invested_fraction,pp,bollinger,B@f-B@daily,at_f10,pooled,15,-29.8992626211,-33.3141033797,-26.4844218626,2.52124100007e-11,,,,False,0
+B1,invested_fraction,pp,bollinger,B@f-B@daily,at_f10,w1,5,-36.5106750416,-38.5963079539,-34.4250421294,1.07211731149e-06,,,,False,0
+B1,invested_fraction,pp,bollinger,B@f-B@daily,at_f10,w4,5,-29.8219891759,-32.3535127424,-27.2904656093,5.21044365487e-06,,,,False,0
+B1,invested_fraction,pp,bollinger,B@f-B@daily,at_f10,w3,5,-23.3651236459,-28.6466570142,-18.0835902776,0.000252354628725,,,,False,0
+B1,invested_fraction,pp,bollinger,B@f-B@daily,at_f20,pooled,15,-17.3094005644,-20.3202025503,-14.2985985785,6.59368911585e-09,,,,False,0
+B1,invested_fraction,pp,bollinger,B@f-B@daily,at_f20,w1,5,-22.5799715545,-26.3161080141,-18.8438350949,7.3922857559e-05,,,,False,0
+B1,invested_fraction,pp,bollinger,B@f-B@daily,at_f20,w4,5,-16.9260341175,-20.5582110808,-13.2938571542,0.000205845469429,,,,False,0
+B1,invested_fraction,pp,bollinger,B@f-B@daily,at_f20,w3,5,-12.4221960213,-18.1232612505,-6.72113079202,0.00376690402314,,,,False,0
+B1,invested_fraction,pp,bollinger,B@f-B@daily,at_f40,pooled,15,-7.06229858884,-8.82494134857,-5.29965582912,5.8968376568e-07,,,,False,0
+B1,invested_fraction,pp,bollinger,B@f-B@daily,at_f40,w1,5,-10.1413316329,-14.0883615557,-6.19430171014,0.00204193264298,,,,False,0
+B1,invested_fraction,pp,bollinger,B@f-B@daily,at_f40,w4,5,-6.3134397005,-7.91743459483,-4.70944480616,0.000398180773495,,,,False,0
+B1,invested_fraction,pp,bollinger,B@f-B@daily,at_f40,w3,5,-4.73212443312,-7.32065104277,-2.14359782347,0.00710223622559,,,,False,0
+B1,invested_fraction,pp,bollinger,B@f-B@daily,at_f60,pooled,15,-3.27731949107,-4.2311644358,-2.32347454635,3.51428000587e-06,,,,False,0
+B1,invested_fraction,pp,bollinger,B@f-B@daily,at_f60,w1,5,-4.85311474242,-7.2633540814,-2.44287540343,0.00502297371182,,,,False,0
+B1,invested_fraction,pp,bollinger,B@f-B@daily,at_f60,w4,5,-2.85883503271,-3.80720473057,-1.91046533486,0.0011145692386,,,,False,0
+B1,invested_fraction,pp,bollinger,B@f-B@daily,at_f60,w3,5,-2.12000869809,-3.38330570108,-0.856711695106,0.00959452757061,,,,False,0
+B1,invested_fraction,pp,bollinger,B@f-B@daily,at_f80,pooled,15,-1.28774300379,-1.70061451864,-0.874871488942,1.02777719644e-05,,,,False,0
+B1,invested_fraction,pp,bollinger,B@f-B@daily,at_f80,w1,5,-1.97040926461,-2.94933535072,-0.991483178495,0.0050294188296,,,,False,0
+B1,invested_fraction,pp,bollinger,B@f-B@daily,at_f80,w4,5,-1.10072057986,-1.65288530366,-0.548555856052,0.00520834329715,,,,False,0
+B1,invested_fraction,pp,bollinger,B@f-B@daily,at_f80,w3,5,-0.792099166906,-1.33727882832,-0.246919505496,0.0156824169665,,,,False,0
+B1,invested_fraction,pp,bollinger,B@f-B@daily,at_daily,pooled,15,0,0,0,,,,,False,0
+B1,invested_fraction,pp,bollinger,B@f-B@daily,at_daily,w1,5,0,0,0,,,,,False,0
+B1,invested_fraction,pp,bollinger,B@f-B@daily,at_daily,w4,5,0,0,0,,,,,False,0
+B1,invested_fraction,pp,bollinger,B@f-B@daily,at_daily,w3,5,0,0,0,,,,,False,0
+B2,Return%,pp,moving_average,DC-B,level,pooled,15,0.161768888889,-1.78863133273,2.11216911051,0.861356428382,,,,False,0
+B2,Return%,pp,moving_average,DC-B,level,w1,5,-1.2205,-4.24537061775,1.80437061775,0.325318081093,,,,False,0
+B2,Return%,pp,moving_average,DC-B,level,w4,5,1.30240666667,-3.46794952505,6.07276285838,0.490640840905,,,,False,0
+B2,Return%,pp,moving_average,DC-B,level,w3,5,0.4034,-4.95624813247,5.76304813247,0.844680514965,,,,False,0
+B2,Return%,pp,moving_average,DC-B,trend,pooled,15,-0.0357597564688,-0.283192069285,0.211672556347,0.761148420385,,,,False,0
+B2,Return%,pp,moving_average,DC-B,trend,w1,5,0.0118894063927,-0.316815036369,0.340593849155,0.924838764242,,,,False,0
+B2,Return%,pp,moving_average,DC-B,trend,w4,5,0.212545114155,-0.517102864557,0.942193092867,0.46400403507,,,,False,0
+B2,Return%,pp,moving_average,DC-B,trend,w3,5,-0.331713789954,-0.712257151967,0.0488295720588,0.0727485396237,,,,False,0
+B2,Return%,pp,moving_average,DC-B,crossover_point,pooled,15,-0.102666666667,-2.35964766643,2.1543143331,0.923662227233,,,,False,0
+B2,Return%,pp,moving_average,DC-B,crossover_point,w1,5,-2.60533333333,-6.09394836219,0.883281695522,0.106808628655,,,,False,0
+B2,Return%,pp,moving_average,DC-B,crossover_point,w4,5,1.962,-3.41469791647,7.33869791647,0.368293672287,,,,False,0
+B2,Return%,pp,moving_average,DC-B,crossover_point,w3,5,0.335333333333,-4.94629968143,5.61696634809,0.868640614179,,,,False,0
+B2,Return%,pp,moving_average,DC-B,at_f10,pooled,15,0.413022222222,-1.13646240892,1.96250685337,0.576587851485,,,,False,0
+B2,Return%,pp,moving_average,DC-B,at_f10,w1,5,0.147866666667,-3.52891274966,3.82464608299,0.916472931877,,,,False,0
+B2,Return%,pp,moving_average,DC-B,at_f10,w4,5,0.108333333333,-3.25308625161,3.46975291827,0.933001324725,,,,False,0
+B2,Return%,pp,moving_average,DC-B,at_f10,w3,5,0.982866666667,-3.07752864017,5.0432619735,0.538361204079,,,,False,0
+B2,Return%,pp,moving_average,DC-B,at_f20,pooled,15,0.440722222222,-1.39772021717,2.27916466161,0.615159186371,,,,False,0
+B2,Return%,pp,moving_average,DC-B,at_f20,w1,5,-1.06326666667,-4.68232081914,2.55578748581,0.460451757074,,,,False,0
+B2,Return%,pp,moving_average,DC-B,at_f20,w4,5,0.7497,-3.23873753508,4.73813753508,0.629316888781,,,,False,0
+B2,Return%,pp,moving_average,DC-B,at_f20,w3,5,1.63573333333,-3.17776141366,6.44922808033,0.398848733241,,,,False,0
+B2,Return%,pp,moving_average,DC-B,at_f40,pooled,15,0.0981555555556,-2.08313214599,2.2794432571,0.924481103063,,,,False,0
+B2,Return%,pp,moving_average,DC-B,at_f40,w1,5,-2.01416666667,-5.66820065257,1.63986731923,0.20065796482,,,,False,0
+B2,Return%,pp,moving_average,DC-B,at_f40,w4,5,1.50566666667,-3.53960707148,6.55094040481,0.453920234762,,,,False,0
+B2,Return%,pp,moving_average,DC-B,at_f40,w3,5,0.802966666667,-4.81294324075,6.41887657408,0.71165354191,,,,False,0
+B2,Return%,pp,moving_average,DC-B,at_f60,pooled,15,-0.0941111111111,-2.46190966306,2.27368744084,0.933271953333,,,,False,0
+B2,Return%,pp,moving_average,DC-B,at_f60,w1,5,-2.0388,-4.89224237545,0.814642375448,0.118288279435,,,,False,0
+B2,Return%,pp,moving_average,DC-B,at_f60,w4,5,2.08953333333,-3.8243181645,8.00338483117,0.382136843114,,,,False,0
+B2,Return%,pp,moving_average,DC-B,at_f60,w3,5,-0.333066666667,-6.57364645477,5.90751312143,0.889369020652,,,,False,0
+B2,Return%,pp,moving_average,DC-B,at_f80,pooled,15,-0.0489444444444,-2.50591501124,2.40802612235,0.966523706525,,,,False,0
+B2,Return%,pp,moving_average,DC-B,at_f80,w1,5,-1.13413333333,-3.26921989202,1.00095322535,0.214283642176,,,,False,0
+B2,Return%,pp,moving_average,DC-B,at_f80,w4,5,2.0588,-4.73371517148,8.85131517148,0.447416948132,,,,False,0
+B2,Return%,pp,moving_average,DC-B,at_f80,w3,5,-1.0715,-7.60412937886,5.46112937886,0.672445796627,,,,False,0
+B2,Return%,pp,moving_average,DC-B,at_daily,pooled,15,0.263333333333,-2.40847552212,2.93514218878,0.835629170612,,,,False,0
+B2,Return%,pp,moving_average,DC-B,at_daily,w1,5,0.110666666667,-2.60319760818,2.82453094152,0.915312050132,,,,False,0
+B2,Return%,pp,moving_average,DC-B,at_daily,w4,5,2.056,-5.6920819561,9.8040819561,0.50215220793,,,,False,0
+B2,Return%,pp,moving_average,DC-B,at_daily,w3,5,-1.37666666667,-8.21674158143,5.4634082481,0.606101218192,,,,False,0
+B2,Return%,pp,moving_average,DC-B,at_obs,pooled,15,0.131911111111,-2.09993786857,2.36376009079,0.900928744632,,,,False,0
+B2,Return%,pp,moving_average,DC-B,at_obs,w1,5,-1.9343,-5.69409946826,1.82549946826,0.226372123227,,,,False,0
+B2,Return%,pp,moving_average,DC-B,at_obs,w4,5,1.62786666667,-3.63456459574,6.89029792907,0.438840412615,,,,False,0
+B2,Return%,pp,moving_average,DC-B,at_obs,w3,5,0.702166666667,-5.01177433409,6.41610766742,0.750131059283,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DC-B,level,pooled,15,0.0175193333333,-0.0758350589334,0.1108737256,0.693393916591,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DC-B,level,w1,5,-0.068326,-0.213864844806,0.0772128448062,0.262379910614,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DC-B,level,w4,5,0.0708166666667,-0.173337941434,0.314971274768,0.465788754213,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DC-B,level,w3,5,0.0500673333333,-0.175396011656,0.275530678322,0.570892192022,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DC-B,trend,pooled,15,-0.000570694063927,-0.0135195113433,0.0123781232155,0.926029879555,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DC-B,trend,w1,5,0.00755040182648,-0.0168388037403,0.0319396073933,0.438510057034,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DC-B,trend,w4,5,0.0073038630137,-0.028980359161,0.0435880851884,0.606047745789,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DC-B,trend,w3,5,-0.016566347032,-0.0338634472532,0.000730753189249,0.0564404607535,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DC-B,crossover_point,pooled,15,0.0247777777778,-0.0729813447271,0.122536900283,0.595259458115,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DC-B,crossover_point,w1,5,-0.0759333333333,-0.194321001816,0.0424543351493,0.149544835996,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DC-B,crossover_point,w4,5,0.104,-0.17101183583,0.37901183583,0.352985620404,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DC-B,crossover_point,w3,5,0.0462666666667,-0.168157357754,0.260690691087,0.581398402525,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DC-B,at_f10,pooled,15,0.0294811111111,-0.0700061069187,0.128968329141,0.535310788391,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DC-B,at_f10,w1,5,-0.04367,-0.262147543941,0.174807543941,0.60848827292,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DC-B,at_f10,w4,5,0.0311133333333,-0.191020611107,0.253247277773,0.717175275817,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DC-B,at_f10,w3,5,0.101,-0.137544229516,0.339544229516,0.304967699503,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DC-B,at_f20,pooled,15,0.0293855555556,-0.0681515640817,0.126922675193,0.528618764646,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DC-B,at_f20,w1,5,-0.0783033333333,-0.277983869093,0.121377202427,0.337462057531,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DC-B,at_f20,w4,5,0.0516066666667,-0.164805495017,0.26801882835,0.544115254031,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DC-B,at_f20,w3,5,0.114853333333,-0.0932549564733,0.32296162314,0.200214522653,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DC-B,at_f40,pooled,15,0.00880777777778,-0.0881807940977,0.105796349653,0.848368479855,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DC-B,at_f40,w1,5,-0.09811,-0.236884469505,0.0406644695053,0.121154549735,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DC-B,at_f40,w4,5,0.07569,-0.178859107713,0.330239107713,0.455438322542,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DC-B,at_f40,w3,5,0.0488433333333,-0.169612138796,0.267298805463,0.568372372899,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DC-B,at_f60,pooled,15,0.00467555555556,-0.101061961049,0.11041307216,0.925786551071,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DC-B,at_f60,w1,5,-0.0887366666667,-0.210183948819,0.0327106154857,0.112386872587,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DC-B,at_f60,w4,5,0.09894,-0.189704151237,0.387584151237,0.39514301626,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DC-B,at_f60,w3,5,0.00382333333333,-0.250572646723,0.258219313389,0.968715819792,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DC-B,at_f80,pooled,15,0.0152466666667,-0.09432405342,0.124817386753,0.769747155846,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DC-B,at_f80,w1,5,-0.03281,-0.125181490882,0.0595614908817,0.379874147838,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DC-B,at_f80,w4,5,0.0967333333333,-0.228266016735,0.421732683402,0.455027722039,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DC-B,at_f80,w3,5,-0.0181833333333,-0.29690888757,0.260542220904,0.865074497689,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DC-B,at_daily,pooled,15,0.0298666666667,-0.0908289523931,0.150562285726,0.603918902997,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DC-B,at_daily,w1,5,0.0169333333333,-0.0925935844879,0.126460251155,0.689850718059,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DC-B,at_daily,w4,5,0.0970666666667,-0.270352762635,0.464486095968,0.503928667148,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DC-B,at_daily,w3,5,-0.0244,-0.33201394079,0.28321394079,0.836476816606,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DC-B,at_obs,pooled,15,0.00956222222222,-0.0898666689506,0.108991113395,0.839551698906,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DC-B,at_obs,w1,5,-0.0959733333333,-0.239848075888,0.0479014092217,0.13766048009,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DC-B,at_obs,w4,5,0.08005,-0.181879602895,0.341979602895,0.443939281338,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DC-B,at_obs,w3,5,0.04461,-0.181744415831,0.270964415831,0.61334910732,,,,False,0
+B2,MaxDD%,pp,moving_average,DC-B,level,pooled,15,0.148562222222,-1.02941139349,1.32653583793,0.790727415118,,,,False,0
+B2,MaxDD%,pp,moving_average,DC-B,level,w1,5,-0.385706666667,-0.930082120442,0.158668787109,0.120556116575,,,,False,0
+B2,MaxDD%,pp,moving_average,DC-B,level,w4,5,0.63548,-3.57736418982,4.84832418982,0.696866810181,,,,False,0
+B2,MaxDD%,pp,moving_average,DC-B,level,w3,5,0.195913333333,-2.11926324924,2.5110899159,0.825787604724,,,,False,0
+B2,MaxDD%,pp,moving_average,DC-B,trend,pooled,15,0.0528343074581,-0.0831949474233,0.18886356234,0.418805486075,,,,False,0
+B2,MaxDD%,pp,moving_average,DC-B,trend,w1,5,0.041097716895,-0.141587997233,0.223783431023,0.566093476033,,,,False,0
+B2,MaxDD%,pp,moving_average,DC-B,trend,w4,5,0.173610410959,-0.296032052816,0.643252874733,0.362734770496,,,,False,0
+B2,MaxDD%,pp,moving_average,DC-B,trend,w3,5,-0.0562052054795,-0.198881754165,0.0864713432059,0.335517597539,,,,False,0
+B2,MaxDD%,pp,moving_average,DC-B,crossover_point,pooled,15,0.539555555556,-0.877868993377,1.95698010449,0.427926905518,,,,False,0
+B2,MaxDD%,pp,moving_average,DC-B,crossover_point,w1,5,-0.480666666667,-2.94944943075,1.98811609742,0.617499782066,,,,False,0
+B2,MaxDD%,pp,moving_average,DC-B,crossover_point,w4,5,1.10933333333,-3.26076578301,5.47943244967,0.519813964448,,,,False,0
+B2,MaxDD%,pp,moving_average,DC-B,crossover_point,w3,5,0.99,-1.6812502705,3.6612502705,0.361635951634,,,,False,0
+B2,MaxDD%,pp,moving_average,DC-B,at_f10,pooled,15,-0.0626555555556,-1.02073415912,0.895423048008,0.89045036199,,,,False,0
+B2,MaxDD%,pp,moving_average,DC-B,at_f10,w1,5,-0.103933333333,-0.602833612777,0.394966946111,0.593996307851,,,,False,0
+B2,MaxDD%,pp,moving_average,DC-B,at_f10,w4,5,-0.334266666667,-3.85205027034,3.183516937,0.804950300037,,,,False,0
+B2,MaxDD%,pp,moving_average,DC-B,at_f10,w3,5,0.250233333333,-1.53673421892,2.03720088559,0.717238386282,,,,False,0
+B2,MaxDD%,pp,moving_average,DC-B,at_f20,pooled,15,0.174444444444,-1.10087302173,1.44976191062,0.773539524875,,,,False,0
+B2,MaxDD%,pp,moving_average,DC-B,at_f20,w1,5,-0.170233333333,-0.815875589469,0.475408922802,0.50471866171,,,,False,0
+B2,MaxDD%,pp,moving_average,DC-B,at_f20,w4,5,0.276266666667,-4.58351425499,5.13604758832,0.882234780466,,,,False,0
+B2,MaxDD%,pp,moving_average,DC-B,at_f20,w3,5,0.4173,-1.63717258248,2.47177258248,0.602909080272,,,,False,0
+B2,MaxDD%,pp,moving_average,DC-B,at_f40,pooled,15,0.0651222222222,-1.21322203871,1.34346648316,0.914546067585,,,,False,0
+B2,MaxDD%,pp,moving_average,DC-B,at_f40,w1,5,-0.820766666667,-1.92453224014,0.282998906809,0.107890652698,,,,False,0
+B2,MaxDD%,pp,moving_average,DC-B,at_f40,w4,5,0.764433333333,-3.40732059006,4.93618725673,0.6377007356,,,,False,0
+B2,MaxDD%,pp,moving_average,DC-B,at_f40,w3,5,0.2517,-2.50691845498,3.01031845498,0.812503202374,,,,False,0
+B2,MaxDD%,pp,moving_average,DC-B,at_f60,pooled,15,0.2016,-1.2029022698,1.6061022698,0.762721978082,,,,False,0
+B2,MaxDD%,pp,moving_average,DC-B,at_f60,w1,5,-0.7492,-2.02271276366,0.52431276366,0.177729813593,,,,False,0
+B2,MaxDD%,pp,moving_average,DC-B,at_f60,w4,5,1.23743333333,-3.49426266055,5.96912932721,0.50798848081,,,,False,0
+B2,MaxDD%,pp,moving_average,DC-B,at_f60,w3,5,0.116566666667,-2.5053609607,2.73849429404,0.907715496672,,,,False,0
+B2,MaxDD%,pp,moving_average,DC-B,at_f80,pooled,15,0.3643,-1.02820811259,1.75680811259,0.58359482008,,,,False,0
+B2,MaxDD%,pp,moving_average,DC-B,at_f80,w1,5,-0.0844,-1.14169308248,0.972893082479,0.835454035766,,,,False,0
+B2,MaxDD%,pp,moving_average,DC-B,at_f80,w4,5,1.23353333333,-3.63011060923,6.09717727589,0.520160570129,,,,False,0
+B2,MaxDD%,pp,moving_average,DC-B,at_f80,w3,5,-0.0562333333333,-2.73224970521,2.61978303855,0.956273210087,,,,False,0
+B2,MaxDD%,pp,moving_average,DC-B,at_daily,pooled,15,0.492666666667,-0.965973376545,1.95130670988,0.480741264361,,,,False,0
+B2,MaxDD%,pp,moving_average,DC-B,at_daily,w1,5,0.296666666667,-0.887939066013,1.48127239935,0.525134905204,,,,False,0
+B2,MaxDD%,pp,moving_average,DC-B,at_daily,w4,5,1.326,-3.78504205611,6.43704205611,0.511176761944,,,,False,0
+B2,MaxDD%,pp,moving_average,DC-B,at_daily,w3,5,-0.144666666667,-2.92231710439,2.63298377106,0.892016958074,,,,False,0
+B2,MaxDD%,pp,moving_average,DC-B,at_obs,pooled,15,0.108222222222,-1.1914281717,1.40787261614,0.86081289845,,,,False,0
+B2,MaxDD%,pp,moving_average,DC-B,at_obs,w1,5,-0.7742,-1.7720619651,0.223661965102,0.0975288117647,,,,False,0
+B2,MaxDD%,pp,moving_average,DC-B,at_obs,w4,5,0.8607,-3.43883414707,5.16023414707,0.607967314037,,,,False,0
+B2,MaxDD%,pp,moving_average,DC-B,at_obs,w3,5,0.238166666667,-2.52120921779,2.99754255113,0.822388412905,,,,False,0
+B2,trades,trades,moving_average,DC-B,level,pooled,15,-117.524,-148.772505871,-86.2754941293,1.24360868978e-06,,,,False,0
+B2,trades,trades,moving_average,DC-B,level,w1,5,-147.204,-220.928911074,-73.479088926,0.00517822844789,,,,False,0
+B2,trades,trades,moving_average,DC-B,level,w4,5,-91.648,-180.255574364,-3.04042563588,0.0453901424536,,,,False,0
+B2,trades,trades,moving_average,DC-B,level,w3,5,-113.72,-143.364762556,-84.0752374439,0.000440086071869,,,,False,0
+B2,trades,trades,moving_average,DC-B,trend,pooled,15,-18.8123957382,-27.9344183241,-9.69037315229,0.000578413762158,,,,False,0
+B2,trades,trades,moving_average,DC-B,trend,w1,5,-27.1912511416,-48.0855517342,-6.29695054891,0.0224928253129,,,,False,0
+B2,trades,trades,moving_average,DC-B,trend,w4,5,-9.16540639269,-34.8845502766,16.5537374912,0.378463704713,,,,False,0
+B2,trades,trades,moving_average,DC-B,trend,w3,5,-20.0805296804,-27.0335238025,-13.1275355582,0.00131232427732,,,,False,0
+B2,trades,trades,moving_average,DC-B,crossover_point,pooled,15,-18.2222222222,-77.0650571423,40.6206126978,0.517359536456,,,,False,0
+B2,trades,trades,moving_average,DC-B,crossover_point,w1,5,-10.9333333333,-147.463498116,125.596831449,0.834942099235,,,,False,0
+B2,trades,trades,moving_average,DC-B,crossover_point,w4,5,33.9333333333,-129.593129082,197.459795748,0.595385919197,,,,False,0
+B2,trades,trades,moving_average,DC-B,crossover_point,w3,5,-77.6666666667,-135.871299118,-19.4620342155,0.02074790097,,,,False,0
+B2,trades,trades,moving_average,DC-B,at_f10,pooled,15,-40.6655555556,-55.0028987849,-26.3282123262,2.82163474843e-05,,,,False,0
+B2,trades,trades,moving_average,DC-B,at_f10,w1,5,-50.5533333333,-89.6752505751,-11.4314160916,0.023008528976,,,,False,0
+B2,trades,trades,moving_average,DC-B,at_f10,w4,5,-46.92,-71.1765885049,-22.6634114951,0.00580524907962,,,,False,0
+B2,trades,trades,moving_average,DC-B,at_f10,w3,5,-24.5233333333,-51.579378157,2.5327114903,0.0655980317837,,,,False,0
+B2,trades,trades,moving_average,DC-B,at_f20,pooled,15,-81.8022222222,-99.6704928374,-63.9339516071,1.17077005348e-07,,,,False,0
+B2,trades,trades,moving_average,DC-B,at_f20,w1,5,-93.8033333333,-155.799844928,-31.8068217387,0.0136861371227,,,,False,0
+B2,trades,trades,moving_average,DC-B,at_f20,w4,5,-83.5433333333,-111.789141003,-55.2975256634,0.00119840824915,,,,False,0
+B2,trades,trades,moving_average,DC-B,at_f20,w3,5,-68.06,-86.1993150442,-49.9206849558,0.000479613699531,,,,False,0
+B2,trades,trades,moving_average,DC-B,at_f40,pooled,15,-117.644444444,-158.019879843,-77.2690090461,2.1289721081e-05,,,,False,0
+B2,trades,trades,moving_average,DC-B,at_f40,w1,5,-132.97,-219.693738528,-46.2462614723,0.0130847248716,,,,False,0
+B2,trades,trades,moving_average,DC-B,at_f40,w4,5,-86.8333333333,-210.931246844,37.2645801773,0.123988757508,,,,False,0
+B2,trades,trades,moving_average,DC-B,at_f40,w3,5,-133.13,-188.066568479,-78.1934315205,0.00254180079347,,,,False,0
+B2,trades,trades,moving_average,DC-B,at_f60,pooled,15,-156.863333333,-204.404734961,-109.321931706,5.53555331669e-06,,,,False,0
+B2,trades,trades,moving_average,DC-B,at_f60,w1,5,-200.23,-300.24157472,-100.21842528,0.00512789154917,,,,False,0
+B2,trades,trades,moving_average,DC-B,at_f60,w4,5,-114.57,-256.734885973,27.5948859733,0.0888656876282,,,,False,0
+B2,trades,trades,moving_average,DC-B,at_f60,w3,5,-155.79,-205.609298937,-105.970701063,0.000968639525794,,,,False,0
+B2,trades,trades,moving_average,DC-B,at_f80,pooled,15,-190.644444444,-255.292648904,-125.996239985,1.87550949634e-05,,,,False,0
+B2,trades,trades,moving_average,DC-B,at_f80,w1,5,-258.463333333,-400.023507096,-116.903159571,0.00713397491018,,,,False,0
+B2,trades,trades,moving_average,DC-B,at_f80,w4,5,-126.373333333,-310.732048366,57.9853816991,0.129761424196,,,,False,0
+B2,trades,trades,moving_average,DC-B,at_f80,w3,5,-187.096666667,-238.690523054,-135.50281028,0.000547378549886,,,,False,0
+B2,trades,trades,moving_average,DC-B,at_daily,pooled,15,-215.022222222,-292.671922106,-137.372522338,3.61438164508e-05,,,,False,0
+B2,trades,trades,moving_average,DC-B,at_daily,w1,5,-293.333333333,-475.853248401,-110.813418265,0.0111421675004,,,,False,0
+B2,trades,trades,moving_average,DC-B,at_daily,w4,5,-137.666666667,-348.475268809,73.1419354757,0.144021851296,,,,False,0
+B2,trades,trades,moving_average,DC-B,at_daily,w3,5,-214.066666667,-284.671519512,-143.461813821,0.00109029513127,,,,False,0
+B2,trades,trades,moving_average,DC-B,at_obs,pooled,15,-118.995555556,-159.592298751,-78.3988123597,1.99944951971e-05,,,,False,0
+B2,trades,trades,moving_average,DC-B,at_obs,w1,5,-128.543333333,-219.380310701,-37.7063559656,0.0171182018265,,,,False,0
+B2,trades,trades,moving_average,DC-B,at_obs,w4,5,-92.2066666667,-216.839667303,32.4263339696,0.109182834285,,,,False,0
+B2,trades,trades,moving_average,DC-B,at_obs,w3,5,-136.236666667,-191.757924151,-80.7154091822,0.00242613791801,,,,False,0
+B2,invested_fraction,pp,moving_average,DC-B,level,pooled,15,0.318995694584,-1.40150047369,2.03949186285,0.696875860336,,,,False,0
+B2,invested_fraction,pp,moving_average,DC-B,level,w1,5,-0.0998629113953,-3.35513742812,3.15541160533,0.936216061305,,,,False,0
+B2,invested_fraction,pp,moving_average,DC-B,level,w4,5,-0.481891446017,-5.38347866368,4.41969577165,0.798395641875,,,,False,0
+B2,invested_fraction,pp,moving_average,DC-B,level,w3,5,1.53874144116,-2.06965080396,5.14713368629,0.301974310463,,,,False,0
+B2,invested_fraction,pp,moving_average,DC-B,trend,pooled,15,-0.241987031853,-0.453973318227,-0.0300007454801,0.0281345338064,,,,False,0
+B2,invested_fraction,pp,moving_average,DC-B,trend,w1,5,-0.4255199209,-0.833712037221,-0.0173278045798,0.0443706935157,,,,False,0
+B2,invested_fraction,pp,moving_average,DC-B,trend,w4,5,-0.0791255706689,-0.595045279632,0.436794138294,0.692153034849,,,,False,0
+B2,invested_fraction,pp,moving_average,DC-B,trend,w3,5,-0.221315603991,-0.712291405631,0.26966019765,0.278937104525,,,,False,0
+B2,invested_fraction,pp,moving_average,DC-B,crossover_point,pooled,15,-1.60567427807,-3.72137517348,0.510026617343,0.125866471199,,,,False,0
+B2,invested_fraction,pp,moving_average,DC-B,crossover_point,w1,5,-3.14607498262,-8.01929490299,1.72714493775,0.147532631768,,,,False,0
+B2,invested_fraction,pp,moving_average,DC-B,crossover_point,w4,5,-2.34717177875,-7.96827803563,3.27393447814,0.310807893495,,,,False,0
+B2,invested_fraction,pp,moving_average,DC-B,crossover_point,w3,5,0.676223927161,-2.10729937611,3.45974723043,0.536965969763,,,,False,0
+B2,invested_fraction,pp,moving_average,DC-B,at_f10,pooled,15,1.85076836662,-0.0778972821702,3.7794340154,0.0586924582826,,,,False,0
+B2,invested_fraction,pp,moving_average,DC-B,at_f10,w1,5,2.68775024919,-0.641216315485,6.01671681387,0.0884595518645,,,,False,0
+B2,invested_fraction,pp,moving_average,DC-B,at_f10,w4,5,0.655354428468,-3.95578031633,5.26648917326,0.713273480049,,,,False,0
+B2,invested_fraction,pp,moving_average,DC-B,at_f10,w3,5,2.20920042218,-3.15310916478,7.57151000915,0.316484466891,,,,False,0
+B2,invested_fraction,pp,moving_average,DC-B,at_f20,pooled,15,0.810898762837,-1.87330901125,3.49510653693,0.527507940293,,,,False,0
+B2,invested_fraction,pp,moving_average,DC-B,at_f20,w1,5,0.501488025969,-3.59995768473,4.60293373667,0.751324538387,,,,False,0
+B2,invested_fraction,pp,moving_average,DC-B,at_f20,w4,5,-0.563479190678,-8.9520154723,7.82505709095,0.861128793049,,,,False,0
+B2,invested_fraction,pp,moving_average,DC-B,at_f20,w3,5,2.49468745322,-3.00953537776,7.9989102842,0.276699020054,,,,False,0
+B2,invested_fraction,pp,moving_average,DC-B,at_f40,pooled,15,-0.223016901108,-2.20057551424,1.75454171203,0.812383393692,,,,False,0
+B2,invested_fraction,pp,moving_average,DC-B,at_f40,w1,5,-0.913462558961,-5.64175086889,3.81482575096,0.620133965217,,,,False,0
+B2,invested_fraction,pp,moving_average,DC-B,at_f40,w4,5,-1.12571765917,-6.41113910655,4.15970378821,0.586091486124,,,,False,0
+B2,invested_fraction,pp,moving_average,DC-B,at_f40,w3,5,1.37012951481,-1.9672616631,4.70752069271,0.317973461379,,,,False,0
+B2,invested_fraction,pp,moving_average,DC-B,at_f60,pooled,15,-0.349171936763,-1.77708380253,1.07873992901,0.608155382987,,,,False,0
+B2,invested_fraction,pp,moving_average,DC-B,at_f60,w1,5,-1.22479275259,-4.56289930375,2.11331379858,0.365942325468,,,,False,0
+B2,invested_fraction,pp,moving_average,DC-B,at_f60,w4,5,-0.746084729799,-4.51728170026,3.02511224066,0.612033361329,,,,False,0
+B2,invested_fraction,pp,moving_average,DC-B,at_f60,w3,5,0.923361672097,-1.44497988343,3.29170322762,0.339936423999,,,,False,0
+B2,invested_fraction,pp,moving_average,DC-B,at_f80,pooled,15,-0.494499818662,-1.65872720905,0.66972757173,0.377720723695,,,,False,0
+B2,invested_fraction,pp,moving_average,DC-B,at_f80,w1,5,-1.55029752059,-4.16397972702,1.06338468584,0.174936331413,,,,False,0
+B2,invested_fraction,pp,moving_average,DC-B,at_f80,w4,5,-0.629530078909,-3.52639024058,2.26733008277,0.578810643767,,,,False,0
+B2,invested_fraction,pp,moving_average,DC-B,at_f80,w3,5,0.696328143512,-1.2297846572,2.62244094422,0.372298202207,,,,False,0
+B2,invested_fraction,pp,moving_average,DC-B,at_daily,pooled,15,-0.622680781858,-1.6297354436,0.384373879888,0.206015966789,,,,False,0
+B2,invested_fraction,pp,moving_average,DC-B,at_daily,w1,5,-1.8106192657,-4.09365589017,0.472417358779,0.0924536323452,,,,False,0
+B2,invested_fraction,pp,moving_average,DC-B,at_daily,w4,5,-0.574160890657,-2.84651557197,1.69819379066,0.521640797237,,,,False,0
+B2,invested_fraction,pp,moving_average,DC-B,at_daily,w3,5,0.516737810779,-0.980779794051,2.01425541561,0.392291702959,,,,False,0
+B2,invested_fraction,pp,moving_average,DC-B,at_obs,pooled,15,-0.197164038142,-2.09765146147,1.70332338519,0.827131400136,,,,False,0
+B2,invested_fraction,pp,moving_average,DC-B,at_obs,w1,5,-0.878721993572,-5.67667508496,3.91923109781,0.637870033701,,,,False,0
+B2,invested_fraction,pp,moving_average,DC-B,at_obs,w4,5,-1.02493480928,-5.89421657209,3.84434695353,0.590315530773,,,,False,0
+B2,invested_fraction,pp,moving_average,DC-B,at_obs,w3,5,1.31216468842,-1.88405573305,4.50838510989,0.317976271485,,,,False,0
+B2,Return%,pp,bollinger,DC-B,level,pooled,15,-0.451806666667,-2.55721362941,1.65360029608,0.65239883032,,,,False,0
+B2,Return%,pp,bollinger,DC-B,level,w1,5,-1.20826666667,-2.76826282335,0.351729490014,0.0979326869276,,,,False,0
+B2,Return%,pp,bollinger,DC-B,level,w4,5,2.43604666667,-1.62194371104,6.49403704438,0.17089722882,,,,False,0
+B2,Return%,pp,bollinger,DC-B,level,w3,5,-2.5832,-8.34214463558,3.17574463558,0.28096080131,,,,False,0
+B2,Return%,pp,bollinger,DC-B,trend,pooled,15,0.0755935768645,-0.21374738786,0.36493454159,0.584097233202,,,,False,0
+B2,Return%,pp,bollinger,DC-B,trend,w1,5,0.0676284931507,-0.922274384054,1.05753137035,0.858794841015,,,,False,0
+B2,Return%,pp,bollinger,DC-B,trend,w4,5,0.288789497717,0.100993391861,0.476585603572,0.0129545878624,,,,False,0
+B2,Return%,pp,bollinger,DC-B,trend,w3,5,-0.129637260274,-0.667217385717,0.407942865169,0.539816256746,,,,False,0
+B2,Return%,pp,bollinger,DC-B,crossover_point,pooled,15,-0.538444444444,-3.32402675049,2.2471378616,0.684731442953,,,,False,0
+B2,Return%,pp,bollinger,DC-B,crossover_point,w1,5,-3.348,-5.6882294025,-1.0077705975,0.0165101986632,,,,False,0
+B2,Return%,pp,bollinger,DC-B,crossover_point,w4,5,3.938,-0.280268641525,8.15626864152,0.0605578277001,,,,False,0
+B2,Return%,pp,bollinger,DC-B,crossover_point,w3,5,-2.20533333333,-9.55897798882,5.14831132216,0.451870105617,,,,False,0
+B2,Return%,pp,bollinger,DC-B,at_f10,pooled,15,-0.315255555556,-2.15278946309,1.52227835197,0.718399959582,,,,False,0
+B2,Return%,pp,bollinger,DC-B,at_f10,w1,5,0.0738666666667,-3.7046205896,3.85235392293,0.959316859912,,,,False,0
+B2,Return%,pp,bollinger,DC-B,at_f10,w4,5,1.05516666667,-2.34352717302,4.45386050635,0.43730810651,,,,False,0
+B2,Return%,pp,bollinger,DC-B,at_f10,w3,5,-2.0748,-6.94365332593,2.79405332593,0.302266050589,,,,False,0
+B2,Return%,pp,bollinger,DC-B,at_f20,pooled,15,-0.454322222222,-2.48964970306,1.58100525861,0.639503581946,,,,False,0
+B2,Return%,pp,bollinger,DC-B,at_f20,w1,5,-1.09786666667,-4.2565669675,2.06083363416,0.389188567136,,,,False,0
+B2,Return%,pp,bollinger,DC-B,at_f20,w4,5,1.84096666667,-1.90295596799,5.58488930132,0.24391989265,,,,False,0
+B2,Return%,pp,bollinger,DC-B,at_f20,w3,5,-2.10606666667,-7.82329893702,3.61116560368,0.364238766257,,,,False,0
+B2,Return%,pp,bollinger,DC-B,at_f40,pooled,15,-0.654866666667,-2.91628475059,1.60655141726,0.544519279635,,,,False,0
+B2,Return%,pp,bollinger,DC-B,at_f40,w1,5,-2.0924,-4.53214877109,0.347348771095,0.0758934011267,,,,False,0
+B2,Return%,pp,bollinger,DC-B,at_f40,w4,5,2.6689,-1.85292976862,7.19072976862,0.17661237834,,,,False,0
+B2,Return%,pp,bollinger,DC-B,at_f40,w3,5,-2.5411,-8.1495335571,3.0673335571,0.276831148925,,,,False,0
+B2,Return%,pp,bollinger,DC-B,at_f60,pooled,15,-0.647822222222,-3.22545354909,1.92980910465,0.598328889127,,,,False,0
+B2,Return%,pp,bollinger,DC-B,at_f60,w1,5,-2.01983333333,-4.69306167659,0.653395009925,0.103908517554,,,,False,0
+B2,Return%,pp,bollinger,DC-B,at_f60,w4,5,3.11053333333,-1.51009084819,7.73115751485,0.134977754889,,,,False,0
+B2,Return%,pp,bollinger,DC-B,at_f60,w3,5,-3.03416666667,-9.85963013338,3.79129680005,0.284671935574,,,,False,0
+B2,Return%,pp,bollinger,DC-B,at_f80,pooled,15,-0.186766666667,-2.86853222438,2.49499889104,0.88339228112,,,,False,0
+B2,Return%,pp,bollinger,DC-B,at_f80,w1,5,-0.9051,-4.85829855179,3.04809855179,0.559535939038,,,,False,0
+B2,Return%,pp,bollinger,DC-B,at_f80,w4,5,3.50466666667,-0.809994035356,7.81932736869,0.0871399789518,,,,False,0
+B2,Return%,pp,bollinger,DC-B,at_f80,w3,5,-3.15986666667,-10.0887686583,3.76903532496,0.274168448919,,,,False,0
+B2,Return%,pp,bollinger,DC-B,at_daily,pooled,15,0.445111111111,-2.37147308662,3.26169530884,0.739681056088,,,,False,0
+B2,Return%,pp,bollinger,DC-B,at_daily,w1,5,0.569333333333,-4.38422687852,5.52289354519,0.765613896722,,,,False,0
+B2,Return%,pp,bollinger,DC-B,at_daily,w4,5,3.804,-0.475191008172,8.08319100817,0.0690853627364,,,,False,0
+B2,Return%,pp,bollinger,DC-B,at_daily,w3,5,-3.038,-10.220270257,4.14427025696,0.305380020368,,,,False,0
+B2,Return%,pp,bollinger,DC-B,at_obs,pooled,15,-0.726866666667,-3.3089095234,1.85517619007,0.555650485303,,,,False,0
+B2,Return%,pp,bollinger,DC-B,at_obs,w1,5,-2.1897,-4.7608649973,0.381464997298,0.0772807031946,,,,False,0
+B2,Return%,pp,bollinger,DC-B,at_obs,w4,5,3.05486666667,-1.59200677498,7.70174010831,0.142009813626,,,,False,0
+B2,Return%,pp,bollinger,DC-B,at_obs,w3,5,-3.04576666667,-9.90544179811,3.81390846478,0.285161213458,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DC-B,level,pooled,15,-0.000180666666667,-0.106547781234,0.1061864479,0.997144743772,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DC-B,level,w1,5,-0.0148373333333,-0.203795427729,0.174120761062,0.838090456545,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DC-B,level,w4,5,0.130556,-0.112105584523,0.373217584523,0.209535828209,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DC-B,level,w3,5,-0.116260666667,-0.328776787021,0.0962554536874,0.203406767884,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DC-B,trend,pooled,15,0.00363710502283,-0.00514520384991,0.0124194138956,0.389416767856,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DC-B,trend,w1,5,0.00948668493151,-0.0150414440313,0.0340148138943,0.343358067151,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DC-B,trend,w4,5,0.00699426484018,-0.00228485181033,0.0162733814907,0.104501371994,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DC-B,trend,w3,5,-0.0055696347032,-0.0260236560476,0.0148843866413,0.491714529113,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DC-B,crossover_point,pooled,15,0.00917777777778,-0.114731312184,0.133086867739,0.876046949369,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DC-B,crossover_point,w1,5,-0.0470666666667,-0.264544705729,0.170411372396,0.580309759833,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DC-B,crossover_point,w4,5,0.1822,-0.0386521257277,0.403052125728,0.0838081893153,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DC-B,crossover_point,w3,5,-0.1076,-0.397441218082,0.182241218082,0.360913318733,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DC-B,at_f10,pooled,15,-0.00602333333333,-0.105502902924,0.0934562362576,0.898521831368,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DC-B,at_f10,w1,5,-0.0193066666667,-0.228120841405,0.189507508071,0.810068591174,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DC-B,at_f10,w4,5,0.0930433333333,-0.175301747286,0.361388413952,0.390225003238,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DC-B,at_f10,w3,5,-0.0918066666667,-0.250172620439,0.0665592871053,0.182784110625,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DC-B,at_f20,pooled,15,0.00243666666667,-0.0935291803938,0.0984025137271,0.957339597365,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DC-B,at_f20,w1,5,-0.0223066666667,-0.21181174524,0.167198411907,0.760193727622,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DC-B,at_f20,w4,5,0.12079,-0.115627114633,0.357207114633,0.229025509167,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DC-B,at_f20,w3,5,-0.0911733333333,-0.249844877347,0.0674982106804,0.185863015039,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DC-B,at_f40,pooled,15,-0.00329,-0.11546533643,0.10888533643,0.950731740741,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DC-B,at_f40,w1,5,-0.03607,-0.229613957461,0.157473957461,0.632150844612,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DC-B,at_f40,w4,5,0.14034,-0.111153319841,0.391833319841,0.196229380205,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DC-B,at_f40,w3,5,-0.11414,-0.349070758536,0.120790758536,0.248667228642,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DC-B,at_f60,pooled,15,-0.00504,-0.125332062061,0.115252062061,0.929669574711,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DC-B,at_f60,w1,5,-0.01914,-0.221165207407,0.182885207407,0.805511405904,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DC-B,at_f60,w4,5,0.14385,-0.101274573631,0.388974573631,0.178573241398,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DC-B,at_f60,w3,5,-0.13983,-0.414766704683,0.135106704683,0.230783339166,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DC-B,at_f80,pooled,15,0.0110133333333,-0.110644844925,0.132671511592,0.848839078359,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DC-B,at_f80,w1,5,0.0226366666667,-0.191088382361,0.236361715694,0.783335038258,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DC-B,at_f80,w4,5,0.154756666667,-0.0734409700269,0.38295430336,0.132835314729,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DC-B,at_f80,w3,5,-0.144353333333,-0.420166553377,0.13145988671,0.219851009918,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DC-B,at_daily,pooled,15,0.0358,-0.0907728160898,0.16237281609,0.5538045679,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DC-B,at_daily,w1,5,0.0694666666667,-0.153778742278,0.292712075611,0.436350273502,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DC-B,at_daily,w4,5,0.165733333333,-0.0558945892606,0.387361255927,0.106476857821,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DC-B,at_daily,w3,5,-0.1278,-0.438657662548,0.183057662548,0.317374526204,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DC-B,at_obs,pooled,15,-0.00835,-0.128130079116,0.111430079116,0.883279468087,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DC-B,at_obs,w1,5,-0.02568,-0.226154925933,0.174794925933,0.740064984042,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DC-B,at_obs,w4,5,0.142403333333,-0.103082095634,0.387888762301,0.182559213411,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DC-B,at_obs,w3,5,-0.141773333333,-0.412530070205,0.128983403538,0.219674028957,,,,False,0
+B2,MaxDD%,pp,bollinger,DC-B,level,pooled,15,0.514402222222,-0.767977646497,1.79678209094,0.404094665273,,,,False,0
+B2,MaxDD%,pp,bollinger,DC-B,level,w1,5,0.0695533333333,-1.76521686162,1.90432352828,0.921243557635,,,,False,0
+B2,MaxDD%,pp,bollinger,DC-B,level,w4,5,1.21857333333,-1.77540232069,4.21254898735,0.3216320247,,,,False,0
+B2,MaxDD%,pp,bollinger,DC-B,level,w3,5,0.25508,-3.63577818119,4.14593818119,0.864418847233,,,,False,0
+B2,MaxDD%,pp,bollinger,DC-B,trend,pooled,15,0.0676360121766,-0.072212185145,0.207484209498,0.317180269041,,,,False,0
+B2,MaxDD%,pp,bollinger,DC-B,trend,w1,5,0.045818173516,-0.285360578978,0.37699692601,0.720437234449,,,,False,0
+B2,MaxDD%,pp,bollinger,DC-B,trend,w4,5,0.255795068493,-0.0330919554323,0.544682092419,0.0698111440273,,,,False,0
+B2,MaxDD%,pp,bollinger,DC-B,trend,w3,5,-0.0987052054795,-0.267577019979,0.0701666090199,0.179947451513,,,,False,0
+B2,MaxDD%,pp,bollinger,DC-B,crossover_point,pooled,15,0.749333333333,-0.764483849329,2.263150516,0.306361552928,,,,False,0
+B2,MaxDD%,pp,bollinger,DC-B,crossover_point,w1,5,0.403333333333,-2.43596398419,3.24263065086,0.713406736919,,,,False,0
+B2,MaxDD%,pp,bollinger,DC-B,crossover_point,w4,5,2.22333333333,-0.909886300543,5.35655296721,0.120146662198,,,,False,0
+B2,MaxDD%,pp,bollinger,DC-B,crossover_point,w3,5,-0.378666666667,-4.32503241967,3.56769908633,0.803093642921,,,,False,0
+B2,MaxDD%,pp,bollinger,DC-B,at_f10,pooled,15,0.256677777778,-0.756323968461,1.26967952402,0.59536596005,,,,False,0
+B2,MaxDD%,pp,bollinger,DC-B,at_f10,w1,5,0.305266666667,-0.748698307084,1.35923164042,0.466378328464,,,,False,0
+B2,MaxDD%,pp,bollinger,DC-B,at_f10,w4,5,-0.0191666666667,-2.7039639683,2.66563063497,0.98513551394,,,,False,0
+B2,MaxDD%,pp,bollinger,DC-B,at_f10,w3,5,0.483933333333,-2.59603850428,3.56390517094,0.685173508324,,,,False,0
+B2,MaxDD%,pp,bollinger,DC-B,at_f20,pooled,15,0.484266666667,-0.854611075774,1.82314440911,0.450796914819,,,,False,0
+B2,MaxDD%,pp,bollinger,DC-B,at_f20,w1,5,0.280833333333,-0.761921217072,1.32358788374,0.496175741873,,,,False,0
+B2,MaxDD%,pp,bollinger,DC-B,at_f20,w4,5,0.6294,-3.3401431857,4.5989431857,0.682516598918,,,,False,0
+B2,MaxDD%,pp,bollinger,DC-B,at_f20,w3,5,0.542566666667,-3.2744873606,4.35962069393,0.713238558629,,,,False,0
+B2,MaxDD%,pp,bollinger,DC-B,at_f40,pooled,15,0.550022222222,-0.898031277764,1.99807572221,0.428904312148,,,,False,0
+B2,MaxDD%,pp,bollinger,DC-B,at_f40,w1,5,-0.2174,-2.13735355023,1.70255355023,0.768945709101,,,,False,0
+B2,MaxDD%,pp,bollinger,DC-B,at_f40,w4,5,1.55176666667,-1.39224387763,4.49577721096,0.217183457885,,,,False,0
+B2,MaxDD%,pp,bollinger,DC-B,at_f40,w3,5,0.3157,-4.30674310494,4.93814310494,0.858837794661,,,,False,0
+B2,MaxDD%,pp,bollinger,DC-B,at_f60,pooled,15,0.557777777778,-0.924145881561,2.03970143712,0.433012061826,,,,False,0
+B2,MaxDD%,pp,bollinger,DC-B,at_f60,w1,5,-0.3181,-2.94250413538,2.30630413538,0.753386748148,,,,False,0
+B2,MaxDD%,pp,bollinger,DC-B,at_f60,w4,5,1.8457,-1.25379061173,4.94519061173,0.173606856191,,,,False,0
+B2,MaxDD%,pp,bollinger,DC-B,at_f60,w3,5,0.145733333333,-3.99486841189,4.28633507855,0.926855260175,,,,False,0
+B2,MaxDD%,pp,bollinger,DC-B,at_f80,pooled,15,0.723266666667,-0.779798068496,2.22633140183,0.319544525293,,,,False,0
+B2,MaxDD%,pp,bollinger,DC-B,at_f80,w1,5,0.297166666667,-2.75091490505,3.34524823838,0.800027440783,,,,False,0
+B2,MaxDD%,pp,bollinger,DC-B,at_f80,w4,5,2.08516666667,-0.875920495202,5.04625382854,0.122233573521,,,,False,0
+B2,MaxDD%,pp,bollinger,DC-B,at_f80,w3,5,-0.212533333333,-4.22261610464,3.79754943797,0.89013190201,,,,False,0
+B2,MaxDD%,pp,bollinger,DC-B,at_daily,pooled,15,1.00244444444,-0.560218126495,2.56510701538,0.190472766135,,,,False,0
+B2,MaxDD%,pp,bollinger,DC-B,at_daily,w1,5,0.852,-2.38466713766,4.08866713766,0.505374950878,,,,False,0
+B2,MaxDD%,pp,bollinger,DC-B,at_daily,w4,5,2.44933333333,-0.721707058232,5.6203737249,0.0985833065259,,,,False,0
+B2,MaxDD%,pp,bollinger,DC-B,at_daily,w3,5,-0.294,-4.18215383332,3.59415383332,0.843975038975,,,,False,0
+B2,MaxDD%,pp,bollinger,DC-B,at_obs,pooled,15,0.485866666667,-0.984342683646,1.95607601698,0.490085646798,,,,False,0
+B2,MaxDD%,pp,bollinger,DC-B,at_obs,w1,5,-0.377633333333,-2.99038561546,2.23511894879,0.708718612973,,,,False,0
+B2,MaxDD%,pp,bollinger,DC-B,at_obs,w4,5,1.81656666667,-1.27852862722,4.91166196055,0.17853044678,,,,False,0
+B2,MaxDD%,pp,bollinger,DC-B,at_obs,w3,5,0.0186666666667,-4.02565024655,4.06298357988,0.990389254222,,,,False,0
+B2,trades,trades,bollinger,DC-B,level,pooled,15,-102.711555556,-137.86854318,-67.5545679313,2.07022666536e-05,,,,False,0
+B2,trades,trades,bollinger,DC-B,level,w1,5,-115.744,-175.041207999,-56.4467920008,0.00561915282238,,,,False,0
+B2,trades,trades,bollinger,DC-B,level,w4,5,-97.4626666667,-173.049255417,-21.8760779161,0.023167748325,,,,False,0
+B2,trades,trades,bollinger,DC-B,level,w3,5,-94.928,-204.570620645,14.7146206447,0.0740480589041,,,,False,0
+B2,trades,trades,bollinger,DC-B,trend,pooled,15,-15.2714398782,-23.8019443981,-6.74093535839,0.00180406120209,,,,False,0
+B2,trades,trades,bollinger,DC-B,trend,w1,5,-19.6260821918,-35.6842854165,-3.56787896703,0.0274456204491,,,,False,0
+B2,trades,trades,bollinger,DC-B,trend,w4,5,-10.7108310502,-35.9779941725,14.5563320721,0.304470642329,,,,False,0
+B2,trades,trades,bollinger,DC-B,trend,w3,5,-15.4774063927,-33.0103426748,2.05552988937,0.0703740521462,,,,False,0
+B2,trades,trades,bollinger,DC-B,crossover_point,pooled,15,-52.4888888889,-110.596794744,5.61901696633,0.0731402572627,,,,False,0
+B2,trades,trades,bollinger,DC-B,crossover_point,w1,5,-18.2,-100.006824143,63.606824143,0.57021016278,,,,False,0
+B2,trades,trades,bollinger,DC-B,crossover_point,w4,5,-35.6666666667,-178.348514089,107.015180755,0.525857824768,,,,False,0
+B2,trades,trades,bollinger,DC-B,crossover_point,w3,5,-103.6,-260.173726236,52.9737262365,0.140070747595,,,,False,0
+B2,trades,trades,bollinger,DC-B,at_f10,pooled,15,-39.0833333333,-54.1373924514,-24.0292742153,6.92584751792e-05,,,,False,0
+B2,trades,trades,bollinger,DC-B,at_f10,w1,5,-45.3133333333,-74.012565671,-16.6141009957,0.0118402854514,,,,False,0
+B2,trades,trades,bollinger,DC-B,at_f10,w4,5,-46.97,-84.9984795103,-8.9415204897,0.0265535899377,,,,False,0
+B2,trades,trades,bollinger,DC-B,at_f10,w3,5,-24.9666666667,-58.7161782035,8.78284487012,0.109204051913,,,,False,0
+B2,trades,trades,bollinger,DC-B,at_f20,pooled,15,-74.0966666667,-98.3790423764,-49.814290957,1.30226108568e-05,,,,False,0
+B2,trades,trades,bollinger,DC-B,at_f20,w1,5,-76.7866666667,-135.466518865,-18.1068144679,0.0220977482673,,,,False,0
+B2,trades,trades,bollinger,DC-B,at_f20,w4,5,-85.0166666667,-119.212792877,-50.8205404561,0.00231013987117,,,,False,0
+B2,trades,trades,bollinger,DC-B,at_f20,w3,5,-60.4866666667,-132.329693251,11.3563599173,0.0795899184953,,,,False,0
+B2,trades,trades,bollinger,DC-B,at_f40,pooled,15,-105.987777778,-149.255569139,-62.719986417,0.000121995205477,,,,False,0
+B2,trades,trades,bollinger,DC-B,at_f40,w1,5,-108.886666667,-187.863812865,-29.9095204685,0.0186513545469,,,,False,0
+B2,trades,trades,bollinger,DC-B,at_f40,w4,5,-100.323333333,-206.922030213,6.27536354583,0.0592331137533,,,,False,0
+B2,trades,trades,bollinger,DC-B,at_f40,w3,5,-108.753333333,-232.231865696,14.7251990296,0.0707993307865,,,,False,0
+B2,trades,trades,bollinger,DC-B,at_f60,pooled,15,-133.904444444,-186.588076406,-81.2208124824,8.53557135469e-05,,,,False,0
+B2,trades,trades,bollinger,DC-B,at_f60,w1,5,-154.596666667,-234.583574984,-74.6097583497,0.00582193508445,,,,False,0
+B2,trades,trades,bollinger,DC-B,at_f60,w4,5,-120.836666667,-247.582194457,5.90886112361,0.0571601585601,,,,False,0
+B2,trades,trades,bollinger,DC-B,at_f60,w3,5,-126.28,-284.736880977,32.1768809774,0.091356296492,,,,False,0
+B2,trades,trades,bollinger,DC-B,at_f80,pooled,15,-160.485555556,-225.669228415,-95.301882696,0.000116198175522,,,,False,0
+B2,trades,trades,bollinger,DC-B,at_f80,w1,5,-193.136666667,-306.809771303,-79.4635620307,0.00918971884353,,,,False,0
+B2,trades,trades,bollinger,DC-B,at_f80,w4,5,-134.166666667,-297.835899178,29.5025658451,0.0851643472877,,,,False,0
+B2,trades,trades,bollinger,DC-B,at_f80,w3,5,-154.153333333,-331.876141104,23.5694744372,0.073695559618,,,,False,0
+B2,trades,trades,bollinger,DC-B,at_daily,pooled,15,-182.866666667,-257.268842059,-108.464491275,0.000118134763677,,,,False,0
+B2,trades,trades,bollinger,DC-B,at_daily,w1,5,-222.8,-356.132848257,-89.4671517428,0.00973796498636,,,,False,0
+B2,trades,trades,bollinger,DC-B,at_daily,w4,5,-155.733333333,-360.796021184,49.3293545176,0.102658107115,,,,False,0
+B2,trades,trades,bollinger,DC-B,at_daily,w3,5,-170.066666667,-351.081850132,10.9485167987,0.0595128065112,,,,False,0
+B2,trades,trades,bollinger,DC-B,at_obs,pooled,15,-131.961111111,-185.582685055,-78.3395371674,0.000116688965052,,,,False,0
+B2,trades,trades,bollinger,DC-B,at_obs,w1,5,-143.413333333,-217.194310231,-69.6323564357,0.00570445082369,,,,False,0
+B2,trades,trades,bollinger,DC-B,at_obs,w4,5,-117.246666667,-243.496006653,9.00267331967,0.0614271939043,,,,False,0
+B2,trades,trades,bollinger,DC-B,at_obs,w3,5,-135.223333333,-304.097683621,33.6510169539,0.0902912371294,,,,False,0
+B2,invested_fraction,pp,bollinger,DC-B,level,pooled,15,-0.12132592521,-2.11615707761,1.87350522719,0.898069216267,,,,False,0
+B2,invested_fraction,pp,bollinger,DC-B,level,w1,5,-1.21309652146,-4.03419739628,1.60800435336,0.298481593423,,,,False,0
+B2,invested_fraction,pp,bollinger,DC-B,level,w4,5,-0.18228783142,-5.73217734349,5.36760168065,0.931723342531,,,,False,0
+B2,invested_fraction,pp,bollinger,DC-B,level,w3,5,1.03140657725,-4.10603924438,6.16885239888,0.606968428054,,,,False,0
+B2,invested_fraction,pp,bollinger,DC-B,trend,pooled,15,-0.220702312467,-0.45764934698,0.0162447220465,0.0655570277698,,,,False,0
+B2,invested_fraction,pp,bollinger,DC-B,trend,w1,5,-0.333528173713,-0.732066239621,0.0650098921956,0.0808215047664,,,,False,0
+B2,invested_fraction,pp,bollinger,DC-B,trend,w4,5,-0.176112085989,-0.71144197518,0.359217803203,0.412711366256,,,,False,0
+B2,invested_fraction,pp,bollinger,DC-B,trend,w3,5,-0.152466677699,-0.863189532347,0.558256176949,0.583498051795,,,,False,0
+B2,invested_fraction,pp,bollinger,DC-B,crossover_point,pooled,15,-1.06902621177,-2.72882245565,0.590770032121,0.188807912155,,,,False,0
+B2,invested_fraction,pp,bollinger,DC-B,crossover_point,w1,5,-2.73458274055,-5.95050944419,0.481343963093,0.0775883582344,,,,False,0
+B2,invested_fraction,pp,bollinger,DC-B,crossover_point,w4,5,-1.16032177626,-5.30215592124,2.98151236872,0.480119170871,,,,False,0
+B2,invested_fraction,pp,bollinger,DC-B,crossover_point,w3,5,0.687825881512,-2.42129282691,3.79694458994,0.572280040127,,,,False,0
+B2,invested_fraction,pp,bollinger,DC-B,at_f10,pooled,15,1.33322244697,-1.01053890262,3.67698379656,0.242604337729,,,,False,0
+B2,invested_fraction,pp,bollinger,DC-B,at_f10,w1,5,1.22369026604,-1.56322840373,4.0106089358,0.289782710503,,,,False,0
+B2,invested_fraction,pp,bollinger,DC-B,at_f10,w4,5,1.45850964165,-4.03371438995,6.95073367325,0.501844707467,,,,False,0
+B2,invested_fraction,pp,bollinger,DC-B,at_f10,w3,5,1.31746743323,-6.34217310385,8.97710797031,0.65789295496,,,,False,0
+B2,invested_fraction,pp,bollinger,DC-B,at_f20,pooled,15,0.405739410442,-2.56770196832,3.3791807892,0.774070410937,,,,False,0
+B2,invested_fraction,pp,bollinger,DC-B,at_f20,w1,5,-0.814524871783,-3.81883407061,2.18978432704,0.493478580231,,,,False,0
+B2,invested_fraction,pp,bollinger,DC-B,at_f20,w4,5,0.113943852733,-8.72353768796,8.95142539342,0.973159116009,,,,False,0
+B2,invested_fraction,pp,bollinger,DC-B,at_f20,w3,5,1.91779925038,-5.8924766027,9.72807510346,0.53282547261,,,,False,0
+B2,invested_fraction,pp,bollinger,DC-B,at_f40,pooled,15,-0.738336271983,-3.02055528212,1.54388273816,0.499113039784,,,,False,0
+B2,invested_fraction,pp,bollinger,DC-B,at_f40,w1,5,-2.05380267637,-6.70239964696,2.59479429421,0.287215304674,,,,False,0
+B2,invested_fraction,pp,bollinger,DC-B,at_f40,w4,5,-1.06025850774,-7.22488315931,5.10436614383,0.657911888615,,,,False,0
+B2,invested_fraction,pp,bollinger,DC-B,at_f40,w3,5,0.899052368168,-3.93133590984,5.72944064618,0.632578947724,,,,False,0
+B2,invested_fraction,pp,bollinger,DC-B,at_f60,pooled,15,-0.766349754955,-2.45565340334,0.922953893427,0.347075910949,,,,False,0
+B2,invested_fraction,pp,bollinger,DC-B,at_f60,w1,5,-2.11118934108,-5.7672125471,1.54483386495,0.184137998404,,,,False,0
+B2,invested_fraction,pp,bollinger,DC-B,at_f60,w4,5,-0.767071732235,-5.09394651796,3.55980305349,0.648362044192,,,,False,0
+B2,invested_fraction,pp,bollinger,DC-B,at_f60,w3,5,0.579211808447,-2.75992446498,3.91834808187,0.655248663567,,,,False,0
+B2,invested_fraction,pp,bollinger,DC-B,at_f80,pooled,15,-0.840905456525,-2.21769660054,0.535885687494,0.21129218858,,,,False,0
+B2,invested_fraction,pp,bollinger,DC-B,at_f80,w1,5,-2.30965598411,-5.25257962255,0.63326765433,0.0948503825022,,,,False,0
+B2,invested_fraction,pp,bollinger,DC-B,at_f80,w4,5,-0.656562411505,-3.95795268581,2.6448278628,0.610234806958,,,,False,0
+B2,invested_fraction,pp,bollinger,DC-B,at_f80,w3,5,0.443502026041,-2.08454061278,2.97154466486,0.651688685934,,,,False,0
+B2,invested_fraction,pp,bollinger,DC-B,at_daily,pooled,15,-0.915791256755,-2.11076274248,0.279180228972,0.122498228678,,,,False,0
+B2,invested_fraction,pp,bollinger,DC-B,at_daily,w1,5,-2.45441446956,-5.07629240343,0.167463464303,0.0601044564706,,,,False,0
+B2,invested_fraction,pp,bollinger,DC-B,at_daily,w4,5,-0.623383691044,-3.18060487043,1.93383748834,0.535637712357,,,,False,0
+B2,invested_fraction,pp,bollinger,DC-B,at_daily,w3,5,0.330424390343,-1.66752575229,2.32837453297,0.669954534331,,,,False,0
+B2,invested_fraction,pp,bollinger,DC-B,at_obs,pooled,15,-0.791033141698,-2.4744507803,0.892384496904,0.330638781471,,,,False,0
+B2,invested_fraction,pp,bollinger,DC-B,at_obs,w1,5,-2.10159134546,-5.96866276192,1.765480071,0.20582884869,,,,False,0
+B2,invested_fraction,pp,bollinger,DC-B,at_obs,w4,5,-0.77468633049,-5.23176434129,3.68239168031,0.654617999279,,,,False,0
+B2,invested_fraction,pp,bollinger,DC-B,at_obs,w3,5,0.503178250854,-2.4131968652,3.41955336691,0.656924793817,,,,False,0
+B2,Return%,pp,moving_average,DI-B,level,pooled,15,-0.0176733333333,-1.79750779466,1.76216112799,0.9833091234,,,,False,0
+B2,Return%,pp,moving_average,DI-B,level,w1,5,1.34824,-2.3388221384,5.0353021384,0.367400767725,,,,False,0
+B2,Return%,pp,moving_average,DI-B,level,w4,5,0.344313333333,-2.89267726837,3.58130393503,0.78244017497,,,,False,0
+B2,Return%,pp,moving_average,DI-B,level,w3,5,-1.74557333333,-6.44285995637,2.9517132897,0.36047976106,,,,False,0
+B2,Return%,pp,moving_average,DI-B,trend,pooled,15,-0.00552319634703,-0.179067745892,0.168021353198,0.946544330005,,,,False,0
+B2,Return%,pp,moving_average,DI-B,trend,w1,5,0.069344109589,-0.367248147392,0.50593636657,0.682011486062,,,,False,0
+B2,Return%,pp,moving_average,DI-B,trend,w4,5,0.0311310502283,-0.415329746624,0.47759184708,0.855924655623,,,,False,0
+B2,Return%,pp,moving_average,DI-B,trend,w3,5,-0.117044748858,-0.437409992675,0.203320494958,0.367776562228,,,,False,0
+B2,Return%,pp,moving_average,DI-B,crossover_point,pooled,15,0.274888888889,-1.75330155758,2.30307933536,0.775548937056,,,,False,0
+B2,Return%,pp,moving_average,DI-B,crossover_point,w1,5,1.30266666667,-3.65766609349,6.26299942683,0.506314699578,,,,False,0
+B2,Return%,pp,moving_average,DI-B,crossover_point,w4,5,0.668,-3.30998110826,4.64598110826,0.665306916973,,,,False,0
+B2,Return%,pp,moving_average,DI-B,crossover_point,w3,5,-1.146,-6.21809349522,3.92609349522,0.564480976003,,,,False,0
+B2,Return%,pp,moving_average,DI-B,at_f10,pooled,15,-0.183244444444,-1.81348699524,1.44699810635,0.812987380881,,,,False,0
+B2,Return%,pp,moving_average,DI-B,at_f10,w1,5,1.69836666667,-0.894648542476,4.29138187581,0.143124784915,,,,False,0
+B2,Return%,pp,moving_average,DI-B,at_f10,w4,5,-0.109966666667,-3.31080603443,3.0908727011,0.928595513554,,,,False,0
+B2,Return%,pp,moving_average,DI-B,at_f10,w3,5,-2.13813333333,-6.08728937262,1.81102270595,0.207212691523,,,,False,0
+B2,Return%,pp,moving_average,DI-B,at_f20,pooled,15,0.145677777778,-1.58712684774,1.87848240329,0.859490623738,,,,False,0
+B2,Return%,pp,moving_average,DI-B,at_f20,w1,5,1.4756,-2.31923602363,5.27043602363,0.341069429794,,,,False,0
+B2,Return%,pp,moving_average,DI-B,at_f20,w4,5,0.277166666667,-3.1687889172,3.72312225053,0.834230427186,,,,False,0
+B2,Return%,pp,moving_average,DI-B,at_f20,w3,5,-1.31573333333,-5.67452007827,3.0430534116,0.449138332134,,,,False,0
+B2,Return%,pp,moving_average,DI-B,at_f40,pooled,15,0.211422222222,-1.64117772075,2.0640221652,0.810187886946,,,,False,0
+B2,Return%,pp,moving_average,DI-B,at_f40,w1,5,1.0381,-3.45918604375,5.53538604375,0.556473458808,,,,False,0
+B2,Return%,pp,moving_average,DI-B,at_f40,w4,5,0.552,-3.2943929741,4.3983929741,0.710651150839,,,,False,0
+B2,Return%,pp,moving_average,DI-B,at_f40,w3,5,-0.955833333333,-5.56051068668,3.64884402001,0.595268126647,,,,False,0
+B2,Return%,pp,moving_average,DI-B,at_f60,pooled,15,-0.0661555555556,-2.10257639695,1.97026528584,0.945437039916,,,,False,0
+B2,Return%,pp,moving_average,DI-B,at_f60,w1,5,0.996533333333,-3.40039520545,5.39346187212,0.563327545147,,,,False,0
+B2,Return%,pp,moving_average,DI-B,at_f60,w4,5,0.661533333333,-3.13185958275,4.45492624942,0.653569014603,,,,False,0
+B2,Return%,pp,moving_average,DI-B,at_f60,w3,5,-1.85653333333,-7.32199132288,3.60892465621,0.399022070481,,,,False,0
+B2,Return%,pp,moving_average,DI-B,at_f80,pooled,15,-0.196066666667,-2.26744595846,1.87531262512,0.842044245654,,,,False,0
+B2,Return%,pp,moving_average,DI-B,at_f80,w1,5,1.5326,-2.65959090105,5.72479090105,0.367498598059,,,,False,0
+B2,Return%,pp,moving_average,DI-B,at_f80,w4,5,0.340833333333,-3.09364091135,3.77530757802,0.796556095629,,,,False,0
+B2,Return%,pp,moving_average,DI-B,at_f80,w3,5,-2.46163333333,-7.93144298341,3.00817631675,0.279600359394,,,,False,0
+B2,Return%,pp,moving_average,DI-B,at_daily,pooled,15,0.0453333333333,-2.20459759421,2.29526426087,0.966140610338,,,,False,0
+B2,Return%,pp,moving_average,DI-B,at_daily,w1,5,2.484,-1.70860923372,6.67660923372,0.175322565734,,,,False,0
+B2,Return%,pp,moving_average,DI-B,at_daily,w4,5,0.298,-3.22651161355,3.82251161355,0.825929696818,,,,False,0
+B2,Return%,pp,moving_average,DI-B,at_daily,w3,5,-2.646,-8.43634591982,3.14434591982,0.273339339476,,,,False,0
+B2,Return%,pp,moving_average,DI-B,at_obs,pooled,15,0.223266666667,-1.66243204025,2.10896537358,0.803231436566,,,,False,0
+B2,Return%,pp,moving_average,DI-B,at_obs,w1,5,1.05886666667,-3.51059354066,5.62832687399,0.555009012751,,,,False,0
+B2,Return%,pp,moving_average,DI-B,at_obs,w4,5,0.573066666667,-3.39369495239,4.53982828573,0.708846076667,,,,False,0
+B2,Return%,pp,moving_average,DI-B,at_obs,w3,5,-0.962133333333,-5.61640290719,3.69213624053,0.596733242325,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DI-B,level,pooled,15,0.0184611111111,-0.0583690775927,0.0952912998149,0.614343167642,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DI-B,level,w1,5,0.0497013333333,-0.103334156092,0.202736822759,0.418199234187,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DI-B,level,w4,5,0.0212033333333,-0.110972181831,0.153378848498,0.679078861754,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DI-B,level,w3,5,-0.0155213333333,-0.258116660408,0.227073993741,0.867640208594,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DI-B,trend,pooled,15,-0.00322139726027,-0.0118912054226,0.00544841090209,0.438799889632,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DI-B,trend,w1,5,0.00144962557078,-0.0190630994304,0.021962350572,0.854010825221,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DI-B,trend,w4,5,-0.00170936073059,-0.0263449918833,0.0229262704221,0.856622129152,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DI-B,trend,w3,5,-0.009404456621,-0.022623874383,0.00381496114096,0.119456441516,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DI-B,crossover_point,pooled,15,0.0333777777778,-0.049565591425,0.116321146981,0.402628016039,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DI-B,crossover_point,w1,5,0.0449333333333,-0.139982311059,0.229848977726,0.536877596453,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DI-B,crossover_point,w4,5,0.0283333333333,-0.12378162752,0.180448294187,0.632333795114,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DI-B,crossover_point,w3,5,0.0268666666667,-0.22478499725,0.278518330583,0.781664959132,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DI-B,at_f10,pooled,15,0.02368,-0.0561376789543,0.103497678954,0.534841704088,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DI-B,at_f10,w1,5,0.07701,-0.0946901511594,0.248710151159,0.28099747293,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DI-B,at_f10,w4,5,0.01958,-0.142540961837,0.181700961837,0.754230630671,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DI-B,at_f10,w3,5,-0.02555,-0.240374757496,0.189274757496,0.757809022394,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DI-B,at_f20,pooled,15,0.0383555555556,-0.0385363574206,0.115247468532,0.302776468857,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DI-B,at_f20,w1,5,0.0639933333333,-0.109795735566,0.237782402233,0.364410708062,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DI-B,at_f20,w4,5,0.0239,-0.110142333249,0.157942333249,0.646527976773,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DI-B,at_f20,w3,5,0.0271733333333,-0.205098264624,0.25944493129,0.76159923795,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DI-B,at_f40,pooled,15,0.0268411111111,-0.0495104866657,0.103192708888,0.463348080605,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DI-B,at_f40,w1,5,0.0265866666667,-0.141238966005,0.194412299339,0.682773589436,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DI-B,at_f40,w4,5,0.0238033333333,-0.123889551314,0.17149621798,0.67769631248,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DI-B,at_f40,w3,5,0.0301333333333,-0.199117961117,0.259384627784,0.733631148592,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DI-B,at_f60,pooled,15,0.00332888888889,-0.0851538013824,0.0918115791601,0.93682986552,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DI-B,at_f60,w1,5,0.02237,-0.138120477705,0.182860477705,0.718467178557,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DI-B,at_f60,w4,5,0.0283633333333,-0.144710669991,0.201437336658,0.672708200907,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DI-B,at_f60,w3,5,-0.0407466666667,-0.317144165111,0.235650831778,0.703284532213,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DI-B,at_f80,pooled,15,0.0001,-0.0893864203425,0.0895864203425,0.998121471095,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DI-B,at_f80,w1,5,0.0585466666667,-0.0784326825842,0.195526015917,0.301014532277,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DI-B,at_f80,w4,5,0.01037,-0.156715350841,0.177455350841,0.871555148138,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DI-B,at_f80,w3,5,-0.0686166666667,-0.348497850497,0.211264517163,0.533434229721,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DI-B,at_daily,pooled,15,0.0108444444444,-0.0882843879361,0.109973276825,0.817889499101,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DI-B,at_daily,w1,5,0.0948,-0.0377293674592,0.227329367459,0.117985276805,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DI-B,at_daily,w4,5,0.0058,-0.167119414401,0.178719414401,0.930281025103,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DI-B,at_daily,w3,5,-0.0680666666667,-0.383983529429,0.247850196095,0.581926545166,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DI-B,at_obs,pooled,15,0.0267755555556,-0.0519045068,0.105455617911,0.47749293247,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DI-B,at_obs,w1,5,0.02934,-0.143529900998,0.202209900998,0.662030216703,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DI-B,at_obs,w4,5,0.0242233333333,-0.13488605885,0.183332725516,0.694251051814,,,,False,0
+B2,Sharpe,Sharpe units,moving_average,DI-B,at_obs,w3,5,0.0267633333333,-0.20496980088,0.258496467546,0.764523308128,,,,False,0
+B2,MaxDD%,pp,moving_average,DI-B,level,pooled,15,0.00623111111111,-1.21846011088,1.2309223331,0.991447262978,,,,False,0
+B2,MaxDD%,pp,moving_average,DI-B,level,w1,5,-0.290433333333,-1.25956897117,0.678702304508,0.452168713839,,,,False,0
+B2,MaxDD%,pp,moving_average,DI-B,level,w4,5,-0.740553333333,-4.51616908158,3.03506241491,0.614983346436,,,,False,0
+B2,MaxDD%,pp,moving_average,DI-B,level,w3,5,1.04968,-1.75275983059,3.85211983059,0.357092840612,,,,False,0
+B2,MaxDD%,pp,moving_average,DI-B,trend,pooled,15,-0.0175668188737,-0.131146462478,0.0960128247306,0.745011514603,,,,False,0
+B2,MaxDD%,pp,moving_average,DI-B,trend,w1,5,-0.00751424657534,-0.274013715191,0.25898522204,0.941361143945,,,,False,0
+B2,MaxDD%,pp,moving_average,DI-B,trend,w4,5,-0.00816703196347,-0.357429453821,0.341095389894,0.951350135674,,,,False,0
+B2,MaxDD%,pp,moving_average,DI-B,trend,w3,5,-0.0370191780822,-0.218364624788,0.144326268624,0.60115919345,,,,False,0
+B2,MaxDD%,pp,moving_average,DI-B,crossover_point,pooled,15,0.213333333333,-1.22419888131,1.65086554797,0.754962199627,,,,False,0
+B2,MaxDD%,pp,moving_average,DI-B,crossover_point,w1,5,-0.588,-3.09053674765,1.91453674765,0.549760367884,,,,False,0
+B2,MaxDD%,pp,moving_average,DI-B,crossover_point,w4,5,-0.464666666667,-4.49802656287,3.56869322954,0.765082701693,,,,False,0
+B2,MaxDD%,pp,moving_average,DI-B,crossover_point,w3,5,1.69266666667,-1.04400385142,4.42933718475,0.161064308759,,,,False,0
+B2,MaxDD%,pp,moving_average,DI-B,at_f10,pooled,15,-0.0256111111111,-1.16866570221,1.11744347999,0.962350617908,,,,False,0
+B2,MaxDD%,pp,moving_average,DI-B,at_f10,w1,5,0.160333333333,-0.21600239556,0.536669062227,0.3023636875,,,,False,0
+B2,MaxDD%,pp,moving_average,DI-B,at_f10,w4,5,-0.978966666667,-4.78813730221,2.83020396887,0.514925828777,,,,False,0
+B2,MaxDD%,pp,moving_average,DI-B,at_f10,w3,5,0.7418,-1.5787899501,3.0623899501,0.424943496975,,,,False,0
+B2,MaxDD%,pp,moving_average,DI-B,at_f20,pooled,15,0.1871,-1.30984047503,1.68404047503,0.792552352444,,,,False,0
+B2,MaxDD%,pp,moving_average,DI-B,at_f20,w1,5,0.053,-0.356136949237,0.462136949237,0.737283431944,,,,False,0
+B2,MaxDD%,pp,moving_average,DI-B,at_f20,w4,5,-0.7181,-6.01664693932,4.58044693932,0.725812694193,,,,False,0
+B2,MaxDD%,pp,moving_average,DI-B,at_f20,w3,5,1.2264,-1.51056406197,3.96336406197,0.281389460268,,,,False,0
+B2,MaxDD%,pp,moving_average,DI-B,at_f40,pooled,15,0.0962777777778,-1.20071531211,1.39327086767,0.875776812966,,,,False,0
+B2,MaxDD%,pp,moving_average,DI-B,at_f40,w1,5,-0.696466666667,-2.04200749292,0.649074159589,0.224049268429,,,,False,0
+B2,MaxDD%,pp,moving_average,DI-B,at_f40,w4,5,-0.449566666667,-4.19075135523,3.2916180219,0.755410555068,,,,False,0
+B2,MaxDD%,pp,moving_average,DI-B,at_f40,w3,5,1.43486666667,-1.48976315611,4.35949648945,0.244807018332,,,,False,0
+B2,MaxDD%,pp,moving_average,DI-B,at_f60,pooled,15,-0.103477777778,-1.39354393124,1.18658837569,0.865871337651,,,,False,0
+B2,MaxDD%,pp,moving_average,DI-B,at_f60,w1,5,-0.7483,-2.43178788199,0.935187881986,0.284711449715,,,,False,0
+B2,MaxDD%,pp,moving_average,DI-B,at_f60,w4,5,-0.6408,-4.22750681683,2.94590681683,0.64588597039,,,,False,0
+B2,MaxDD%,pp,moving_average,DI-B,at_f60,w3,5,1.07866666667,-2.009062427,4.16639576034,0.387008816102,,,,False,0
+B2,MaxDD%,pp,moving_average,DI-B,at_f80,pooled,15,-0.123133333333,-1.36819643367,1.12192976701,0.835075565299,,,,False,0
+B2,MaxDD%,pp,moving_average,DI-B,at_f80,w1,5,-0.220733333333,-2.09529886531,1.65383219864,0.760112620503,,,,False,0
+B2,MaxDD%,pp,moving_average,DI-B,at_f80,w4,5,-0.915333333333,-4.07567208132,2.24500541465,0.466385550534,,,,False,0
+B2,MaxDD%,pp,moving_average,DI-B,at_f80,w3,5,0.766666666667,-2.55308017495,4.08641350829,0.556288858382,,,,False,0
+B2,MaxDD%,pp,moving_average,DI-B,at_daily,pooled,15,-0.00733333333333,-1.28586627622,1.27119960955,0.990358308529,,,,False,0
+B2,MaxDD%,pp,moving_average,DI-B,at_daily,w1,5,0.168666666667,-2.21917046368,2.55650379701,0.854079595513,,,,False,0
+B2,MaxDD%,pp,moving_average,DI-B,at_daily,w4,5,-0.878666666667,-3.89364771149,2.13631437816,0.463810988931,,,,False,0
+B2,MaxDD%,pp,moving_average,DI-B,at_daily,w3,5,0.688,-2.70549241711,4.08149241711,0.603557397167,,,,False,0
+B2,MaxDD%,pp,moving_average,DI-B,at_obs,pooled,15,0.1222,-1.16883902446,1.41323902446,0.842048653602,,,,False,0
+B2,MaxDD%,pp,moving_average,DI-B,at_obs,w1,5,-0.6224,-1.8365860228,0.591786022802,0.227760128926,,,,False,0
+B2,MaxDD%,pp,moving_average,DI-B,at_obs,w4,5,-0.428833333333,-4.22554240608,3.36787573941,0.769500622545,,,,False,0
+B2,MaxDD%,pp,moving_average,DI-B,at_obs,w3,5,1.41783333333,-1.50616367765,4.34183034431,0.249442943063,,,,False,0
+B2,trades,trades,moving_average,DI-B,level,pooled,15,-176.233333333,-222.21801767,-130.248648997,9.97554464563e-07,,,,False,0
+B2,trades,trades,moving_average,DI-B,level,w1,5,-196.450666667,-342.183388487,-50.7179448466,0.0200738375784,,,,False,0
+B2,trades,trades,moving_average,DI-B,level,w4,5,-184.046,-281.959474588,-86.1325254117,0.0064326237927,,,,False,0
+B2,trades,trades,moving_average,DI-B,level,w3,5,-148.203333333,-211.152049477,-85.2546171896,0.0028301927499,,,,False,0
+B2,trades,trades,moving_average,DI-B,trend,pooled,15,-31.0927975647,-42.9951363474,-19.1904587819,6.51305298613e-05,,,,False,0
+B2,trades,trades,moving_average,DI-B,trend,w1,5,-37.4764018265,-72.2100483916,-2.74275526136,0.0401122232938,,,,False,0
+B2,trades,trades,moving_average,DI-B,trend,w4,5,-27.2135616438,-57.7687773245,3.34165403681,0.0687398170462,,,,False,0
+B2,trades,trades,moving_average,DI-B,trend,w3,5,-28.5884292237,-43.8526706423,-13.3241878051,0.00651610232941,,,,False,0
+B2,trades,trades,moving_average,DI-B,crossover_point,pooled,15,-193.711111111,-248.717593848,-138.704628374,2.65651604751e-06,,,,False,0
+B2,trades,trades,moving_average,DI-B,crossover_point,w1,5,-186.333333333,-323.273355347,-49.39331132,0.0194712572411,,,,False,0
+B2,trades,trades,moving_average,DI-B,crossover_point,w4,5,-210.666666667,-367.678940128,-53.654393205,0.0203816552936,,,,False,0
+B2,trades,trades,moving_average,DI-B,crossover_point,w3,5,-184.133333333,-278.988480851,-89.2781858161,0.00573160037457,,,,False,0
+B2,trades,trades,moving_average,DI-B,at_f10,pooled,15,-57.2944444444,-75.0914141893,-39.4974746996,7.26837051283e-06,,,,False,0
+B2,trades,trades,moving_average,DI-B,at_f10,w1,5,-62.8633333333,-99.0872546248,-26.6394120419,0.00853376494785,,,,False,0
+B2,trades,trades,moving_average,DI-B,at_f10,w4,5,-72.3733333333,-118.796858971,-25.9498076957,0.0123650713827,,,,False,0
+B2,trades,trades,moving_average,DI-B,at_f10,w3,5,-36.6466666667,-64.6851249724,-8.60820836097,0.0221824050962,,,,False,0
+B2,trades,trades,moving_average,DI-B,at_f20,pooled,15,-110.263333333,-140.171603836,-80.3550628302,1.5682175481e-06,,,,False,0
+B2,trades,trades,moving_average,DI-B,at_f20,w1,5,-119.083333333,-188.227732125,-49.938934542,0.00876456505732,,,,False,0
+B2,trades,trades,moving_average,DI-B,at_f20,w4,5,-139.683333333,-207.728532885,-71.6381337815,0.00468325435425,,,,False,0
+B2,trades,trades,moving_average,DI-B,at_f20,w3,5,-72.0233333333,-113.157784813,-30.8888818535,0.00827123511347,,,,False,0
+B2,trades,trades,moving_average,DI-B,at_f40,pooled,15,-181.024444444,-232.917378184,-129.131510705,2.95898899891e-06,,,,False,0
+B2,trades,trades,moving_average,DI-B,at_f40,w1,5,-190.466666667,-340.053307215,-40.8800261187,0.0241171329551,,,,False,0
+B2,trades,trades,moving_average,DI-B,at_f40,w4,5,-187.016666667,-317.902596906,-56.1307364273,0.016578426427,,,,False,0
+B2,trades,trades,moving_average,DI-B,at_f40,w3,5,-165.59,-250.294525809,-80.8854741909,0.00558835409873,,,,False,0
+B2,trades,trades,moving_average,DI-B,at_f60,pooled,15,-237.375555556,-308.203470221,-166.54764089,4.65005453549e-06,,,,False,0
+B2,trades,trades,moving_average,DI-B,at_f60,w1,5,-266.363333333,-486.159997939,-46.5666687272,0.0281825531757,,,,False,0
+B2,trades,trades,moving_average,DI-B,at_f60,w4,5,-235.24,-403.470212826,-67.0097871735,0.0178055185661,,,,False,0
+B2,trades,trades,moving_average,DI-B,at_f60,w3,5,-210.523333333,-303.471092865,-117.575573802,0.00326637424421,,,,False,0
+B2,trades,trades,moving_average,DI-B,at_f80,pooled,15,-295.208888889,-382.731210299,-207.686567479,4.32814563892e-06,,,,False,0
+B2,trades,trades,moving_average,DI-B,at_f80,w1,5,-343.476666667,-619.275219103,-67.6781142305,0.0258706573543,,,,False,0
+B2,trades,trades,moving_average,DI-B,at_f80,w4,5,-285.916666667,-482.316295282,-89.5170380509,0.0155792529408,,,,False,0
+B2,trades,trades,moving_average,DI-B,at_f80,w3,5,-256.233333333,-368.314126196,-144.15254047,0.0031559196002,,,,False,0
+B2,trades,trades,moving_average,DI-B,at_daily,pooled,15,-342.688888889,-449.081204647,-236.296573131,7.22731549384e-06,,,,False,0
+B2,trades,trades,moving_average,DI-B,at_daily,w1,5,-402.6,-730.762996421,-74.4370035794,0.027121438988,,,,False,0
+B2,trades,trades,moving_average,DI-B,at_daily,w4,5,-333.4,-574.893876575,-91.9061234248,0.0185689951043,,,,False,0
+B2,trades,trades,moving_average,DI-B,at_daily,w3,5,-292.066666667,-437.448147833,-146.685185501,0.00506447826973,,,,False,0
+B2,trades,trades,moving_average,DI-B,at_obs,pooled,15,-182.642222222,-236.355592243,-128.928852201,3.95239362687e-06,,,,False,0
+B2,trades,trades,moving_average,DI-B,at_obs,w1,5,-184.036666667,-327.76034076,-40.3129925731,0.0236875843267,,,,False,0
+B2,trades,trades,moving_average,DI-B,at_obs,w4,5,-193.273333333,-341.671815399,-44.8748512672,0.022436186743,,,,False,0
+B2,trades,trades,moving_average,DI-B,at_obs,w3,5,-170.616666667,-257.714934119,-83.5183992143,0.00554753201926,,,,False,0
+B2,invested_fraction,pp,moving_average,DI-B,level,pooled,15,-0.404636405847,-2.53416432596,1.72489151427,0.68977790828,,,,False,0
+B2,invested_fraction,pp,moving_average,DI-B,level,w1,5,-0.335866470624,-3.60936005309,2.93762711184,0.789885449476,,,,False,0
+B2,invested_fraction,pp,moving_average,DI-B,level,w4,5,-0.93314716968,-7.845728714,5.97943437464,0.726834583698,,,,False,0
+B2,invested_fraction,pp,moving_average,DI-B,level,w3,5,0.055104422764,-4.45476520995,4.56497405548,0.974562834513,,,,False,0
+B2,invested_fraction,pp,moving_average,DI-B,trend,pooled,15,-0.123698032728,-0.391126671217,0.14373060576,0.338004812912,,,,False,0
+B2,invested_fraction,pp,moving_average,DI-B,trend,w1,5,-0.331039073645,-0.751166630194,0.0890884829039,0.0939332864886,,,,False,0
+B2,invested_fraction,pp,moving_average,DI-B,trend,w4,5,-0.043849583498,-0.869505263926,0.78180609693,0.889907845102,,,,False,0
+B2,invested_fraction,pp,moving_average,DI-B,trend,w3,5,0.00379455895745,-0.519382133494,0.526971251409,0.984898274078,,,,False,0
+B2,invested_fraction,pp,moving_average,DI-B,crossover_point,pooled,15,-0.935909870005,-3.2799025905,1.40808285049,0.40621234578,,,,False,0
+B2,invested_fraction,pp,moving_average,DI-B,crossover_point,w1,5,-0.901819688135,-5.55748928607,3.7538499098,0.61923714282,,,,False,0
+B2,invested_fraction,pp,moving_average,DI-B,crossover_point,w4,5,-2.03686220575,-9.386165677,5.3124412655,0.484522296237,,,,False,0
+B2,invested_fraction,pp,moving_average,DI-B,crossover_point,w3,5,0.130952283871,-3.92556294428,4.18746751202,0.932890438641,,,,False,0
+B2,invested_fraction,pp,moving_average,DI-B,at_f10,pooled,15,0.593066839767,-1.77877049572,2.96490417526,0.600173794451,,,,False,0
+B2,invested_fraction,pp,moving_average,DI-B,at_f10,w1,5,1.79664337629,-1.12370268973,4.7169894423,0.162800107376,,,,False,0
+B2,invested_fraction,pp,moving_average,DI-B,at_f10,w4,5,0.414128634688,-7.08629230772,7.91454957709,0.885585366519,,,,False,0
+B2,invested_fraction,pp,moving_average,DI-B,at_f10,w3,5,-0.431571491671,-5.84669028392,4.98354730058,0.835714561721,,,,False,0
+B2,invested_fraction,pp,moving_average,DI-B,at_f20,pooled,15,-0.208398344859,-3.55790927377,3.14111258405,0.895741944537,,,,False,0
+B2,invested_fraction,pp,moving_average,DI-B,at_f20,w1,5,-0.0522252245292,-4.19274823281,4.08829778375,0.973741825608,,,,False,0
+B2,invested_fraction,pp,moving_average,DI-B,at_f20,w4,5,-1.06208744175,-12.3222487855,10.198073902,0.80634559733,,,,False,0
+B2,invested_fraction,pp,moving_average,DI-B,at_f20,w3,5,0.489117631704,-6.65808518451,7.63632044792,0.858557584724,,,,False,0
+B2,invested_fraction,pp,moving_average,DI-B,at_f40,pooled,15,-0.905662080992,-3.36593673921,1.55461257723,0.442971430604,,,,False,0
+B2,invested_fraction,pp,moving_average,DI-B,at_f40,w1,5,-0.818522955352,-5.44670037196,3.80965446126,0.649125126314,,,,False,0
+B2,invested_fraction,pp,moving_average,DI-B,at_f40,w4,5,-2.03407404783,-9.85744834554,5.78930024989,0.510315669072,,,,False,0
+B2,invested_fraction,pp,moving_average,DI-B,at_f40,w3,5,0.135610760204,-4.25994177242,4.53116329283,0.935854243528,,,,False,0
+B2,invested_fraction,pp,moving_average,DI-B,at_f60,pooled,15,-0.747507986188,-2.37496181828,0.879945845905,0.341282769732,,,,False,0
+B2,invested_fraction,pp,moving_average,DI-B,at_f60,w1,5,-1.11845644625,-4.3607997871,2.1238868946,0.392428151569,,,,False,0
+B2,invested_fraction,pp,moving_average,DI-B,at_f60,w4,5,-1.15628588334,-6.07143624236,3.75886447569,0.549295130978,,,,False,0
+B2,invested_fraction,pp,moving_average,DI-B,at_f60,w3,5,0.0322183710207,-3.15728451919,3.22172126123,0.978969007221,,,,False,0
+B2,invested_fraction,pp,moving_average,DI-B,at_f80,pooled,15,-0.754680456961,-1.99896827547,0.489607361549,0.214315202609,,,,False,0
+B2,invested_fraction,pp,moving_average,DI-B,at_f80,w1,5,-1.48677110327,-3.9978684972,1.02432629066,0.175546406168,,,,False,0
+B2,invested_fraction,pp,moving_average,DI-B,at_f80,w4,5,-0.827417110172,-4.37308383443,2.71824961409,0.55235462356,,,,False,0
+B2,invested_fraction,pp,moving_average,DI-B,at_f80,w3,5,0.0501468425613,-2.41427542575,2.51456911087,0.957656165648,,,,False,0
+B2,invested_fraction,pp,moving_average,DI-B,at_daily,pooled,15,-0.829489874886,-1.8700633245,0.211083574727,0.109380443653,,,,False,0
+B2,invested_fraction,pp,moving_average,DI-B,at_daily,w1,5,-1.78509401517,-4.05904125989,0.48885322955,0.0947905972261,,,,False,0
+B2,invested_fraction,pp,moving_average,DI-B,at_daily,w4,5,-0.697329018898,-3.40465028013,2.00999224233,0.514048209269,,,,False,0
+B2,invested_fraction,pp,moving_average,DI-B,at_daily,w3,5,-0.00604659059059,-1.86387453948,1.8517813583,0.993222835326,,,,False,0
+B2,invested_fraction,pp,moving_average,DI-B,at_obs,pooled,15,-0.846148751181,-3.16189595993,1.46959845757,0.446283485156,,,,False,0
+B2,invested_fraction,pp,moving_average,DI-B,at_obs,w1,5,-0.802161845209,-5.48720791786,3.88288422744,0.659314542307,,,,False,0
+B2,invested_fraction,pp,moving_average,DI-B,at_obs,w4,5,-1.84763711548,-8.97131680371,5.27604257276,0.511288425583,,,,False,0
+B2,invested_fraction,pp,moving_average,DI-B,at_obs,w3,5,0.111352707141,-4.12641528227,4.34912069655,0.945344634138,,,,False,0
+B2,Return%,pp,bollinger,DI-B,level,pooled,15,-0.439548888889,-2.69637778367,1.81728000589,0.682482544219,,,,False,0
+B2,Return%,pp,bollinger,DI-B,level,w1,5,0.388486666667,-2.72717640989,3.50414974323,0.746642596412,,,,False,0
+B2,Return%,pp,bollinger,DI-B,level,w4,5,1.20634666667,-2.28236021324,4.69505354657,0.391394001139,,,,False,0
+B2,Return%,pp,bollinger,DI-B,level,w3,5,-2.91348,-9.94220570506,4.11524570506,0.313904092577,,,,False,0
+B2,Return%,pp,bollinger,DI-B,trend,pooled,15,-0.0668951902588,-0.310280804802,0.176490424285,0.564918362328,,,,False,0
+B2,Return%,pp,bollinger,DI-B,trend,w1,5,-0.149251780822,-0.819742050614,0.52123848897,0.570001858953,,,,False,0
+B2,Return%,pp,bollinger,DI-B,trend,w4,5,0.203558538813,-0.216815916991,0.623932994617,0.249986851802,,,,False,0
+B2,Return%,pp,bollinger,DI-B,trend,w3,5,-0.254992328767,-0.695221206386,0.185236548852,0.183074422321,,,,False,0
+B2,Return%,pp,bollinger,DI-B,crossover_point,pooled,15,-0.688222222222,-3.14046067887,1.76401623443,0.556840251566,,,,False,0
+B2,Return%,pp,bollinger,DI-B,crossover_point,w1,5,-0.748666666667,-4.70464964879,3.20731631546,0.627057129391,,,,False,0
+B2,Return%,pp,bollinger,DI-B,crossover_point,w4,5,2.19866666667,-1.42160742916,5.81894076249,0.16703717006,,,,False,0
+B2,Return%,pp,bollinger,DI-B,crossover_point,w3,5,-3.51466666667,-10.2666570585,3.23732372521,0.221906931041,,,,False,0
+B2,Return%,pp,bollinger,DI-B,at_f10,pooled,15,-0.182766666667,-2.21323916021,1.84770582687,0.849687577195,,,,False,0
+B2,Return%,pp,bollinger,DI-B,at_f10,w1,5,1.5018,-1.50020680044,4.50380680044,0.237176076544,,,,False,0
+B2,Return%,pp,bollinger,DI-B,at_f10,w4,5,0.193366666667,-3.07379902386,3.4605323572,0.877445830232,,,,False,0
+B2,Return%,pp,bollinger,DI-B,at_f10,w3,5,-2.24346666667,-8.48294607459,3.99601274125,0.374632145717,,,,False,0
+B2,Return%,pp,bollinger,DI-B,at_f20,pooled,15,-0.0674555555556,-2.48741217931,2.3525010682,0.953171688093,,,,False,0
+B2,Return%,pp,bollinger,DI-B,at_f20,w1,5,1.1692,-2.68643895169,5.02483895169,0.447214952821,,,,False,0
+B2,Return%,pp,bollinger,DI-B,at_f20,w4,5,0.695233333333,-3.23831290452,4.62877957119,0.649326193627,,,,False,0
+B2,Return%,pp,bollinger,DI-B,at_f20,w3,5,-2.0668,-9.87265956727,5.73905956727,0.503032264057,,,,False,0
+B2,Return%,pp,bollinger,DI-B,at_f40,pooled,15,-0.312077777778,-2.82432055087,2.20016499532,0.793790979558,,,,False,0
+B2,Return%,pp,bollinger,DI-B,at_f40,w1,5,0.287633333333,-4.01110571477,4.58637238143,0.861661573908,,,,False,0
+B2,Return%,pp,bollinger,DI-B,at_f40,w4,5,1.48433333333,-2.3587012256,5.32736789226,0.343941793096,,,,False,0
+B2,Return%,pp,bollinger,DI-B,at_f40,w3,5,-2.7082,-10.4429319943,5.02653199435,0.386033386356,,,,False,0
+B2,Return%,pp,bollinger,DI-B,at_f60,pooled,15,-0.791333333333,-3.34500170097,1.76233503431,0.517086684386,,,,False,0
+B2,Return%,pp,bollinger,DI-B,at_f60,w1,5,-0.581533333333,-4.60496962019,3.44190295352,0.708715223192,,,,False,0
+B2,Return%,pp,bollinger,DI-B,at_f60,w4,5,1.7504,-2.18630005666,5.68710005666,0.284579004498,,,,False,0
+B2,Return%,pp,bollinger,DI-B,at_f60,w3,5,-3.54286666667,-11.0216634538,3.93593012048,0.258749986131,,,,False,0
+B2,Return%,pp,bollinger,DI-B,at_f80,pooled,15,-0.844111111111,-3.3023971344,1.61417491218,0.473609468383,,,,False,0
+B2,Return%,pp,bollinger,DI-B,at_f80,w1,5,-0.434666666667,-4.30584583334,3.4365125,0.770806093103,,,,False,0
+B2,Return%,pp,bollinger,DI-B,at_f80,w4,5,1.9084,-1.86569587679,5.68249587679,0.233015383749,,,,False,0
+B2,Return%,pp,bollinger,DI-B,at_f80,w3,5,-4.00606666667,-10.5566878782,2.54455454491,0.164750368543,,,,False,0
+B2,Return%,pp,bollinger,DI-B,at_daily,pooled,15,-0.487777777778,-2.99837467081,2.02281911525,0.683212452962,,,,False,0
+B2,Return%,pp,bollinger,DI-B,at_daily,w1,5,0.606666666667,-3.3927969125,4.60613024584,0.695289892928,,,,False,0
+B2,Return%,pp,bollinger,DI-B,at_daily,w4,5,2.122,-1.58017968617,5.82417968617,0.186733533669,,,,False,0
+B2,Return%,pp,bollinger,DI-B,at_daily,w3,5,-4.192,-10.4630804008,2.0790804008,0.137040453894,,,,False,0
+B2,Return%,pp,bollinger,DI-B,at_obs,pooled,15,-0.844266666667,-3.35738031783,1.6688469845,0.483057351882,,,,False,0
+B2,Return%,pp,bollinger,DI-B,at_obs,w1,5,-0.543433333333,-4.69779086884,3.61092420218,0.734844051091,,,,False,0
+B2,Return%,pp,bollinger,DI-B,at_obs,w4,5,1.7092,-2.21283861346,5.63123861346,0.292908069253,,,,False,0
+B2,Return%,pp,bollinger,DI-B,at_obs,w3,5,-3.69856666667,-10.7729159,3.37578256669,0.220255369465,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DI-B,level,pooled,15,-0.030886,-0.133857477305,0.0720854773053,0.530411933206,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DI-B,level,w1,5,-0.0399473333333,-0.113252906951,0.0333582402843,0.204829121381,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DI-B,level,w4,5,0.0688346666667,-0.109373458011,0.247042791345,0.343919577587,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DI-B,level,w3,5,-0.121545333333,-0.459587542808,0.216496876141,0.374636009052,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DI-B,trend,pooled,15,0.000315710806697,-0.00955125399355,0.0101826756069,0.946257699417,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DI-B,trend,w1,5,0.00268115981735,-0.0294986303946,0.0348609500293,0.828411280946,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DI-B,trend,w4,5,0.0016878173516,-0.0157652914071,0.0191409261103,0.801594472527,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DI-B,trend,w3,5,-0.00342184474886,-0.0216304510901,0.0147867615924,0.629394181658,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DI-B,crossover_point,pooled,15,-0.0418,-0.14450444009,0.0609044400904,0.397435420031,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DI-B,crossover_point,w1,5,-0.0860666666667,-0.126692467259,-0.0454408660746,0.00417532702356,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DI-B,crossover_point,w4,5,0.0908,-0.0987874961101,0.28038749611,0.254366540573,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DI-B,crossover_point,w3,5,-0.130133333333,-0.438852666754,0.178586000088,0.306832544947,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DI-B,at_f10,pooled,15,-0.0322633333333,-0.134178245072,0.0696515784051,0.50822184663,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DI-B,at_f10,w1,5,-0.0167333333333,-0.15744431054,0.123977643874,0.757836794645,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DI-B,at_f10,w4,5,0.0577133333333,-0.111017720708,0.226444387375,0.396058564777,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DI-B,at_f10,w3,5,-0.13777,-0.449167393353,0.173627393353,0.286640623975,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DI-B,at_f20,pooled,15,-0.01681,-0.133787233778,0.100167233778,0.76245865815,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DI-B,at_f20,w1,5,-0.0254433333333,-0.176259893351,0.125373226684,0.66388579113,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DI-B,at_f20,w4,5,0.0637133333333,-0.126701286123,0.254127952789,0.405471242417,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DI-B,at_f20,w3,5,-0.0887,-0.487657562103,0.310257562103,0.570452153174,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DI-B,at_f40,pooled,15,-0.0318988888889,-0.143591845348,0.0797940675703,0.55000177114,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DI-B,at_f40,w1,5,-0.0634333333333,-0.170657040797,0.0437903741299,0.175822920864,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DI-B,at_f40,w4,5,0.0771466666667,-0.112420743078,0.266714076412,0.321680754652,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DI-B,at_f40,w3,5,-0.10941,-0.477737331814,0.258917331814,0.455865279774,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DI-B,at_f60,pooled,15,-0.0400033333333,-0.147087970548,0.0670813038813,0.436390730525,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DI-B,at_f60,w1,5,-0.06376,-0.145782976246,0.0182629762457,0.0970792353029,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DI-B,at_f60,w4,5,0.0732833333333,-0.122428081035,0.268994747702,0.357222740267,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DI-B,at_f60,w3,5,-0.129533333333,-0.469341949864,0.210275283197,0.349567860089,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DI-B,at_f80,pooled,15,-0.0334544444444,-0.135460203968,0.0685513150786,0.493328766856,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DI-B,at_f80,w1,5,-0.0303666666667,-0.148242572905,0.0875092395718,0.513980435804,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DI-B,at_f80,w4,5,0.0723166666667,-0.120427832364,0.265061165697,0.356366423806,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DI-B,at_f80,w3,5,-0.142313333333,-0.43832377551,0.153697108843,0.252839385669,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DI-B,at_daily,pooled,15,-0.0160444444444,-0.119606219603,0.0875173307143,0.744597650201,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DI-B,at_daily,w1,5,0.0161333333333,-0.107832030097,0.140098696763,0.736124433307,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DI-B,at_daily,w4,5,0.0763333333333,-0.11111109947,0.263777766136,0.321399424342,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DI-B,at_daily,w3,5,-0.1406,-0.440382137968,0.159182137968,0.262777169117,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DI-B,at_obs,pooled,15,-0.0435233333333,-0.147242091102,0.0601954244354,0.383333493697,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DI-B,at_obs,w1,5,-0.0693,-0.150699261929,0.0120992619287,0.0773458125134,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DI-B,at_obs,w4,5,0.0723766666667,-0.120962329504,0.265715662837,0.357331291302,,,,False,0
+B2,Sharpe,Sharpe units,bollinger,DI-B,at_obs,w3,5,-0.133646666667,-0.453736785743,0.18644345241,0.310844009388,,,,False,0
+B2,MaxDD%,pp,bollinger,DI-B,level,pooled,15,0.237053333333,-1.1164335811,1.59054024777,0.712812240625,,,,False,0
+B2,MaxDD%,pp,bollinger,DI-B,level,w1,5,-1.29456666667,-2.47294310844,-0.116190224891,0.0380204980395,,,,False,0
+B2,MaxDD%,pp,bollinger,DI-B,level,w4,5,1.57520666667,-2.53402384966,5.68443718299,0.347172748368,,,,False,0
+B2,MaxDD%,pp,bollinger,DI-B,level,w3,5,0.43052,-2.00161557789,2.86265557789,0.648843235146,,,,False,0
+B2,MaxDD%,pp,bollinger,DI-B,trend,pooled,15,0.0170599695586,-0.102852121226,0.136972060343,0.764748857487,,,,False,0
+B2,MaxDD%,pp,bollinger,DI-B,trend,w1,5,-0.11582347032,-0.433720387843,0.202073447204,0.368958999188,,,,False,0
+B2,MaxDD%,pp,bollinger,DI-B,trend,w4,5,0.12529543379,-0.128889588227,0.379480455806,0.242954488711,,,,False,0
+B2,MaxDD%,pp,bollinger,DI-B,trend,w3,5,0.0417079452055,-0.130213806289,0.2136296967,0.537506533493,,,,False,0
+B2,MaxDD%,pp,bollinger,DI-B,crossover_point,pooled,15,-0.0624444444444,-1.76844808085,1.64355919197,0.938537300719,,,,False,0
+B2,MaxDD%,pp,bollinger,DI-B,crossover_point,w1,5,-2.582,-4.29986356872,-0.864136431277,0.0139963099159,,,,False,0
+B2,MaxDD%,pp,bollinger,DI-B,crossover_point,w4,5,2.086,-2.16434703517,6.33634703517,0.244671599643,,,,False,0
+B2,MaxDD%,pp,bollinger,DI-B,crossover_point,w3,5,0.308666666667,-2.65768568986,3.27501902319,0.787007793952,,,,False,0
+B2,MaxDD%,pp,bollinger,DI-B,at_f10,pooled,15,0.103344444444,-0.960191269414,1.1668801583,0.837910242283,,,,False,0
+B2,MaxDD%,pp,bollinger,DI-B,at_f10,w1,5,-0.3249,-0.694383330817,0.0445833308174,0.0710988577976,,,,False,0
+B2,MaxDD%,pp,bollinger,DI-B,at_f10,w4,5,0.765466666667,-2.93470918737,4.4656425207,0.596472785852,,,,False,0
+B2,MaxDD%,pp,bollinger,DI-B,at_f10,w3,5,-0.130533333333,-2.31474187014,2.05367520347,0.876263601111,,,,False,0
+B2,MaxDD%,pp,bollinger,DI-B,at_f20,pooled,15,0.427022222222,-0.947019919613,1.80106436406,0.515892849572,,,,False,0
+B2,MaxDD%,pp,bollinger,DI-B,at_f20,w1,5,-0.6577,-1.392304466,0.0769044659981,0.0677897295146,,,,False,0
+B2,MaxDD%,pp,bollinger,DI-B,at_f20,w4,5,1.49146666667,-3.22214900315,6.20508233648,0.42927058748,,,,False,0
+B2,MaxDD%,pp,bollinger,DI-B,at_f20,w3,5,0.4473,-2.00428622066,2.89888622066,0.639102633938,,,,False,0
+B2,MaxDD%,pp,bollinger,DI-B,at_f40,pooled,15,0.238822222222,-1.24863989072,1.72628433516,0.735693347834,,,,False,0
+B2,MaxDD%,pp,bollinger,DI-B,at_f40,w1,5,-1.66966666667,-3.06448397777,-0.274849355559,0.0292814572939,,,,False,0
+B2,MaxDD%,pp,bollinger,DI-B,at_f40,w4,5,1.8073,-2.4522533011,6.0668533011,0.304084590571,,,,False,0
+B2,MaxDD%,pp,bollinger,DI-B,at_f40,w3,5,0.578833333333,-2.03996072319,3.19762738985,0.572609355277,,,,False,0
+B2,MaxDD%,pp,bollinger,DI-B,at_f60,pooled,15,0.181544444444,-1.42714582125,1.79023471014,0.812255534064,,,,False,0
+B2,MaxDD%,pp,bollinger,DI-B,at_f60,w1,5,-2.0973,-4.05323003575,-0.141369964253,0.0408551575189,,,,False,0
+B2,MaxDD%,pp,bollinger,DI-B,at_f60,w4,5,1.89356666667,-2.4272230763,6.21435640963,0.290575901727,,,,False,0
+B2,MaxDD%,pp,bollinger,DI-B,at_f60,w3,5,0.748366666667,-1.85245218536,3.34918551869,0.469095709698,,,,False,0
+B2,MaxDD%,pp,bollinger,DI-B,at_f80,pooled,15,0.234533333333,-1.33414269104,1.8032093577,0.753198539427,,,,False,0
+B2,MaxDD%,pp,bollinger,DI-B,at_f80,w1,5,-1.72326666667,-4.1520037869,0.705470453565,0.120172737017,,,,False,0
+B2,MaxDD%,pp,bollinger,DI-B,at_f80,w4,5,1.91823333333,-2.18997111792,6.02643778459,0.264573158284,,,,False,0
+B2,MaxDD%,pp,bollinger,DI-B,at_f80,w3,5,0.508633333333,-2.23488955613,3.2521562228,0.633873071082,,,,False,0
+B2,MaxDD%,pp,bollinger,DI-B,at_daily,pooled,15,0.472444444444,-1.04090676792,1.9857956568,0.514024775084,,,,False,0
+B2,MaxDD%,pp,bollinger,DI-B,at_daily,w1,5,-1.2,-3.70306616672,1.30306616672,0.25396868802,,,,False,0
+B2,MaxDD%,pp,bollinger,DI-B,at_daily,w4,5,2.19933333333,-1.77135032258,6.17001698925,0.198905805526,,,,False,0
+B2,MaxDD%,pp,bollinger,DI-B,at_daily,w3,5,0.418,-2.25083730775,3.08683730775,0.68610104757,,,,False,0
+B2,MaxDD%,pp,bollinger,DI-B,at_obs,pooled,15,0.149488888889,-1.45540851097,1.75438628875,0.84452758519,,,,False,0
+B2,MaxDD%,pp,bollinger,DI-B,at_obs,w1,5,-2.09263333333,-3.97278139312,-0.212485273546,0.0365663173408,,,,False,0
+B2,MaxDD%,pp,bollinger,DI-B,at_obs,w4,5,1.88426666667,-2.44472645151,6.21325978484,0.293411712754,,,,False,0
+B2,MaxDD%,pp,bollinger,DI-B,at_obs,w3,5,0.656833333333,-2.00050720595,3.31417387262,0.530253297332,,,,False,0
+B2,trades,trades,bollinger,DI-B,level,pooled,15,-198.213555556,-237.274242455,-159.152868656,3.24065906348e-08,,,,False,0
+B2,trades,trades,bollinger,DI-B,level,w1,5,-250.857333333,-348.498776269,-153.215890398,0.00204249705405,,,,False,0
+B2,trades,trades,bollinger,DI-B,level,w4,5,-179.785333333,-244.365951766,-115.2047149,0.00150873691308,,,,False,0
+B2,trades,trades,bollinger,DI-B,level,w3,5,-163.998,-233.926424959,-94.069575041,0.00287128621401,,,,False,0
+B2,trades,trades,bollinger,DI-B,trend,pooled,15,-35.0353515982,-46.0467936021,-24.0239095942,8.27028197926e-06,,,,False,0
+B2,trades,trades,bollinger,DI-B,trend,w1,5,-50.2552146119,-79.8063675425,-20.7040616813,0.00916025788586,,,,False,0
+B2,trades,trades,bollinger,DI-B,trend,w4,5,-25.6084018265,-42.1898906604,-9.0269129926,0.0127670491384,,,,False,0
+B2,trades,trades,bollinger,DI-B,trend,w3,5,-29.2424383562,-46.6467467065,-11.8381300058,0.00955429818339,,,,False,0
+B2,trades,trades,bollinger,DI-B,crossover_point,pooled,15,-260.622222222,-321.559039607,-199.685404838,2.69109084796e-07,,,,False,0
+B2,trades,trades,bollinger,DI-B,crossover_point,w1,5,-328.133333333,-476.187729573,-180.078937094,0.00353864628166,,,,False,0
+B2,trades,trades,bollinger,DI-B,crossover_point,w4,5,-218.533333333,-346.100369458,-90.9662972082,0.00892950621503,,,,False,0
+B2,trades,trades,bollinger,DI-B,crossover_point,w3,5,-235.2,-352.249326366,-118.150673634,0.00506045044673,,,,False,0
+B2,trades,trades,bollinger,DI-B,at_f10,pooled,15,-62.0222222222,-77.321823754,-46.7226206905,5.12825233912e-07,,,,False,0
+B2,trades,trades,bollinger,DI-B,at_f10,w1,5,-72.0133333333,-93.1585113259,-50.8681553408,0.000697718975478,,,,False,0
+B2,trades,trades,bollinger,DI-B,at_f10,w4,5,-77.2433333333,-110.447637058,-44.0390296087,0.00295887613977,,,,False,0
+B2,trades,trades,bollinger,DI-B,at_f10,w3,5,-36.81,-63.365119034,-10.254880966,0.0183239359969,,,,False,0
+B2,trades,trades,bollinger,DI-B,at_f20,pooled,15,-122.197777778,-143.704369396,-100.69118616,7.67227822152e-09,,,,False,0
+B2,trades,trades,bollinger,DI-B,at_f20,w1,5,-126.803333333,-158.356160364,-95.2505063023,0.000367214863941,,,,False,0
+B2,trades,trades,bollinger,DI-B,at_f20,w4,5,-142.963333333,-203.703585454,-82.2230812129,0.0028331714006,,,,False,0
+B2,trades,trades,bollinger,DI-B,at_f20,w3,5,-96.8266666667,-133.447948369,-60.2053849647,0.00183334898216,,,,False,0
+B2,trades,trades,bollinger,DI-B,at_f40,pooled,15,-205.736666667,-250.13318496,-161.340148373,1.00751556947e-07,,,,False,0
+B2,trades,trades,bollinger,DI-B,at_f40,w1,5,-252.323333333,-351.954016128,-152.692650539,0.00215544184754,,,,False,0
+B2,trades,trades,bollinger,DI-B,at_f40,w4,5,-178.716666667,-284.44584469,-72.9874886429,0.00935622154676,,,,False,0
+B2,trades,trades,bollinger,DI-B,at_f40,w3,5,-186.17,-271.311924105,-101.028075895,0.00371869128534,,,,False,0
+B2,trades,trades,bollinger,DI-B,at_f60,pooled,15,-268.202222222,-332.4446535,-203.959790944,3.60354442122e-07,,,,False,0
+B2,trades,trades,bollinger,DI-B,at_f60,w1,5,-356.273333333,-512.072870434,-200.473796232,0.00315289206503,,,,False,0
+B2,trades,trades,bollinger,DI-B,at_f60,w4,5,-223.46,-343.709017235,-103.210982765,0.00670034962341,,,,False,0
+B2,trades,trades,bollinger,DI-B,at_f60,w3,5,-224.873333333,-331.926906136,-117.819760531,0.004307079978,,,,False,0
+B2,trades,trades,bollinger,DI-B,at_f80,pooled,15,-332.908888889,-412.874465163,-252.943312615,3.72733098882e-07,,,,False,0
+B2,trades,trades,bollinger,DI-B,at_f80,w1,5,-446.873333333,-658.989119281,-234.757547386,0.00426120372644,,,,False,0
+B2,trades,trades,bollinger,DI-B,at_f80,w4,5,-276.543333333,-389.255072249,-163.831594417,0.00242698660239,,,,False,0
+B2,trades,trades,bollinger,DI-B,at_f80,w3,5,-275.31,-406.727391107,-143.892608893,0.0043495172797,,,,False,0
+B2,trades,trades,bollinger,DI-B,at_daily,pooled,15,-382.755555556,-477.391380009,-288.119731103,5.27141440946e-07,,,,False,0
+B2,trades,trades,bollinger,DI-B,at_daily,w1,5,-515.2,-772.572717367,-257.827282633,0.00513069033555,,,,False,0
+B2,trades,trades,bollinger,DI-B,at_daily,w4,5,-325.066666667,-441.903150997,-208.230182336,0.00151213916097,,,,False,0
+B2,trades,trades,bollinger,DI-B,at_daily,w3,5,-308,-471.411085697,-144.588914303,0.00637022352839,,,,False,0
+B2,trades,trades,bollinger,DI-B,at_obs,pooled,15,-266.063333333,-326.623089478,-205.503577189,1.94058508566e-07,,,,False,0
+B2,trades,trades,bollinger,DI-B,at_obs,w1,5,-337.386666667,-481.83708831,-192.936245024,0.00291517860255,,,,False,0
+B2,trades,trades,bollinger,DI-B,at_obs,w4,5,-216.85,-338.878699205,-94.8213007955,0.00785116417103,,,,False,0
+B2,trades,trades,bollinger,DI-B,at_obs,w3,5,-243.953333333,-359.542443353,-128.364223314,0.00423341805686,,,,False,0
+B2,invested_fraction,pp,bollinger,DI-B,level,pooled,15,0.869405879291,-1.11403081515,2.85284257374,0.363089435856,,,,False,0
+B2,invested_fraction,pp,bollinger,DI-B,level,w1,5,1.6412696249,-1.44892038958,4.73145963939,0.214329988624,,,,False,0
+B2,invested_fraction,pp,bollinger,DI-B,level,w4,5,-0.533400524669,-5.6727500827,4.60594903336,0.787538665062,,,,False,0
+B2,invested_fraction,pp,bollinger,DI-B,level,w3,5,1.50034853764,-3.74853494099,6.74923201626,0.471836278941,,,,False,0
+B2,invested_fraction,pp,bollinger,DI-B,trend,pooled,15,-0.290431784881,-0.535635595872,-0.0452279738912,0.0235519527926,,,,False,0
+B2,invested_fraction,pp,bollinger,DI-B,trend,w1,5,-0.479603205207,-0.874400141518,-0.0848062688959,0.0279697559799,,,,False,0
+B2,invested_fraction,pp,bollinger,DI-B,trend,w4,5,-0.145933854428,-0.711314636204,0.419446927347,0.513209462058,,,,False,0
+B2,invested_fraction,pp,bollinger,DI-B,trend,w3,5,-0.245758295009,-0.930851322375,0.439334732357,0.375633179255,,,,False,0
+B2,invested_fraction,pp,bollinger,DI-B,crossover_point,pooled,15,0.170870070751,-1.3833772601,1.7251174016,0.81700816336,,,,False,0
+B2,invested_fraction,pp,bollinger,DI-B,crossover_point,w1,5,1.05644377044,-2.28409248728,4.39698002815,0.429494273671,,,,False,0
+B2,invested_fraction,pp,bollinger,DI-B,crossover_point,w4,5,-1.33444139182,-5.08384141102,2.41495862738,0.379014760782,,,,False,0
+B2,invested_fraction,pp,bollinger,DI-B,crossover_point,w3,5,0.790607833638,-2.47579064346,4.05700631074,0.538391706335,,,,False,0
+B2,invested_fraction,pp,bollinger,DI-B,at_f10,pooled,15,2.56152640888,0.193447732251,4.92960508551,0.0359593533112,,,,False,0
+B2,invested_fraction,pp,bollinger,DI-B,at_f10,w1,5,3.90788388224,1.2904602469,6.52530751757,0.0143146900831,,,,False,0
+B2,invested_fraction,pp,bollinger,DI-B,at_f10,w4,5,1.37513590703,-4.37310266553,7.12337447958,0.542891721724,,,,False,0
+B2,invested_fraction,pp,bollinger,DI-B,at_f10,w3,5,2.40155943738,-4.84572535796,9.64884423271,0.409615217702,,,,False,0
+B2,invested_fraction,pp,bollinger,DI-B,at_f20,pooled,15,1.46942455333,-1.60619435389,4.54504346054,0.322883085221,,,,False,0
+B2,invested_fraction,pp,bollinger,DI-B,at_f20,w1,5,2.56439386575,-2.1234700493,7.2522577808,0.203432980461,,,,False,0
+B2,invested_fraction,pp,bollinger,DI-B,at_f20,w4,5,-0.662199216304,-8.7280003815,7.40360194889,0.830866880605,,,,False,0
+B2,invested_fraction,pp,bollinger,DI-B,at_f20,w3,5,2.50607901053,-5.63462270606,10.6467807271,0.440878957469,,,,False,0
+B2,invested_fraction,pp,bollinger,DI-B,at_f40,pooled,15,0.371948066598,-1.86542682292,2.60932295611,0.726740804773,,,,False,0
+B2,invested_fraction,pp,bollinger,DI-B,at_f40,w1,5,1.37241379694,-3.1904154932,5.93524308709,0.450636107355,,,,False,0
+B2,invested_fraction,pp,bollinger,DI-B,at_f40,w4,5,-1.50495272078,-7.17146646211,4.16156102055,0.501802253542,,,,False,0
+B2,invested_fraction,pp,bollinger,DI-B,at_f40,w3,5,1.24838312363,-3.74690462871,6.24367087597,0.525953810732,,,,False,0
+B2,invested_fraction,pp,bollinger,DI-B,at_f60,pooled,15,0.07926504762,-1.42920911708,1.58773921232,0.911867632669,,,,False,0
+B2,invested_fraction,pp,bollinger,DI-B,at_f60,w1,5,0.513946255149,-2.46318447784,3.49107698814,0.656751107868,,,,False,0
+B2,invested_fraction,pp,bollinger,DI-B,at_f60,w4,5,-1.04567939588,-4.95893820459,2.86757941283,0.499342635564,,,,False,0
+B2,invested_fraction,pp,bollinger,DI-B,at_f60,w3,5,0.769528283593,-2.71474553665,4.25380210384,0.572896930195,,,,False,0
+B2,invested_fraction,pp,bollinger,DI-B,at_f80,pooled,15,-0.135134679969,-1.25756836607,0.987299006129,0.799994284669,,,,False,0
+B2,invested_fraction,pp,bollinger,DI-B,at_f80,w1,5,-0.152289675561,-2.2225643695,1.91798501838,0.848139951502,,,,False,0
+B2,invested_fraction,pp,bollinger,DI-B,at_f80,w4,5,-0.82930719741,-3.81498743771,2.15637304289,0.483621698011,,,,False,0
+B2,invested_fraction,pp,bollinger,DI-B,at_f80,w3,5,0.576192833064,-2.08144511445,3.23383078058,0.579662313476,,,,False,0
+B2,invested_fraction,pp,bollinger,DI-B,at_daily,pooled,15,-0.329164619275,-1.23547096752,0.577141728968,0.448963233693,,,,False,0
+B2,invested_fraction,pp,bollinger,DI-B,at_daily,w1,5,-0.655465503724,-2.31975173115,1.0088207237,0.33561788487,,,,False,0
+B2,invested_fraction,pp,bollinger,DI-B,at_daily,w4,5,-0.781975655538,-3.14308302576,1.57913171468,0.409851699198,,,,False,0
+B2,invested_fraction,pp,bollinger,DI-B,at_daily,w3,5,0.449947301438,-1.63281214916,2.53270675204,0.580957777806,,,,False,0
+B2,invested_fraction,pp,bollinger,DI-B,at_obs,pooled,15,0.0858783144747,-1.41577112689,1.58752775584,0.904120612764,,,,False,0
+B2,invested_fraction,pp,bollinger,DI-B,at_obs,w1,5,0.667757494853,-2.57317749047,3.90869248018,0.59789928999,,,,False,0
+B2,invested_fraction,pp,bollinger,DI-B,at_obs,w4,5,-1.0659666671,-5.06710256895,2.93516923475,0.500548275348,,,,False,0
+B2,invested_fraction,pp,bollinger,DI-B,at_obs,w3,5,0.655844115671,-2.39843295085,3.7101211822,0.583150673476,,,,False,0
+B3,Return%,pp,moving_average,B@obs-B@crossover,estimate,pooled,15,1.23123333333,0.233093123288,2.22937354338,0.0191912956291,,,,False,0
+B3,Return%,pp,moving_average,B@obs-B@crossover,estimate,w1,5,3.29843333333,1.55379520187,5.0430714648,0.00630071950447,,,,False,0
+B3,Return%,pp,moving_average,B@obs-B@crossover,estimate,w4,5,0.6492,-0.0855169429786,1.38391694298,0.0701968201239,,,,False,0
+B3,Return%,pp,moving_average,B@obs-B@crossover,estimate,w3,5,-0.253933333333,-1.15251317651,0.644646509843,0.476546004658,,,,False,0
+B3,Sharpe,Sharpe units,moving_average,B@obs-B@crossover,estimate,pooled,15,0.08431,0.0215101381975,0.147109861802,0.0121251706681,,,,False,0
+B3,Sharpe,Sharpe units,moving_average,B@obs-B@crossover,estimate,w1,5,0.23087,0.185677016121,0.276062983879,0.000143467085999,,,,False,0
+B3,Sharpe,Sharpe units,moving_average,B@obs-B@crossover,estimate,w4,5,0.0341,-0.00398382785422,0.0721838278542,0.0677733138043,,,,False,0
+B3,Sharpe,Sharpe units,moving_average,B@obs-B@crossover,estimate,w3,5,-0.01204,-0.0539486191795,0.0298686191795,0.469744645389,,,,False,0
+B3,MaxDD%,pp,moving_average,B@obs-B@crossover,estimate,pooled,15,1.40876666667,0.31437445085,2.50315888248,0.015313709317,,,,False,0
+B3,MaxDD%,pp,moving_average,B@obs-B@crossover,estimate,w1,5,4.02973333333,3.24263188121,4.81683478546,0.000142238591345,,,,False,0
+B3,MaxDD%,pp,moving_average,B@obs-B@crossover,estimate,w4,5,0.155466666667,-0.57758321781,0.888516551143,0.587618430712,,,,False,0
+B3,MaxDD%,pp,moving_average,B@obs-B@crossover,estimate,w3,5,0.0411,-0.174683585733,0.256883585733,0.624910400741,,,,False,0
+B3,trades,trades,moving_average,B@obs-B@crossover,estimate,pooled,15,-11.8222222222,-17.9077246003,-5.73671984416,0.000950247438271,,,,False,0
+B3,trades,trades,moving_average,B@obs-B@crossover,estimate,w1,5,-6.38333333333,-15.1894388382,2.42277217157,0.114461936003,,,,False,0
+B3,trades,trades,moving_average,B@obs-B@crossover,estimate,w4,5,-15.55,-35.0084811218,3.90848112177,0.0907371741841,,,,False,0
+B3,trades,trades,moving_average,B@obs-B@crossover,estimate,w3,5,-13.5333333333,-23.8292184773,-3.2374481894,0.0217815946844,,,,False,0
+B3,invested_fraction,pp,moving_average,B@obs-B@crossover,estimate,pooled,15,-0.596138197193,-1.13744876046,-0.0548276339251,0.0331933740013,,,,False,0
+B3,invested_fraction,pp,moving_average,B@obs-B@crossover,estimate,w1,5,-1.77952878171,-2.21288205815,-1.34617550526,0.000337591565739,,,,False,0
+B3,invested_fraction,pp,moving_average,B@obs-B@crossover,estimate,w4,5,-0.258989583351,-0.556948795,0.0389696282974,0.0732910083381,,,,False,0
+B3,invested_fraction,pp,moving_average,B@obs-B@crossover,estimate,w3,5,0.250103773477,-0.512266621256,1.01247416821,0.413903131003,,,,False,0
+B3,Return%,pp,bollinger,B@obs-B@crossover,estimate,pooled,15,1.72056666667,0.892190051192,2.54894328214,0.00054436508927,,,,False,0
+B3,Return%,pp,bollinger,B@obs-B@crossover,estimate,w1,5,3.47813333333,2.00167957001,4.95458709666,0.00282402128411,,,,False,0
+B3,Return%,pp,bollinger,B@obs-B@crossover,estimate,w4,5,1.09223333333,0.575100306243,1.60936636042,0.00422192769841,,,,False,0
+B3,Return%,pp,bollinger,B@obs-B@crossover,estimate,w3,5,0.591333333333,-0.0834831107202,1.26614977739,0.0717509483317,,,,False,0
+B3,Sharpe,Sharpe units,bollinger,B@obs-B@crossover,estimate,pooled,15,0.05246,0.030508335891,0.074411664109,0.00015425391883,,,,False,0
+B3,Sharpe,Sharpe units,bollinger,B@obs-B@crossover,estimate,w1,5,0.0790166666667,0.0150899769364,0.142943356397,0.0264912106028,,,,False,0
+B3,Sharpe,Sharpe units,bollinger,B@obs-B@crossover,estimate,w4,5,0.0494533333333,0.0192052505106,0.0797014161561,0.0105028745297,,,,False,0
+B3,Sharpe,Sharpe units,bollinger,B@obs-B@crossover,estimate,w3,5,0.02891,-0.00321247731201,0.061032477312,0.0668536044396,,,,False,0
+B3,MaxDD%,pp,bollinger,B@obs-B@crossover,estimate,pooled,15,0.297811111111,0.0169251494341,0.578697072788,0.0392332677932,,,,False,0
+B3,MaxDD%,pp,bollinger,B@obs-B@crossover,estimate,w1,5,0.327666666667,-0.446871300078,1.10220463341,0.305318589869,,,,False,0
+B3,MaxDD%,pp,bollinger,B@obs-B@crossover,estimate,w4,5,0.667966666667,0.420356316059,0.915577017274,0.00169951523023,,,,False,0
+B3,MaxDD%,pp,bollinger,B@obs-B@crossover,estimate,w3,5,-0.1022,-0.493188784776,0.288788784776,0.508189395857,,,,False,0
+B3,trades,trades,bollinger,B@obs-B@crossover,estimate,pooled,15,13.7055555556,1.78492094359,25.6261901675,0.0271966284878,,,,False,0
+B3,trades,trades,bollinger,B@obs-B@crossover,estimate,w1,5,37.1766666667,27.3987148789,46.9546184544,0.000455574589048,,,,False,0
+B3,trades,trades,bollinger,B@obs-B@crossover,estimate,w4,5,-1.2,-13.9611057194,11.5611057194,0.806918112008,,,,False,0
+B3,trades,trades,bollinger,B@obs-B@crossover,estimate,w3,5,5.14,-19.5714948654,29.8514948654,0.594549254074,,,,False,0
+B3,invested_fraction,pp,bollinger,B@obs-B@crossover,estimate,pooled,15,-0.14183949077,-1.06869106773,0.785012086191,0.747599366358,,,,False,0
+B3,invested_fraction,pp,bollinger,B@obs-B@crossover,estimate,w1,5,1.93558397235,1.53992137253,2.33124657216,0.000170103534447,,,,False,0
+B3,invested_fraction,pp,bollinger,B@obs-B@crossover,estimate,w4,5,-1.94703690526,-2.26990215466,-1.62417165587,7.45633641322e-05,,,,False,0
+B3,invested_fraction,pp,bollinger,B@obs-B@crossover,estimate,w3,5,-0.414065539395,-0.752663499857,-0.0754675789327,0.0273965902906,,,,False,0
