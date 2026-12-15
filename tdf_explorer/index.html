@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Trading-date fraction explorer</title>
+<script src="/plotly.min.js"></script>
+<style>
+  :root { --ink:#1f1f1f; --muted:#6b6b6b; --line:#dcdcdc; --bg:#ffffff; --panel:#f7f7f7;
+          --ma:#257de0; --bb:#f47230; --warn:#8a5a00; --warnbg:#fff4dc; --ok:#0b5d1e; --okbg:#e4f5e8; }
+  * { box-sizing: border-box; }
+  body { font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg);
+         margin: 0; padding: 18px 24px 40px; max-width: 1280px; }
+  h1 { font-size: 20px; margin: 0 0 2px; }
+  .sub { color: var(--muted); margin-bottom: 14px; }
+  .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 14px; }
+  .tab { padding: 8px 14px; border: 1px solid transparent; border-bottom: none; cursor: pointer; border-radius: 6px 6px 0 0;
+         background: none; font: inherit; color: var(--muted); }
+  .tab.active { border-color: var(--line); background: var(--bg); color: var(--ink); font-weight: 600; margin-bottom: -1px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: flex-start; background: var(--panel);
+             border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin-bottom: 12px; }
+  .group { display: flex; flex-direction: column; gap: 3px; }
+  .group > span { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .03em; }
+  .checks label { margin-right: 10px; white-space: nowrap; }
+  select { font: inherit; padding: 3px 6px; border: 1px solid #bdbdbd; border-radius: 5px; background: #fff; }
+  .builder { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 4px 0 10px; }
+  .cell { display: flex; gap: 6px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+  .minus { font-size: 22px; font-weight: 600; padding: 0 4px; }
+  .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .presets button { font: inherit; font-size: 13px; padding: 3px 9px; border: 1px solid #bdbdbd; background: #fff;
+                    border-radius: 14px; cursor: pointer; }
+  .presets button:hover { background: var(--panel); }
+  .badge { display: inline-block; padding: 5px 10px; border-radius: 6px; font-size: 13px; margin: 4px 0 10px; }
+  .badge.exp { background: var(--warnbg); color: var(--warn); }
+  .badge.pre { background: var(--okbg); color: var(--ok); }
+  table { border-collapse: collapse; font-variant-numeric: tabular-nums; margin: 6px 0 14px; }
+  th, td { padding: 4px 10px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; }
+  th { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .note { color: var(--muted); font-size: 12.5px; max-width: 1000px; }
+  .err { color: #a3201b; font-weight: 600; }
+  .hidden { display: none; }
+  #levels-wrap table td.hl { background: #eef4fd; }
+</style>
+</head>
+<body>
+<h1>Trading-date fraction explorer</h1>
+<div class="sub" id="sub">Loading…</div>
+
+<div class="tabs">
+  <button class="tab active" data-tab="compare">Compare any two cells</button>
+  <button class="tab" data-tab="levels">Levels (no difference)</button>
+  <button class="tab" data-tab="pre">Prespecified Q1–Q4</button>
+</div>
+
+<div class="filters" id="filters">
+  <div class="group"><span>Metric</span><select id="metric"></select></div>
+  <div class="group"><span>Valuation</span><select id="valuation"></select></div>
+  <div class="group"><span>Family</span><div class="checks" id="families"></div></div>
+  <div class="group"><span>Window</span><div class="checks" id="windows"></div></div>
+  <div class="group"><span>Algorithm</span><div class="checks" id="algos"></div></div>
+  <div class="group"><span>Seed</span><div class="checks" id="seeds"></div></div>
+</div>
+
+<section id="tab-compare">
+  <details class="note" style="margin:0 0 10px"><summary>What the labels mean</summary>
+    <p><b>D·I</b>: trained on every day; per stock sees the two family indicators (MA: SMA-30, SMA-60; Bollinger: upper and lower band).
+    <b>D·C</b>: trained on every day; the same two indicators <i>plus</i> the two crossover values. D·C − D·I therefore differs only by the crossover information.
+    <b>E·C</b>: trained only on crossover dates, inputs as D·C. <b>R·C</b>: trained on as many random dates, inputs as D·C.</p>
+    <p><b>f</b> (10–80%): the policy may rebalance only on a random f% of the daily test dates (20 nested draws); on the other days it holds,
+    and the portfolio is still valued every day. 100% = daily. <b>crossover</b>: rebalances on crossover dates.
+    <b>random, as many as crossover</b>: as many random dates as the crossover schedule has. Training is never changed by the test schedule.</p>
+  </details>
+  <div class="presets" id="presets"></div>
+  <div class="builder">
+    <div class="cell"><select id="lp"></select><span>@</span><select id="ls"></select></div>
+    <div class="minus">−</div>
+    <div class="cell"><select id="rp"></select><span>@</span><select id="rs"></select></div>
+  </div>
+  <div id="badge"></div>
+  <div id="cmp-err" class="err"></div>
+  <div class="grid2">
+    <div id="plot-main" style="height:380px"></div>
+    <div id="plot-blocks" style="height:380px"></div>
+  </div>
+  <div id="cmp-table"></div>
+  <p class="note">Each value is a paired difference (same family, window, seed and algorithm; random draws paired draw by
+    draw, a fixed run paired with every draw), averaged over the draws within each algorithm and then over the
+    algorithms: one value per block (window × seed). Intervals are 95% Student-t over the blocks; p is two-sided and
+    unadjusted. "every fraction (curve)" evaluates the side at 10, 20, 40, 60, 80 and 100% (daily); <b>level</b> = mean of
+    the five reduced fractions, <b>trend</b> = OLS slope per 10 pp. The blocks of one window share one market path, so
+    pooled intervals describe these three periods only. Per-window values are descriptive.</p>
+</section>
+
+<section id="tab-levels" class="hidden">
+  <p class="note">Mean of the metric for each policy on each schedule (draws, then algorithms, then blocks), with the
+    95% interval over blocks. Uses the filters above.</p>
+  <div id="levels-wrap"></div>
+</section>
+
+<section id="tab-pre" class="hidden">
+  <p class="note">The frozen, prespecified tests (protocol tag <code>tdf-v1-freeze</code>): pooled over 15 blocks per family,
+    corrected valuation, Holm within each question and metric. Filters above do not apply.</p>
+  <div id="pre-wrap"></div>
+</section>
+
+<script>
+const COLORS = { moving_average: '#257de0', bollinger: '#f47230' };
+const SYMBOL = { moving_average: 'circle', bollinger: 'square' };
+const WCOL = { w1: '#5b5b5b', w4: '#9a9a9a', w3: '#c7c7c7' };
+let META = null;
+const $ = (id) => document.getElementById(id);
+
+function fmt(v, d) { return (v === null || v === undefined) ? '–' : (v >= 0 ? '+' : '') + v.toFixed(d); }
+function fmtp(p) { return (p === null || p === undefined) ? '–' : (p < 0.001 ? '<.001' : p.toFixed(3)); }
+function dec(metric) { return metric === 'Sharpe' ? 3 : (metric === 'trades' ? 1 : 2); }
+
+function checks(id, items, labels) {
+  $(id).innerHTML = items.map(k => `<label><input type="checkbox" value="${k}" checked> ${labels ? labels[k] : k}</label>`).join('');
+}
+function checked(id) { return [...$(id).querySelectorAll('input:checked')].map(i => i.value); }
+function options(sel, obj) { $(sel).innerHTML = Object.entries(obj).map(([k, v]) => `<option value="${k}">${v}</option>`).join(''); }
+
+function query(extra) {
+  const p = new URLSearchParams({ metric: $('metric').value, valuation: $('valuation').value,
+    families: checked('families').join(','), windows: checked('windows').join(','),
+    algos: checked('algos').join(','), seeds: checked('seeds').join(','), ...extra });
+  return p.toString();
+}
+
+const PRESETS = [
+  ['Q1 crossover inputs', 'DC', 'curve', 'DI', 'curve'],
+  ['Q2 restrict D·I', 'DI', 'curve', 'DI', 'daily'],
+  ['Q2 restrict D·C', 'DC', 'curve', 'DC', 'daily'],
+  ['Q3 training dates', 'EC', 'curve', 'RC', 'curve'],
+  ['Q3 on crossover dates', 'EC', 'crossover', 'RC', 'crossover'],
+  ['Q4 when, D·I', 'DI', 'obs', 'DI', 'crossover'],
+  ['Q4 when, D·C', 'DC', 'obs', 'DC', 'crossover'],
+  ['E·C − D·C', 'EC', 'curve', 'DC', 'curve'],
+  ['R·C − D·C', 'RC', 'curve', 'DC', 'curve'],
+  ['E·C on crossover − D·C daily', 'EC', 'crossover', 'DC', 'daily'],
+];
+
+async function getJSON(url) {
+  const r = await fetch(url); const j = await r.json();
+  if (!r.ok || j.error) throw new Error(j.error || r.statusText);
+  return j;
+}
+
+async function runCompare() {
+  $('cmp-err').textContent = '';
+  const q = query({ left_policy: $('lp').value, left_sched: $('ls').value, right_policy: $('rp').value, right_sched: $('rs').value });
+  let res;
+  try { res = await getJSON('/api/contrast?' + q); }
+  catch (e) { $('cmp-err').textContent = e.message; Plotly.purge('plot-main'); Plotly.purge('plot-blocks'); $('cmp-table').innerHTML = ''; $('badge').innerHTML = ''; return; }
+  const metric = $('metric').value, d = dec(metric), unit = res.unit;
+  const sname = (v) => v === 'curve' ? 'f' : META.schedules[v];
+  const title = `${$('lp').value}@${sname($('ls').value)} − ${$('rp').value}@${sname($('rs').value)}`;
+
+  // badge
+  if (res.prespecified) {
+    const rows = res.prespecified.rows.map(r => `${META.families[r.family]} ${r.statistic}: ${fmt(r.estimate, d)} [${fmt(r.ci_low, d)}, ${fmt(r.ci_high, d)}], Holm p ${fmtp(r.p_holm)} (m=${r.holm_m})`).join(' · ');
+    $('badge').innerHTML = `<span class="badge pre">Prespecified ${res.prespecified.question}. ${rows}</span>`;
+  } else {
+    $('badge').innerHTML = `<span class="badge exp">Exploratory: not one of the prespecified tests (or filters/valuation differ from the frozen analysis). p-values are unadjusted.</span>`;
+  }
+
+  // main plot
+  const traces = [];
+  const fams = Object.keys(res.families);
+  fams.forEach((fam, i) => {
+    const F = res.families[fam], pts = F.points;
+    if (res.curve) {
+      const off = (i - (fams.length - 1) / 2) * 1.6;
+      traces.push({ x: pts.map(p => p.x + off), y: pts.map(p => p.pooled.estimate), type: 'scatter', mode: 'lines+markers',
+        name: META.families[fam], line: { color: COLORS[fam], width: 2 }, marker: { color: COLORS[fam], symbol: SYMBOL[fam], size: 9 },
+        error_y: { type: 'data', symmetric: false, array: pts.map(p => p.pooled.ci_high - p.pooled.estimate),
+                   arrayminus: pts.map(p => p.pooled.estimate - p.pooled.ci_low), color: COLORS[fam], thickness: 1.2, width: 0 },
+        customdata: pts.map(p => [p.pooled.ci_low, p.pooled.ci_high, p.pooled.p, p.pooled.n_blocks, p.x]),
+        hovertemplate: `%{customdata[4]}%: %{y:.${d}f} [%{customdata[0]:.${d}f}, %{customdata[1]:.${d}f}], p %{customdata[2]:.3f}, blocks %{customdata[3]}<extra>${META.families[fam]}</extra>` });
+    } else {
+      const p = pts[0];
+      const xs = ['pooled', ...Object.keys(p.windows)];
+      const lab = xs.map(x => x === 'pooled' ? 'Pooled' : META.windows[x]);
+      const st = xs.map(x => x === 'pooled' ? p.pooled : p.windows[x]);
+      traces.push({ x: lab, y: st.map(s => s.estimate), type: 'scatter', mode: 'markers', name: META.families[fam],
+        marker: { color: COLORS[fam], symbol: SYMBOL[fam], size: 11 }, offsetgroup: fam,
+        error_y: { type: 'data', symmetric: false, array: st.map(s => (s.ci_high ?? s.estimate) - s.estimate),
+                   arrayminus: st.map(s => s.estimate - (s.ci_low ?? s.estimate)), color: COLORS[fam], thickness: 1.2, width: 0 },
+        customdata: st.map(s => [s.ci_low, s.ci_high, s.p, s.n_blocks]),
+        hovertemplate: `%{x}: %{y:.${d}f} [%{customdata[0]:.${d}f}, %{customdata[1]:.${d}f}], p %{customdata[2]:.3f}, blocks %{customdata[3]}<extra>${META.families[fam]}</extra>` });
+    }
+  });
+  const layoutBase = { margin: { l: 60, r: 10, t: 70, b: 75 }, font: { family: 'system-ui, sans-serif', size: 12 },
+    plot_bgcolor: '#fff', paper_bgcolor: '#fff', legend: { orientation: 'h', x: 0, y: 1.0, yanchor: 'bottom' },
+    yaxis: { title: `Difference (${unit})`, zeroline: true, zerolinecolor: '#9c9c9c', zerolinewidth: 1, gridcolor: '#f0f0f0' } };
+  Plotly.react('plot-main', traces, { ...layoutBase, title: { text: title, font: { size: 13 }, x: 0.01, xanchor: 'left', y: 0.97 },
+    xaxis: res.curve ? { title: { text: 'Trading dates (% of daily; 100 = daily)', standoff: 6 }, automargin: true, tickvals: [10, 20, 40, 60, 80, 100], range: [0, 108], showgrid: false }
+                     : { title: '', type: 'category' }, scattermode: 'group' }, { displayModeBar: false, responsive: true });
+
+  // block dots: one value per window x seed (level for curves), grouped by family and year
+  const bt = [];
+  fams.forEach((fam) => {
+    const B = res.families[fam].blocks;
+    const jit = (b) => (META.seeds.indexOf(b.seed) - 2) * 0.06;
+    const wx = { w1: 0, w4: 1, w3: 2 };
+    const base = fams.indexOf(fam) * 3.6;
+    bt.push({ x: B.map(b => base + wx[b.window] + jit(b)), y: B.map(b => b.value), type: 'scatter', mode: 'markers',
+      name: META.families[fam], marker: { color: COLORS[fam], symbol: SYMBOL[fam], size: 9, opacity: 0.85 },
+      text: B.map(b => `${META.windows[b.window]}, seed ${b.seed}`), hovertemplate: `%{text}: %{y:.${d}f}<extra>${META.families[fam]}</extra>`,
+      showlegend: false });
+  });
+  const tv = [], tt = [];
+  fams.forEach((fam, i) => ['w1', 'w4', 'w3'].forEach((w, j) => { tv.push(i * 3.6 + j); tt.push(META.windows[w]); }));
+  const ann = fams.map((fam, i) => ({ x: i * 3.6 + 1, y: -0.13, xref: 'x', yref: 'paper', text: META.families[fam], showarrow: false,
+    font: { color: COLORS[fam], size: 12 } }));
+  Plotly.react('plot-blocks', bt, { ...layoutBase, showlegend: false,
+    title: { text: res.curve ? 'Block values of the level (one dot per window × seed)' : 'Block values (one dot per window × seed)', font: { size: 13 } },
+    annotations: ann, xaxis: { tickvals: tv, ticktext: tt, tickangle: 0, showgrid: false, zeroline: false } }, { displayModeBar: false, responsive: true });
+
+  // table
+  let html = '<table><tr><th>Family</th><th>Statistic</th><th>Pooled [95% CI]</th><th>p</th><th>blocks</th>' +
+    Object.values(META.windows).map(w => `<th>${w}</th>`).join('') + '<th>pairs</th><th>dropped (all-cash)</th></tr>';
+  fams.forEach(fam => {
+    const F = res.families[fam];
+    const row = (name, s, extra) => `<tr><td><span class="swatch" style="background:${COLORS[fam]}"></span>${META.families[fam]}</td><td>${name}</td>` +
+      `<td>${fmt(s.pooled.estimate, d)} [${fmt(s.pooled.ci_low, d)}, ${fmt(s.pooled.ci_high, d)}]</td><td>${fmtp(s.pooled.p)}</td><td>${s.pooled.n_blocks}</td>` +
+      Object.keys(META.windows).map(w => `<td>${s.windows[w] ? fmt(s.windows[w].estimate, d) : '–'}</td>`).join('') + (extra || '<td></td><td></td>') + '</tr>';
+    if (res.curve) { html += row('level', F.level); html += row('trend / 10 pp', F.trend); }
+    F.points.forEach(p => { html += row(res.curve ? `at ${p.x}%` : 'estimate', p, `<td>${p.n_pairs}</td><td>${p.n_dropped_pairs}</td>`); });
+  });
+  $('cmp-table').innerHTML = html + '</table>';
+}
+
+async function runLevels() {
+  const res = await getJSON('/api/levels?' + query({}));
+  const metric = $('metric').value, d = dec(metric);
+  const scheds = ['daily', 'crossover', 'f10', 'f20', 'f40', 'f60', 'f80', 'obs'];
+  let html = '';
+  for (const [fam, cells] of Object.entries(res.levels)) {
+    html += `<h3><span class="swatch" style="background:${COLORS[fam]}"></span>${META.families[fam]} — ${metric} (${res.unit})</h3>`;
+    html += '<table><tr><th>Policy</th>' + scheds.map(s => `<th>${META.schedules[s]}</th>`).join('') + '</tr>';
+    for (const pol of Object.keys(META.policies)) {
+      html += `<tr><td title="${META.policies[pol]}">${pol}</td>` + scheds.map(s => {
+        const c = cells[`${pol}|${s}`];
+        return c ? `<td title="[${fmt(c.ci_low, d)}, ${fmt(c.ci_high, d)}], blocks ${c.n_blocks}">${c.estimate.toFixed(d)}</td>` : '<td>–</td>';
+      }).join('') + '</tr>';
+    }
+    html += '</table>';
+  }
+  $('levels-wrap').innerHTML = html + '<p class="note">Hover a value for its 95% interval over blocks.</p>';
+}
+
+async function runPre() {
+  const res = await getJSON('/api/prespecified');
+  let html = '<table><tr><th>Question</th><th>Metric</th><th>Family</th><th>Contrast</th><th>Statistic</th><th>Estimate [95% CI]</th><th>p</th><th>Holm p</th><th>m</th></tr>';
+  for (const r of res.rows) {
+    const d = dec(r.metric);
+    html += `<tr><td>${r.question}</td><td>${r.metric}</td><td><span class="swatch" style="background:${COLORS[r.family]}"></span>${META.families[r.family]}</td>` +
+      `<td>${r.contrast}</td><td>${r.statistic}</td><td>${fmt(r.estimate, d)} [${fmt(r.ci_low, d)}, ${fmt(r.ci_high, d)}]</td>` +
+      `<td>${fmtp(r.p)}</td><td style="${r.p_holm < 0.05 ? 'font-weight:700' : ''}">${fmtp(r.p_holm)}</td><td>${r.holm_m}</td></tr>`;
+  }
+  $('pre-wrap').innerHTML = html + '</table>';
+}
+
+let active = 'compare';
+function refresh() {
+  if (active === 'compare') runCompare(); else if (active === 'levels') runLevels(); else runPre();
+}
+
+async function init() {
+  META = await getJSON('/api/meta');
+  $('sub').textContent = `${META.n_runs.toLocaleString()} rollout rows (both valuations) · served locally · exploratory analysis beyond Q1–Q4 is unadjusted`;
+  options('metric', Object.fromEntries(Object.entries(META.metrics).map(([k, v]) => [k, `${k} (${v.unit})`])));
+  options('valuation', { corrected: 'corrected (used in all results)', legacy: 'legacy (existing exports)' });
+  checks('families', Object.keys(META.families), META.families);
+  checks('windows', Object.keys(META.windows), META.windows);
+  checks('algos', META.algos);
+  checks('seeds', META.seeds.map(String));
+  const pol = Object.fromEntries(Object.keys(META.policies).map(k => [k, k]));
+  for (const s of ['lp', 'rp']) { options(s, pol); [...$(s).options].forEach(o => o.title = META.policies[o.value]); }
+  for (const s of ['ls', 'rs']) options(s, META.schedules);
+  $('lp').value = 'DC'; $('ls').value = 'curve'; $('rp').value = 'DI'; $('rs').value = 'curve';
+  $('presets').innerHTML = PRESETS.map((p, i) => `<button data-i="${i}">${p[0]}</button>`).join('');
+  $('presets').addEventListener('click', e => {
+    const i = e.target.dataset.i; if (i === undefined) return;
+    const [, lp, ls, rp, rs] = PRESETS[i]; $('lp').value = lp; $('ls').value = ls; $('rp').value = rp; $('rs').value = rs; refresh();
+  });
+  const U = new URLSearchParams(location.search);
+  for (const [k, id] of [['lp', 'lp'], ['ls', 'ls'], ['rp', 'rp'], ['rs', 'rs'], ['metric', 'metric'], ['valuation', 'valuation']])
+    if (U.get(k)) $(id).value = U.get(k);
+  document.querySelectorAll('select, input').forEach(el => el.addEventListener('change', refresh));
+  document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x === t));
+    active = t.dataset.tab;
+    for (const k of ['compare', 'levels', 'pre']) $('tab-' + k).classList.toggle('hidden', k !== active);
+    $('filters').style.opacity = active === 'pre' ? 0.45 : 1;
+    refresh();
+  }));
+  const tab = document.querySelector(`.tab[data-tab="${U.get('tab') || 'compare'}"]`);
+  if (tab && U.get('tab')) tab.click(); else refresh();
+}
+init().catch(e => { $('sub').innerHTML = `<span class="err">${e.message}</span>`; });
+</script>
+</body>
+</html>
