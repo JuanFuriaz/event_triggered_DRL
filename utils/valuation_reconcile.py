@@ -24,6 +24,7 @@ Usage (from FinRLCode/event_triggered_DRL):
   uv run --frozen python -m utils.valuation_reconcile check     # legacy rows vs the original exports
   uv run --frozen python -m utils.valuation_reconcile build     # corrected seed exports (after check)
   uv run --frozen python -m utils.valuation_reconcile figures   # corrected interval, heatmap and descriptive outputs
+  uv run --frozen python -m utils.valuation_reconcile exposure  # corrected invested share, cost and DJIA beta
 Corrected exports go to tables_mv2boll/valuation_reconcile/v1/ with the original folder layout, so
 every analysis script that takes --data-dir can read them unchanged.
 """
@@ -432,6 +433,140 @@ def build_metrics_table() -> Path:
     return path
 
 
+# --------------------------------------------------------------------------------- exposure
+EXPOSURE_CELLS = ('EE', 'RR', 'DR')
+EXPOSURE_EXPORT = 'exposure_dd_ee_rr_dr_seedlevel.csv'
+COST_PCT = 0.001
+
+
+def djia_path(window: str) -> Path:
+    return out_root() / f'djia_{window}.csv'
+
+
+def djia_series(window: str) -> pd.Series:
+    """DJIA closes over the window's test period (dow_3_backtest get_djia_baseline), cached on first use."""
+    path = djia_path(window)
+    if not path.exists():
+        from finrl.meta.preprocessor.yahoodownloader import YahooDownloader
+        from utils.config import WINDOWS as WINDOW_DATES
+        start, end = WINDOW_DATES[window]['test']
+        df = YahooDownloader(start_date=start, end_date=end, ticker_list=['^DJI']).fetch_data()
+        path.parent.mkdir(parents=True, exist_ok=True)
+        df.sort_values('date')[['date', 'close']].to_csv(path, index=False)
+    s = pd.read_csv(path).set_index('date')['close']
+    s.index = pd.to_datetime(s.index)
+    return s
+
+
+def beta_against(curve: pd.Series, index: pd.Series) -> float:
+    """Beta of daily returns against the index, as utils.tables.compute_metrics (Beta_DJIA, 3 decimals)."""
+    c = curve.copy()
+    c.index = pd.to_datetime(c.index)
+    both = pd.concat([c.pct_change().dropna().rename('s'), index.pct_change().dropna().rename('b')],
+                     axis=1, join='inner')
+    return round(float(both.cov().iloc[0, 1] / both['b'].var()), 3)
+
+
+def exposure_block(key: tuple) -> pd.DataFrame:
+    """Invested share, transaction cost and DJIA beta of the EE, RR and DR rollouts of one block.
+
+    Legacy cost: compute_exposure_and_cost on the legacy holdings indexed by date_memory (the
+    original export's convention, row k on d_k). Corrected cost: snapshot holdings, row k
+    (after the trade on d_{k-1}) on d_{k-1}, i.e. every trade priced on its own date; it is checked
+    against the environment's cash accounting (cash change = -net purchases - cost).
+    """
+    import torch
+    torch.set_num_threads(1)
+    from stable_baselines3 import A2C, PPO, SAC
+    from utils import trading_date_fraction as tdf
+    from utils.common import compute_exposure_and_cost
+
+    window, fam, algo, seed = key
+    algo_cls = {'a2c': A2C, 'ppo': PPO, 'sac': SAC}[algo]
+    djia = djia_series(window)
+    rows = []
+    for spec in block_specs(window, fam, algo, seed):
+        if spec['cell'] not in EXPOSURE_CELLS:
+            continue
+        zp, vp = spec['model']
+        policy = tdf.load_policy(zp, vp, algo_cls, spec['indicators'])
+        df = _sorted_df(spec['df'])
+        price_wide, full_dates = _calendar(spec['calendar'])
+        dates = sorted(df['date'].astype(str).unique())
+        res = tdf.evaluate_schedule(policy, df, dates, price_wide, full_dates, keep_raw=True)
+        raw = res['raw']
+        tickers = list(price_wide.columns)
+        dm = pd.DatetimeIndex(pd.to_datetime(raw['date_memory']))
+        legacy_pos = pd.DataFrame(raw['legacy_holdings'], index=dm, columns=tickers)
+        _, legacy_cost = compute_exposure_and_cost(legacy_pos, price_wide, full_dates, raw['legacy_curve'],
+                                                   cost_pct=COST_PCT)
+        corr_curve = raw['corrected_frame']['total_value']
+        corr_index = [dm[0] - pd.Timedelta(days=1)] + list(dm[:-1])
+        corr_pos = pd.DataFrame(raw['corrected_holdings'], index=corr_index, columns=tickers)
+        _, corr_cost = compute_exposure_and_cost(corr_pos, price_wide, full_dates, corr_curve, cost_pct=COST_PCT)
+        # independent check from the environment's own cash accounting
+        n = price_wide.shape[1]
+        snaps = [np.asarray(s, dtype=float) for s in raw['snapshots']]
+        cash_prev, hold_prev, env_cost = float(raw['initial_amount']), np.zeros(n), 0.0
+        for k, s in enumerate(snaps):  # snapshot k: cash and holdings right after the trade on d_k
+            cash, hold = s[0], s[1 + n:1 + 2 * n]
+            prices = price_wide.loc[dm[k], tickers].to_numpy(dtype=float)
+            env_cost += cash_prev - cash - float(((hold - hold_prev) * prices).sum())
+            cash_prev, hold_prev = cash, hold
+        if not np.isclose(env_cost, corr_cost, rtol=1e-6, atol=1e-4):
+            raise AssertionError(f'{key} {spec["cell"]} {spec["rep"]}: cost {corr_cost} vs cash accounting {env_cost}')
+        family = FAMILIES[fam]['full'] + ('' if spec['rep'] == 'hybrid' else '_trg')
+        for valuation, curve, cost in (('legacy', raw['legacy_curve'], legacy_cost),
+                                       ('corrected', corr_curve, corr_cost)):
+            rows.append(dict(representation='hybrid' if spec['rep'] == 'hybrid' else 'trg', family=family,
+                             window=window, algo=algo, seed=seed, cell=spec['cell'], valuation=valuation,
+                             invested_fraction=res[valuation]['invested_fraction'], total_cost=cost,
+                             beta_djia=beta_against(curve, djia)))
+    return pd.DataFrame(rows)
+
+
+def exposure(workers: int = 8) -> Path:
+    """Rerun EE, RR and DR with raw outputs, check the legacy values against the original exposure
+    export, and write the corrected export (DD rows copied unchanged: daily path, already correct)."""
+    for w in WINDOWS:
+        djia_series(w)
+    keys = [(w, f, a, s) for w in WINDOWS for f in FAMILIES for a in ALGOS for s in SEEDS]
+    shard_dir = out_root() / 'exposure_shards'
+    shard_dir.mkdir(parents=True, exist_ok=True)
+    todo = [k for k in keys if not (shard_dir / f'{k[0]}_{k[1]}_{k[2]}_s{k[3]}.csv').exists()]
+    t0 = time.perf_counter()
+    with ProcessPoolExecutor(max_workers=workers) as pool:
+        futures = {pool.submit(exposure_block, k): k for k in sorted(todo)}
+        for i, fut in enumerate(as_completed(futures), 1):
+            k = futures[fut]
+            fut.result().to_csv(shard_dir / f'{k[0]}_{k[1]}_{k[2]}_s{k[3]}.csv', index=False)
+            print(f'[{i}/{len(todo)}] {k} {time.perf_counter() - t0:.0f}s', flush=True)
+    runs = pd.concat([pd.read_csv(shard_dir / f'{k[0]}_{k[1]}_{k[2]}_s{k[3]}.csv') for k in keys],
+                     ignore_index=True)
+    original = pd.read_csv(TABLES / EXPOSURE_EXPORT)
+    key = ['family', 'window', 'algo', 'seed', 'cell']
+    legacy = runs[runs.valuation == 'legacy'].merge(original, on=key, suffixes=('', '_orig'))
+    if len(legacy) != len(runs) // 2:
+        raise AssertionError(f'{len(legacy)} of {len(runs) // 2} legacy rollouts matched the original export')
+    diffs = {m: float((legacy[m] - legacy[m + '_orig']).abs().max())
+             for m in ('invested_fraction', 'total_cost', 'beta_djia')}
+    print('legacy vs original exposure export, max abs differences:', diffs)
+    if diffs['invested_fraction'] > 1e-9 or diffs['total_cost'] > 1e-6 or diffs['beta_djia'] > 0:
+        raise AssertionError('legacy exposure values do not reproduce the original export')
+    corrected = runs[runs.valuation == 'corrected'].drop(columns='valuation')
+    out = original.set_index(key)
+    upd = corrected.set_index(key)[['invested_fraction', 'total_cost', 'beta_djia']]
+    out.loc[upd.index, upd.columns] = upd
+    out = out.reset_index()[original.columns]
+    path = CORRECTED_DIR / EXPOSURE_EXPORT
+    out.to_csv(path, index=False)
+    runs.to_csv(CORRECTED_DIR / 'exposure_valuation_runs.csv', index=False)
+    changed = (out[['invested_fraction', 'total_cost', 'beta_djia']].values
+               != original[['invested_fraction', 'total_cost', 'beta_djia']].values).any(axis=1).sum()
+    print(f'wrote {path}: {len(out)} rows, {changed} changed (DD rows unchanged)')
+    return path
+
+
 FIGURES_OUT = REPO / 'imgs' / 'mv2boll' / 'descriptive' / 'corrected_valuation'
 LEGACY_GUARD = 'Crossover checkpoint mismatch'
 
@@ -543,11 +678,16 @@ def main(argv=None) -> int:
     r.add_argument('--windows', nargs='+', default=list(WINDOWS))
     sub.add_parser('check')
     sub.add_parser('build')
+    x = sub.add_parser('exposure')
+    x.add_argument('--workers', type=int, default=8)
     f = sub.add_parser('figures')
     f.add_argument('--output-dir', type=Path, default=FIGURES_OUT)
     a = p.parse_args(argv)
     if a.cmd == 'run':
         run(tuple(a.windows), a.workers)
+        return 0
+    if a.cmd == 'exposure':
+        exposure(a.workers)
         return 0
     if a.cmd == 'figures':
         figures(a.output_dir)
