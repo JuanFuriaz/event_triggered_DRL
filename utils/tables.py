@@ -9,7 +9,6 @@
 from __future__ import annotations
 
 import os
-import re
 from typing import Optional
 
 import numpy as np
@@ -275,11 +274,11 @@ def make_metrics_table(
     windows: list,
     datasets: list,
     algos: list,
+    results: dict,
     baselines: Optional[dict] = None,
     initial_amount: float = 1_000_000,
     save: bool = False,
     save_dir: str = "tables",
-    results: Optional[dict] = None,
 ) -> pd.DataFrame:
     """
     Full metrics table across windows × datasets × algorithms.
@@ -288,6 +287,8 @@ def make_metrics_table(
     ----------
     agg : dict
         agg[window][dataset][algo] = {'mean': Series, 'std': Series, 'n': int}
+    results : dict
+        results[window][dataset][algo] = list of seed value curves
     baselines : dict
         baselines[window] = {'DJIA': Series, 'MVO': pd.DataFrame or Series}
 
@@ -295,7 +296,6 @@ def make_metrics_table(
     -------
     pd.DataFrame with MultiIndex (window, dataset, algo).
     """
-    os.makedirs(save_dir, exist_ok=True)
     rows = []
     index = []
 
@@ -331,11 +331,8 @@ def make_metrics_table(
                 metrics["Seeds"] = n_seeds
 
                 # Per-seed CI columns
-                if results is not None:
-                    seed_list = results.get(w, {}).get(ds, {}).get(algo, [])
-                    metrics.update(_seed_ci_stats(seed_list, initial_amount=initial_amount))
-                else:
-                    metrics.update(_nan_ci_cols())
+                seed_list = results.get(w, {}).get(ds, {}).get(algo, [])
+                metrics.update(_seed_ci_stats(seed_list, initial_amount=initial_amount))
 
                 rows.append(metrics)
                 index.append((w, ds, algo))
@@ -360,6 +357,7 @@ def make_metrics_table(
                       index=pd.MultiIndex.from_tuples(index,
                                                       names=["window", "dataset", "algo"]))
     if save:
+        os.makedirs(save_dir, exist_ok=True)
         path = os.path.join(save_dir, "metrics_table.csv")
         df.to_csv(path)
         print(f"Saved: {path}")
@@ -418,8 +416,6 @@ _BASE_COLS = {"date", "open", "high", "low", "close", "volume", "tic", "day"}
 
 def make_data_reduction_table(
     datasets: list,
-    data: Optional[dict] = None,
-    windows: Optional[list] = None,
     data_dir: Optional[str] = None,
     stock_dim: int = 30,
     save: bool = False,
@@ -431,11 +427,8 @@ def make_data_reduction_table(
     Quantifies how much less data (timesteps × indicator columns) is needed
     with crossover inputs or crossover dates than with the daily benchmark (`all`).
 
-    Two modes (tried in order):
-    1. ``data`` dict — data[window][ds]['train']['df'] + ['test']['df'] shapes.
-       If ``windows`` is provided, aggregates train+test rows across all windows.
-    2. CSV fallback — reads header + row count from
-       ``{data_dir}/dow_chlovtd_{ds}_*.csv`` (largest file for each dataset).
+    Reads the header and the row count of ``{data_dir}/dow_chlovtd_{ds}_*.csv``
+    (largest file for each dataset), so the counts cover the whole dataset.
 
     Columns
     -------
@@ -446,24 +439,6 @@ def make_data_reduction_table(
     if data_dir is None:
         _fpath = os.environ.get("FINRL_PATH", "")
         data_dir = os.path.join(_fpath, "data", "dow") if _fpath else None
-
-    def _shape_from_data(ds: str) -> Optional[tuple[int, int]]:
-        """Returns (total_rows, n_ind_cols) by summing train+test across windows."""
-        if data is None:
-            return None
-        wins = windows or list(data.keys())
-        total_rows = 0
-        n_ind: Optional[int] = None
-        for w in wins:
-            for split in ("train", "test"):
-                entry = data.get(w, {}).get(ds, {}).get(split, {})
-                df = entry.get("df") if isinstance(entry, dict) else None
-                if df is None:
-                    continue
-                total_rows += len(df)
-                if n_ind is None:
-                    n_ind = len([c for c in df.columns if c not in _BASE_COLS])
-        return (total_rows, n_ind) if n_ind is not None else None
 
     def _shape_from_csv(ds: str) -> Optional[tuple[int, int]]:
         """Reads largest matching CSV for this dataset."""
@@ -484,7 +459,7 @@ def make_data_reduction_table(
     # Build raw shapes dict
     shapes: dict[str, tuple[int, int]] = {}
     for ds in datasets:
-        shape = _shape_from_data(ds) or _shape_from_csv(ds)
+        shape = _shape_from_csv(ds)
         if shape is not None:
             shapes[ds] = shape
 
@@ -532,22 +507,11 @@ def make_data_reduction_table(
 # ---------------------------------------------------------------------------
 
 _DS_FAMILY: dict[str, str] = {
-    "all":        "Baseline",
-    "mv":         "MA-continuous",
-    "mvx":        "MA-hybrid",   "mvx2":      "MA-hybrid",   "dbmvx":     "MA-hybrid",
-    "3mvx1":      "MA-triple",   "3mvx2":     "MA-triple",
-    "mvx_trg":    "MA-trigger",  "mvx2_trg":  "MA-trigger",
-    "mvxall":     "MA-all-cont", "mvx2all":   "MA-all-cont",
-    "boll":       "Boll-continuous",
-    "bollx":      "Boll-hybrid", "bollrsix1": "Boll-hybrid", "bollrsix2": "Boll-hybrid",
-    "bollx_trg":  "Boll-trigger",
-    "bollxall":   "Boll-all-cont",
-    "bollmvx":    "Combined",    "bollmvx2":  "Combined",
+    "all":   "Baseline",
+    "mvx2":  "MA-hybrid",
+    "boll":  "Boll-continuous",
+    "bollx": "Boll-hybrid",
 }
-
-_TRIG_COL_PAT = re.compile(
-    r'(_xu_|_xd_|bb_xrsi|bb_rsi_short|bb_breakout|ema_xu|ema_xd)', re.IGNORECASE
-)
 
 
 def _ds_family(ds: str) -> str:
@@ -559,8 +523,8 @@ def _ds_family(ds: str) -> str:
 
 def make_state_space_table(
     datasets: list,
-    data: Optional[dict] = None,
-    window: Optional[str] = None,
+    data: dict,
+    window: str,
     stock_dim: int = 30,
     save: bool = False,
     save_dir: str = "tables",
@@ -574,8 +538,8 @@ def make_state_space_table(
     Parameters
     ----------
     datasets : list of dataset names to include
-    data     : optional data dict — data[window][ds]['test']['df']
-               Required only for _trg variants to count boolean columns exactly.
+    data     : data[window][ds]['test']['df'], used to count the crossover columns
+               of the _trg datasets
     window   : window key (e.g. 'w1') used to look up in `data`
     stock_dim: number of tickers (default 30)
     """
@@ -584,19 +548,9 @@ def make_state_space_table(
     def _n_ind(ds: str) -> int:
         base = ds.removeprefix("flt_")
         if base.endswith("_trg"):
-            # Try exact boolean column count from loaded data
-            if data is not None and window is not None:
-                w_data = data.get(window, {})
-                for key in (ds, base[:-4]):  # try filtered then base
-                    entry = w_data.get(key)
-                    if entry is not None:
-                        df = entry.get("test", {}).get("df")
-                        if df is not None:
-                            return len(df.select_dtypes(include=["bool", "boolean"]).columns)
-            # Fallback: count trigger-type cols in the base indicator list
-            base2 = base[:-4]
-            return sum(1 for c in INDICATORS_BASE.get(base2, [])
-                       if _TRIG_COL_PAT.search(c))
+            # Crossovers only: count the boolean columns of the loaded data
+            df = data[window][ds]["test"]["df"]
+            return len(df.select_dtypes(include=["bool", "boolean"]).columns)
         return len(INDICATORS_BASE.get(base, []))
 
     n_all = len(INDICATORS_BASE.get("all", []))

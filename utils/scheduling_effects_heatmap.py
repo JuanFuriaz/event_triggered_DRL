@@ -68,21 +68,17 @@ def control_differences(data_dir, policy, schedule):
         target_stage = 'baseline restricted to selected dates' if schedule == 'Crossover' else 'baseline restricted to random dates'
         left = raw.loc[raw.stage.eq(target_stage)]
         keys = ['family', 'window', 'algo', 'seed']
-        right = reference
     else:
         reference = raw.loc[raw.stage.eq('daily benchmark')]
         target_stage = ('daily benchmark restricted to selected dates' if schedule == 'Crossover'
                         else 'daily benchmark restricted to random dates')
         left = raw.loc[raw.stage.eq(target_stage)]
         keys = ['window', 'algo', 'seed']
-        right = reference
-    left = left.copy()
     left_indexed = left.set_index(keys).sort_index()
     a = left_indexed[METRICS]
-    b = right.set_index(keys)[METRICS].sort_index()
+    b = reference.set_index(keys)[METRICS].sort_index()
     if policy == 'Daily RL benchmark':
-        b = b.reindex(a.index.droplevel('family') if 'family' in a.index.names else a.index)
-        b.index = a.index
+        b = b.reindex(a.index)
     if not a.index.equals(b.index):
         raise ValueError(f'Unmatched ladder pairs for {policy}/{schedule}')
     out = (a-b).reset_index()
@@ -128,10 +124,8 @@ def calculate(data_dir):
                 records = blocked_summary(delta, np.ones(len(delta), dtype=bool), block_columns=blocks)
                 contrast = f'{policy}: restricted trading - daily trading'
             for record in records:
-                metric = record['metric']
-                shown_contrast = contrast
                 rows.append(dict(row_index=row_index, profile_index=profile_index, concept=concept.replace('\n', ' '),
-                                 schedule=schedule, representation=representation, contrast=shown_contrast,
+                                 schedule=schedule, representation=representation, contrast=contrast,
                                  status='computed', **record))
     out = pd.DataFrame(rows)
     valid = out.p.notna()

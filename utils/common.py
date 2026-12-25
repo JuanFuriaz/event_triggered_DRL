@@ -395,7 +395,7 @@ def compute_exposure_and_cost(positions_df, full_price_wide, full_dates, total_v
                                cost_pct=0.001):
     """
     Reconstruct mean daily invested fraction and total transaction cost from a
-    holdings-levels frame (as cached in actions_store / produced by
+    holdings-levels frame (as produced by
     run_prediction_vecnorm_reconstructed or actions_to_positions). Works for both
     sparse (filtered-schedule) and dense (daily) positions_df: both carry a synthetic
     all-zero opening row one step before the first real trade date, which anchors

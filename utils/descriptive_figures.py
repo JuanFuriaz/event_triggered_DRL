@@ -30,7 +30,7 @@ DATASETS = {'mvx2': ('Moving average', 'Indicators + crossovers'),
             'mvx2_trg': ('Moving average', 'Crossovers'),
             'bollx': ('Bollinger', 'Indicators + crossovers'),
             'bollx_trg': ('Bollinger', 'Crossovers')}
-BLUE, GREY, INK = '#0072B2', '#8A9299', '#202B33'
+BLUE, INK = '#0072B2', '#202B33'
 
 
 def require(condition, message):

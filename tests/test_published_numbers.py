@@ -17,11 +17,8 @@ import utils.descriptive_figures as descriptive  # noqa: E402
 import utils.random_vs_crossover_figure as intervals  # noqa: E402
 import utils.scheduling_effects_heatmap as heatmap  # noqa: E402
 from utils import tdf_benchmark, trading_date_fraction as tdf  # noqa: E402
-from utils.valuation_reconcile import LEGACY_GUARD  # noqa: E402
+from utils.valuation_reconcile import CORRECTED_DIR, FIGURES_OUT, LEGACY_GUARD, TABLES  # noqa: E402
 
-TABLES = REPO / 'tables_mv2boll'
-CORRECTED = TABLES / 'valuation_reconcile' / 'v1'
-FIGURES = REPO / 'imgs' / 'mv2boll' / 'descriptive' / 'corrected_valuation'
 FRACTION = TABLES / 'trading_date_fraction' / 'v1'
 
 
@@ -41,8 +38,8 @@ def assert_same(actual, saved_path, atol=1e-9):
 @pytest.fixture
 def corrected_data(tmp_path, monkeypatch):
     """The folder layout the figure modules read: corrected results plus the input-retention tables."""
-    links = {'2x2': CORRECTED / '2x2', 'ladder': CORRECTED / 'ladder',
-             'metrics_table.csv': CORRECTED / 'metrics_table.csv',
+    links = {'2x2': CORRECTED_DIR / '2x2', 'ladder': CORRECTED_DIR / 'ladder',
+             'metrics_table.csv': CORRECTED_DIR / 'metrics_table.csv',
              **{w: TABLES / w for w in ('w1', 'w3', 'w4')}}
     need(*links.values())
     for name, target in links.items():
@@ -56,14 +53,14 @@ def corrected_data(tmp_path, monkeypatch):
 
 def test_input_retention(corrected_data):
     """Figure 1."""
-    saved = FIGURES / 'descriptive_input_retention_values.csv'
+    saved = FIGURES_OUT / 'descriptive_input_retention_values.csv'
     need(saved)
     assert_same(descriptive.retention_data(corrected_data), saved)
 
 
 def test_schedule_intervals(corrected_data):
     """Figure 2 and the schedule comparisons in the appendix."""
-    saved = [FIGURES / 'random_vs_crossover_intervals.csv', FIGURES / 'random_vs_crossover_vs_daily_intervals.csv']
+    saved = [FIGURES_OUT / 'random_vs_crossover_intervals.csv', FIGURES_OUT / 'random_vs_crossover_vs_daily_intervals.csv']
     need(*saved)
     assert_same(intervals.calculate(corrected_data), saved[0])
     assert_same(intervals.calculate_comparison(corrected_data), saved[1])
@@ -71,14 +68,14 @@ def test_schedule_intervals(corrected_data):
 
 def test_schedule_heatmap(corrected_data):
     """Figure 3 and the schedule-contrast table in the supplement."""
-    saved = FIGURES / 'scheduling_effects_heatmap_values.csv'
+    saved = FIGURES_OUT / 'scheduling_effects_heatmap_values.csv'
     need(saved)
     assert_same(heatmap.calculate(corrected_data), saved)
 
 
 def test_daily_benchmark_comparison(corrected_data, tmp_path_factory):
     """Daily-benchmark figure in the supplement."""
-    saved = FIGURES / 'descriptive_vs_daily_benchmark_values.csv'
+    saved = FIGURES_OUT / 'descriptive_vs_daily_benchmark_values.csv'
     need(saved)
     assert_same(benchmark_figure.generate(corrected_data, tmp_path_factory.mktemp('figure')), saved)
 

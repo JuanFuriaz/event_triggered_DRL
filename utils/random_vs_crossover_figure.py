@@ -10,7 +10,6 @@ random scheduling.
 
 from pathlib import Path
 import argparse
-import hashlib
 import json
 
 import matplotlib
@@ -22,10 +21,11 @@ import numpy as np
 import pandas as pd
 import scipy
 
-from utils.descriptive_figures import BLUE, INK, performance_data
+from utils.descriptive_figures import BLUE, performance_data, sha
 from utils.random_schedule_figure import calculate as calculate_random_daily
 from utils.seed_paired_stats import (KEYS, METRICS, annotate, blocked_summary,
-                               load_schedule_seed_data, selector_for_layout)
+                               load_schedule_seed_data, paired_differences,
+                               selector_for_layout)
 
 
 RED = "#C43B3B"
@@ -46,21 +46,8 @@ def direct_paired_differences(data_dir):
     if not np.allclose(crossover_daily.to_numpy(), random_daily.to_numpy()):
         raise ValueError("Crossover and random DD outcomes differ")
 
-    rr = random.loc[random.cell.eq("RR")].set_index(KEYS)[METRICS].sort_index()
-    ee = crossover.loc[crossover.cell.eq("EE")].set_index(KEYS)[METRICS].sort_index()
-    if not rr.index.equals(ee.index) or len(rr) != 180:
-        raise ValueError("Unmatched RR and EE seed pairs")
-
-    delta = (rr - ee).reset_index()
-    delta["Trades"] *= -1
-    delta["representation"] = np.where(
-        delta.family.str.endswith("_trg"), "Crossovers", "Indicators + crossovers"
-    )
-    delta["indicator"] = np.where(
-        delta.family.str.startswith("mv"), "Moving average", "Bollinger"
-    )
-    delta["schedule_family"] = delta.family.str.removesuffix("_trg")
-    return delta
+    seeds = pd.concat([random.loc[random.cell.eq("RR")], crossover.loc[crossover.cell.eq("EE")]])
+    return paired_differences(seeds, "RR", "EE")
 
 
 def _layout(data_dir):
@@ -208,10 +195,6 @@ def plot_comparison(result):
     return fig
 
 
-def _sha256(path):
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
-
-
 def generate(data_dir, output_dir):
     """Write direct-analysis CSVs, figures, caption notes and provenance."""
     data_dir, output_dir = Path(data_dir), Path(output_dir)
@@ -255,10 +238,10 @@ def generate(data_dir, output_dir):
     random_file = data_dir / "2x2/random2x2_train_eval_sequence_seed_mean_metrics.csv"
     provenance = {
         "sources": [
-            {"path": str(crossover_file), "sha256": _sha256(crossover_file)},
-            {"path": str(random_file), "sha256": _sha256(random_file)},
+            {"path": str(crossover_file), "sha256": sha(crossover_file)},
+            {"path": str(random_file), "sha256": sha(random_file)},
         ],
-        "script_sha256": _sha256(__file__),
+        "script_sha256": sha(__file__),
         "scipy": scipy.__version__,
         "pandas": pd.__version__,
         "numpy": np.__version__,
