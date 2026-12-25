@@ -1,15 +1,28 @@
-# Event-Triggered DRL for Multi-Asset Trading
+# Evaluating Expert Knowledge in Financial Deep Reinforcement Learning: Triggers and Market Timing
 
-Experiment code for studying event-triggered trading schedules in deep
-reinforcement learning. Instead of letting a trading agent act on every
-daily bar, a trigger scheduler restricts *which* dates the agent may train
-and trade on — either dates where a moving-average or Bollinger crossover
-fires, or a random-date control of the same count — while daily prices keep
-accruing in the background between those dates. The code trains and
-backtests A2C/PPO/SAC agents on the Dow Jones 30 under several input
-representations and trading-date schedules, runs the controls needed to
-separate scheduling from the agent's learned behavior, and regenerates the
-descriptive and inferential figures built from the results.
+This repository trains and evaluates A2C, PPO and SAC agents on 30 Dow stocks.
+An expert rule can inform the agent through **encoded triggers** or determine
+its **training and trading dates**. The agent chooses portfolio actions.
+Valuation remains daily.
+
+- Moving averages use upward and downward crossovers of the 30-day and 60-day averages.
+- The Bollinger rule uses upward crossings of the closing price through either band.
+- Each event is encoded separately as 1 or 0 per stock. Under trigger scheduling,
+  an event in any stock opens a date for the whole portfolio. Random controls
+  use the same number of dates.
+
+## Reading the exports
+
+The paper uses **Indicators (I)**, **Triggers (T)** and **Indicators & triggers (I&T)**.
+Legacy labels `Crossovers` and `Indicators & crossovers` correspond to T and I&T.
+In the schedule comparisons, D, E and R denote daily, trigger and random dates.
+The first letter gives training dates and the second gives trading dates.
+
+In the trading-frequency experiment, `DC`, `EC` and `RC` all use I&T.
+Their first letters indicate training on daily, trigger and random dates.
+`DI` uses indicators alone and `B` is the daily ten-indicator benchmark.
+The trading calendar is specified separately. The key `crossover` means
+trigger dates for the relevant rule. These identifiers remain unchanged.
 
 ## Installation
 
@@ -87,10 +100,10 @@ part of the published repository.
 
 ### `dow_1_data.ipynb` — Dataset Creation
 Downloads Dow Jones 30 daily OHLCV data (`YahooDownloader`), computes
-technical indicators and compound crossover triggers (`FeatureEngineer`),
+technical indicators and encoded triggers (`FeatureEngineer`),
 and exports every representation and trading-date variant used downstream:
-the full indicator set, the crossover-only columns (code suffix `_trg`),
-and date-filtered (`flt_`) versions restricted to crossover trading dates.
+the full indicator set, the trigger-only columns (code suffix `_trg`),
+and date-filtered (`flt_`) versions restricted to trigger dates.
 
 ### `dow_2_train.ipynb` — Training
 Loads the walk-forward window data, builds the Stable-Baselines3
@@ -109,13 +122,13 @@ trades.
 ### `dow_4_ablations.ipynb` — Schedule-Component Ablations and Daily-Baseline Schedule Tests
 Separates the two things a trigger schedule changes — which dates are used
 for *training* versus which dates the agent may *trade* on — into a 2×2
-grid (daily/crossover training × daily/crossover trading), repeats the same
+grid (daily/trigger training × daily/trigger trading), repeats the same
 grid against the random-date control, and runs a daily-trained-vs-schedule-trained
 ladder. Also includes a cross-distribution generalization check: evaluating
 each model on the trading dates it was *not* trained for.
 
 ### `dow_5_controls.ipynb` — Date Controls
-Builds and evaluates the two placebo controls for each real crossover
+Builds and evaluates the two placebo controls for each trigger
 schedule: a random-date trigger-panel placebo (assigns the schedule to the
 same number of randomly selected real market dates) and a circular-shift
 placebo (translates the whole schedule by a random offset, preserving its
@@ -125,6 +138,15 @@ existing one.
 ### `dow_6_figures.ipynb` — Figures
 Regenerates the descriptive and inferential figures from the exported
 result CSVs: the input-retention and performance-vs-benchmark descriptive
-figures, the random-vs-crossover and random-vs-daily seed-paired
+figures, the random-vs-trigger and random-vs-daily seed-paired
 comparisons, and the schedule-component heatmap. `utils/descriptive_figures.py`
 is the shared plotting implementation.
+
+The notebook retains historical labels. The paper repository renders the
+submission figures from the corrected exports with `docs/analysis/kbs_figures.py`.
+
+### `dow_7_trading_date_fraction.ipynb` — Trading frequency
+Replays saved policies on common trading dates without retraining. Figure 4
+uses daily trading and 20 random calendars at each of 10%, 20%, 40%, 60%
+and 80% of eligible dates. Compare training schedules at the same frequency
+and on the same calendars.
