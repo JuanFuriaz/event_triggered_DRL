@@ -22,17 +22,21 @@ local `.venv/`, including `finrl` at the exact Git commit used here.
 
 The notebooks keep the datasets, trained models, training logs and saved
 runs under `$FINRL_PATH`. Result tables and figures go to `tables_mv2boll/`
-and `imgs/` in this repository. Point `$FINRL_PATH` at wherever you want the
-(potentially large) storage to live:
+and `imgs/` in this repository.
+
+**To reproduce the results from the trained models,** use the repository
+itself. The prices, the models and the random dates are already in the
+right folders:
 
 ```bash
-export FINRL_PATH=/path/to/your/storage/
+export FINRL_PATH=$PWD
 ```
 
-Add this to your shell profile so it's set for every session. Running
-`dow_1_data.ipynb` creates `$FINRL_PATH/data/dow/`; running
-`dow_2_train.ipynb` creates `$FINRL_PATH/models/dow/` and
-`$FINRL_PATH/logs/dow/`.
+**To train new models,** use another folder and copy `data/` and `results/`
+into it. Otherwise training replaces the models of the paper.
+
+Set the variable in every session, or add it to your shell profile with the
+full path.
 
 ### Run Jupyter
 
@@ -69,13 +73,27 @@ training cells. Evaluation and figures do not need a GPU.
 - `supplementary/`: Supplementary Tables S1 and S2 of the paper
 - `tdf_explorer/`: browser view of the trading-date fraction results (`uv run --frozen python -m tdf_explorer.server`)
 
-Trained models, results by run and results by seed are not stored in Git. The notebooks and commands below create them in `$FINRL_PATH`, `tables_mv2boll/` and `imgs/`.
+### Trained models
 
-Three inputs are neither in Git nor created by this code:
+`models/dow/` holds the 675 models of the paper (1.3 GB), saved with Stable-Baselines3: 15 combinations of dataset and training dates, 3 windows, 3 algorithms and 5 seeds. Each model has a second file, `*_vecnorm.pkl`, with its input normalization.
+
+| Folder | Models |
+|---|---|
+| `experiment_1/` | Trained daily and on crossover dates (495) |
+| `experiment_smrsc_hybrid_v1/` | Indicators & crossovers, trained on random dates (90) |
+| `experiment_smrsc_trg_v1/` | Crossovers, trained on random dates (90) |
+
+The date in a file name is the end of the training period: `2020-02-01` for W1, `2021-12-01` for W2 and `2024-12-01` for W3.
+
+`results/dow/experiment_smrsc_trg_v1/schedules/` holds the random dates: the test-period files and `schedule_manifest.csv`, which lists every selected date. `results/dow/experiment_tdf_v1/schedules/` holds the dates of the trading-date fraction experiment.
+
+### Not in the repository
+
+Results by run and by seed are not stored in Git. The notebooks and commands below create them in `$FINRL_PATH`, `tables_mv2boll/` and `imgs/`. Three inputs are neither in Git nor created by this code:
 
 | File | Needed by |
 |---|---|
-| Saved random and shifted dates, `$FINRL_PATH/results/dow/experiment_smrsc_trg_v1/schedules/` | `dow_5`, `dow_4`, the valuation correction |
+| Training-period files of the random dates | training new random-date models in `dow_5` |
 | `tables_mv2boll/exposure_dd_ee_rr_dr_seedlevel.csv` | `valuation_reconcile exposure` |
 | `tables_mv2boll/trading_date_fraction/v1/tdf_valuation_changes_w3.csv` | the last table in `dow_7` |
 
@@ -100,11 +118,11 @@ File names of models and results contain short codes, so the codes are kept in t
 
 ## Notebooks
 
-Run them in this order. Notebook 4 reads the results of notebooks 3 and 5.
+Run them in this order. Notebook 4 reads the results of notebooks 3 and 5. To use the trained models, skip `dow_2_train` and follow the instructions at the top of `dow_5_controls`.
 
 | Notebook | Content | Writes |
 |---|---|---|
-| `dow_1_data` | Downloads the prices and builds the 11 datasets | `$FINRL_PATH/data/dow/` |
+| `dow_1_data` | Reads the prices and builds the 11 datasets | `$FINRL_PATH/data/dow/` |
 | `dow_2_train` | Trains on daily and on crossover dates. Select the datasets and windows first (see the notebook) | `$FINRL_PATH/models/dow/experiment_1/` |
 | `dow_3_backtest` | Evaluates DD and EE, the financial benchmarks and input retention | `metrics_seeds_table.csv`, `metrics_table.csv`, `w1/`, `w4/`, `w3/` |
 | `dow_5_controls` | Trains and evaluates on random dates (RR). Run once per representation | `experiment_smrsc_*_runs/` |
