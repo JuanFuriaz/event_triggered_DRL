@@ -20,10 +20,10 @@ local `.venv/`, including `finrl` at the exact Git commit used here.
 
 ### Set `FINRL_PATH`
 
-The notebooks read and write all *generated* data, trained models, and
-training logs under `$FINRL_PATH`, not inside this repository — only the
-small price file in `data/` is stored here. Point it at wherever you
-want that (potentially large) storage to live:
+The notebooks keep the datasets, trained models, training logs and saved
+runs under `$FINRL_PATH`. Result tables and figures go to `tables_mv2boll/`
+and `imgs/` in this repository. Point `$FINRL_PATH` at wherever you want the
+(potentially large) storage to live:
 
 ```bash
 export FINRL_PATH=/path/to/your/storage/
@@ -71,6 +71,14 @@ training cells. Evaluation and figures do not need a GPU.
 
 Trained models, results by run and results by seed are not stored in Git. The notebooks and commands below create them in `$FINRL_PATH`, `tables_mv2boll/` and `imgs/`.
 
+Three inputs are neither in Git nor created by this code:
+
+| File | Needed by |
+|---|---|
+| Saved random and shifted dates, `$FINRL_PATH/results/dow/experiment_smrsc_trg_v1/schedules/` | `dow_5`, `dow_4`, the valuation correction |
+| `tables_mv2boll/exposure_dd_ee_rr_dr_seedlevel.csv` | `valuation_reconcile exposure` |
+| `tables_mv2boll/trading_date_fraction/v1/tdf_valuation_changes_w3.csv` | the last table in `dow_7` |
+
 ## Names in the code and in the paper
 
 File names of models and results contain short codes, so the codes are kept in the code.
@@ -103,22 +111,23 @@ Run them in this order. Notebook 4 reads the results of notebooks 3 and 5.
 | `dow_4_ablations` | Evaluates DE, ED, DR and RD, and the daily-trained baselines on crossover and random dates | `2x2/`, `ladder/` |
 | Valuation correction | See below | `valuation_reconcile/v1/` |
 | `dow_6_figures` | Draws the figures on input retention and schedules from the corrected results | `imgs/mv2boll/descriptive/corrected_valuation/` |
-| `dow_7_trading_date_fraction` | Shows the results for 10–80% of the trading dates | |
+| `dow_7_trading_date_fraction` | Shows the results for 10–80% of the trading dates. Run the two sweeps below first | |
 
 ### Valuation correction
 
-Notebooks 3 to 5 merge the first two trading steps when they value trading on selected dates. Returns are not affected. Trades, Sharpe ratio and drawdown are. The following commands run the saved models again with the corrected valuation. The paper reports the corrected results.
+Notebooks 3 to 5 merge the first two trading steps when they value trading on crossover or random dates, and in RD. Returns are not affected. Trades, Sharpe ratio and drawdown are. The following commands run the saved models again with the corrected valuation. The paper reports the corrected results.
 
 ```bash
 uv run --frozen python -m utils.valuation_reconcile run      # run the saved models
 uv run --frozen python -m utils.valuation_reconcile check    # compare the original valuation with notebooks 3 to 5
 uv run --frozen python -m utils.valuation_reconcile build    # write the corrected results
 uv run --frozen python -m utils.valuation_reconcile figures  # draw the figures (also done by dow_6)
+uv run --frozen python -m utils.valuation_reconcile exposure # invested share, costs and market beta
 ```
 
 ### Trading-date fraction
 
-`utils/tdf_sweep.py` and `utils/tdf_benchmark.py` run the saved models on 20 sets of random dates per setting. `utils/trading_date_fraction.py` holds the schedules, the evaluation and the statistics. It has not changed since the main analysis was fixed (Git tag `tdf-v1-freeze`). Each file describes its commands at the top.
+`utils/tdf_sweep.py` and `utils/tdf_benchmark.py` run the saved models on 20 sets of random dates per setting and write `tdf_runs.csv` and `tdf_runs_benchmark.csv`, which `dow_7` and `tdf_explorer/` read. Both files describe their commands at the top. `utils/trading_date_fraction.py` holds the schedules, the evaluation and the statistics (functions `analyse` and `write_tables`; it has no command). It has not changed since the main analysis was fixed (Git tag `tdf-v1-freeze`).
 
 ## Tests
 
@@ -126,4 +135,4 @@ uv run --frozen python -m utils.valuation_reconcile figures  # draw the figures 
 uv run --frozen --with pytest python -m pytest tests
 ```
 
-`tests/test_published_numbers.py` recomputes the values behind the figures and tables from the saved results. Tests whose result files are missing are skipped.
+`tests/test_published_numbers.py` recomputes the values behind the figures on input retention, schedules and the daily benchmark, and the trading-date fraction results, from the saved results. Tests whose result files are missing are skipped.

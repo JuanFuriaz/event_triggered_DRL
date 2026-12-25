@@ -127,7 +127,7 @@ def block_specs(window: str, fam: str, algo: str, seed: int) -> list[dict]:
         rc_dir = finrl_path() / 'models' / 'dow' / rand_dir
         rc_model = (rc_dir / f'{rc_name}.zip', rc_dir / f'{rc_name}_vecnorm.pkl')
 
-        # DE (dow_4 cell 12): daily-trained model on the shared hybrid crossover rows,
+        # DE (dow_4 cell 11): daily-trained model on the shared hybrid crossover rows,
         # hybrid daily calendar.
         specs.append(dict(cell='DE', rep=rep, model=exp1_model(daily_ds), df=flt_hybrid,
                           indicators=get_indicators(daily_ds, df=flt_hybrid), calendar=hybrid_daily))
@@ -135,11 +135,11 @@ def block_specs(window: str, fam: str, algo: str, seed: int) -> list[dict]:
         ee_df = test(event_ds)
         specs.append(dict(cell='EE', rep=rep, model=exp1_model(event_ds), df=ee_df,
                           indicators=get_indicators(event_ds, df=ee_df), calendar=test('bollx')))
-        # DR (dow_4 cell 25): daily-trained model on its daily rows at the frozen random dates.
+        # DR (dow_4 cell 22): daily-trained model on its daily rows at the frozen random dates.
         dr_df = daily_df[daily_df['date'].astype(str).isin(rand)]
         specs.append(dict(cell='DR', rep=rep, model=exp1_model(daily_ds), df=dr_df,
                           indicators=get_indicators(event_ds, df=dr_df), calendar=daily_df))
-        # RD (dow_4 cell 25): random-trained model on every daily row, reconstructed path.
+        # RD (dow_4 cell 22): random-trained model on every daily row, reconstructed path.
         specs.append(dict(cell='RD', rep=rep, model=rc_model, df=daily_df,
                           indicators=get_indicators(event_ds, df=daily_df), calendar=daily_df))
         # RR (dow_5 evaluate_condition_rows): hybrid uses the daily rows at the random dates
@@ -156,7 +156,7 @@ def block_specs(window: str, fam: str, algo: str, seed: int) -> list[dict]:
         specs.append(dict(cell='RR', rep=rep, model=rc_model, df=rr_df,
                           indicators=get_indicators(event_ds, df=rr_df), calendar=test('mvx2')))
 
-    # Ladder (dow_4 cells 30 and 33): Indicator Baseline and daily benchmark, hybrid daily calendar.
+    # Ladder (dow_4 cells 27 and 30): Indicator Baseline and daily benchmark, hybrid daily calendar.
     base = names['baseline']
     bl_r = hybrid_daily[hybrid_daily['date'].astype(str).isin(rand)]
     specs.append(dict(cell='BL_E', rep='hybrid', model=exp1_model(base), df=flt_hybrid,
