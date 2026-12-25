@@ -7,4 +7,7 @@ __pycache__/
 /data/dow/dow_chlovtd_*
 /results/dow/*
 !/results/dow/experiment_smrsc_trg_v1/
+!/results/dow/experiment_tdf_v1/
+/results/dow/experiment_tdf_v1/*
+!/results/dow/experiment_tdf_v1/schedules/
 /logs/
