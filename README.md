@@ -64,7 +64,7 @@ training cells. Evaluation and figures do not need a GPU.
 - `dow_1_data.ipynb` … `dow_7_trading_date_fraction.ipynb`: the experiments, in order
 - `utils/`: data preparation, training, evaluation, statistics and figures
 - `tests/`: tests, including a check that recomputes the published numbers
-- `data/`: an earlier download of daily prices (29 stocks, until 28 November 2025). The notebooks do not read it, and its stock list differs from the paper. `dow_1_data.ipynb` downloads the prices of the 30 stocks in the paper
+- `data/dow/dow_chovtd_2009-01-01_to_2026-01-01.csv`: the daily prices used in the paper (30 stocks, 2 January 2009 to 31 December 2025, from Yahoo Finance). `dow_1_data.ipynb` builds the 11 datasets from this file
 - `tables_mv2boll/trading_date_fraction/v1/`: results of the trading-date fraction experiment
 - `supplementary/`: Supplementary Tables S1 and S2 of the paper
 - `tdf_explorer/`: browser view of the trading-date fraction results (`uv run --frozen python -m tdf_explorer.server`)
