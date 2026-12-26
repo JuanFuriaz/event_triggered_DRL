@@ -1,0 +1,5 @@
+dataset,family,representation,dates,state_dimension,baseline_dates,baseline_state_dimension,retained_pct,date_retention_pct,state_retention_pct,dates_source,state_source,inferred,scope
+flt_mvx2,Moving average,Indicators + crossovers,1692,181,4275,361,19.84429217087039,39.578947368421055,50.13850415512465,flt_mvx2,flt_mvx2,False,full-dataset export estimate
+flt_mvx2_trg,Moving average,Crossovers,1692,121,4275,361,13.266073771686834,39.578947368421055,33.51800554016621,flt_mvx2_trg,flt_mvx2_trg,False,full-dataset export estimate
+flt_bollx,Bollinger,Indicators + crossovers,2731,181,4275,361,32.03000113395215,63.88304093567251,50.13850415512465,flt_bollx,flt_bollx,False,full-dataset export estimate
+flt_bollx_trg,Bollinger,Crossovers,2731,121,4275,361,21.41232120004536,63.88304093567251,33.51800554016621,flt_bollx,bollx_trg,True,full-dataset export estimate

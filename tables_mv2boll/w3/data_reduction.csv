@@ -1,0 +1,10 @@
+Dataset,Family,Timesteps,Ind_Cols,Data_Cells,Δ_Timesteps_%,Δ_Data_Cells_%
+all,Baseline,4275,10,1282500,0.0,0.0
+boll,Boll-continuous,4276,2,256560,0.0,-80.0
+bollx,Boll-hybrid,4276,4,513120,0.0,-60.0
+flt_bollx,Filtered Boll-hybrid,2731,4,327720,-36.1,-74.4
+bollx_trg,Boll-hybrid,4276,2,256560,0.0,-80.0
+mvx2,MA-hybrid,4276,4,513120,0.0,-60.0
+flt_mvx2,Filtered MA-hybrid,1692,4,203040,-60.4,-84.2
+mvx2_trg,MA-hybrid,4276,2,256560,0.0,-80.0
+flt_mvx2_trg,Filtered MA-hybrid,1692,2,101520,-60.4,-92.1

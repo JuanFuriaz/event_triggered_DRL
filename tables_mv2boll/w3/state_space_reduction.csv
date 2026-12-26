@@ -1,0 +1,11 @@
+Dataset,Family,N_Indicators,State_Space,Δ_vs_all,Reduction_%
+all,Baseline,8,301,0,0.0
+boll,Boll-continuous,2,121,-180,-59.8
+bollx,Boll-hybrid,4,181,-120,-39.9
+flt_bollx,Filtered Boll-hybrid,4,181,-120,-39.9
+bollx_trg,Boll-hybrid,2,121,-180,-59.8
+flt_bollx_trgmv2,Filtered Other,0,61,-240,-79.7
+mvx2,MA-hybrid,4,181,-120,-39.9
+flt_mvx2,Filtered MA-hybrid,4,181,-120,-39.9
+mvx2_trg,MA-hybrid,2,121,-180,-59.8
+flt_mvx2_trg,Filtered MA-hybrid,2,121,-180,-59.8

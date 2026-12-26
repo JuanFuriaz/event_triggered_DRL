@@ -1,0 +1,766 @@
+family,stage,window,algo,seed,Return%,Sharpe,MaxDD%,Trades
+moving_average,daily baseline,w1,a2c,42,19.83,0.748,-30.44,115.0
+moving_average,daily baseline,w1,a2c,123,24.51,0.912,-23.65,96.0
+moving_average,daily baseline,w1,a2c,456,30.4,1.025,-25.85,92.0
+moving_average,daily baseline,w1,a2c,789,37.68,1.232,-23.98,701.0
+moving_average,daily baseline,w1,a2c,1234,25.91,0.93,-26.27,96.0
+moving_average,daily baseline,w1,ppo,42,32.19,1.55,-11.95,1709.0
+moving_average,daily baseline,w1,ppo,123,29.41,1.552,-10.81,912.0
+moving_average,daily baseline,w1,ppo,456,29.96,1.799,-11.5,1792.0
+moving_average,daily baseline,w1,ppo,789,34.26,1.754,-10.79,1314.0
+moving_average,daily baseline,w1,ppo,1234,29.36,1.826,-11.23,1518.0
+moving_average,daily baseline,w1,sac,42,22.52,0.825,-25.62,317.0
+moving_average,daily baseline,w1,sac,123,23.08,0.901,-25.01,514.0
+moving_average,daily baseline,w1,sac,456,28.17,0.978,-27.3,295.0
+moving_average,daily baseline,w1,sac,789,33.51,1.142,-24.55,514.0
+moving_average,daily baseline,w1,sac,1234,26.04,0.929,-24.95,243.0
+moving_average,daily baseline,w4,a2c,42,-8.17,-0.324,-18.59,60.0
+moving_average,daily baseline,w4,a2c,123,-17.31,-0.675,-26.63,73.0
+moving_average,daily baseline,w4,a2c,456,-9.17,-0.359,-19.52,58.0
+moving_average,daily baseline,w4,a2c,789,-6.27,-0.234,-22.31,181.0
+moving_average,daily baseline,w4,a2c,1234,-8.57,-0.304,-21.13,231.0
+moving_average,daily baseline,w4,ppo,42,-7.63,-0.203,-25.89,770.0
+moving_average,daily baseline,w4,ppo,123,-7.31,-0.296,-16.5,539.0
+moving_average,daily baseline,w4,ppo,456,-7.88,-0.234,-24.32,996.0
+moving_average,daily baseline,w4,ppo,789,-3.37,-0.038,-19.51,582.0
+moving_average,daily baseline,w4,ppo,1234,-7.05,-0.244,-20.34,1497.0
+moving_average,daily baseline,w4,sac,42,-1.69,0.049,-18.91,433.0
+moving_average,daily baseline,w4,sac,123,-11.68,-0.435,-25.94,502.0
+moving_average,daily baseline,w4,sac,456,-11.32,-0.303,-32.44,412.0
+moving_average,daily baseline,w4,sac,789,-16.68,-0.699,-27.3,465.0
+moving_average,daily baseline,w4,sac,1234,-3.73,-0.144,-16.61,585.0
+moving_average,daily baseline,w3,a2c,42,12.59,0.79,-16.44,50.0
+moving_average,daily baseline,w3,a2c,123,13.62,0.873,-14.99,47.0
+moving_average,daily baseline,w3,a2c,456,9.52,0.615,-17.11,62.0
+moving_average,daily baseline,w3,a2c,789,3.43,0.282,-16.71,55.0
+moving_average,daily baseline,w3,a2c,1234,3.83,0.308,-11.93,58.0
+moving_average,daily baseline,w3,ppo,42,18.79,1.163,-16.02,533.0
+moving_average,daily baseline,w3,ppo,123,24.85,1.361,-15.83,578.0
+moving_average,daily baseline,w3,ppo,456,23.71,1.21,-20.84,348.0
+moving_average,daily baseline,w3,ppo,789,18.48,1.004,-18.1,803.0
+moving_average,daily baseline,w3,ppo,1234,10.96,0.755,-14.79,750.0
+moving_average,daily baseline,w3,sac,42,-4.08,-0.128,-19.05,151.0
+moving_average,daily baseline,w3,sac,123,3.37,0.289,-14.36,185.0
+moving_average,daily baseline,w3,sac,456,21.41,1.208,-14.6,181.0
+moving_average,daily baseline,w3,sac,789,24.65,1.226,-21.07,186.0
+moving_average,daily baseline,w3,sac,1234,14.48,0.862,-16.51,162.0
+moving_average,daily hybrid,w1,a2c,42,24.31,0.869,-27.72,234.0
+moving_average,daily hybrid,w1,a2c,123,26.36,0.909,-24.66,114.0
+moving_average,daily hybrid,w1,a2c,456,24.91,0.922,-23.66,94.0
+moving_average,daily hybrid,w1,a2c,789,27.23,0.932,-24.65,91.0
+moving_average,daily hybrid,w1,a2c,1234,24.79,0.922,-24.98,113.0
+moving_average,daily hybrid,w1,ppo,42,29.93,1.628,-9.94,2434.0
+moving_average,daily hybrid,w1,ppo,123,32.91,1.613,-9.41,1122.0
+moving_average,daily hybrid,w1,ppo,456,26.08,1.439,-13.04,1805.0
+moving_average,daily hybrid,w1,ppo,789,37.53,1.968,-8.49,1646.0
+moving_average,daily hybrid,w1,ppo,1234,30.64,1.864,-9.69,1497.0
+moving_average,daily hybrid,w1,sac,42,21.64,0.803,-25.54,352.0
+moving_average,daily hybrid,w1,sac,123,8.96,0.458,-29.62,742.0
+moving_average,daily hybrid,w1,sac,456,32.15,0.976,-24.84,616.0
+moving_average,daily hybrid,w1,sac,789,30.04,1.045,-25.28,431.0
+moving_average,daily hybrid,w1,sac,1234,13.75,0.587,-30.46,576.0
+moving_average,daily hybrid,w4,a2c,42,-4.45,-0.136,-16.33,52.0
+moving_average,daily hybrid,w4,a2c,123,-10.79,-0.397,-19.95,66.0
+moving_average,daily hybrid,w4,a2c,456,-12.45,-0.479,-21.73,61.0
+moving_average,daily hybrid,w4,a2c,789,-14.79,-0.565,-27.57,73.0
+moving_average,daily hybrid,w4,a2c,1234,-2.41,-0.037,-16.01,65.0
+moving_average,daily hybrid,w4,ppo,42,-8.91,-0.228,-24.95,1734.0
+moving_average,daily hybrid,w4,ppo,123,-7.46,-0.306,-18.08,1468.0
+moving_average,daily hybrid,w4,ppo,456,0.41,0.123,-21.08,1441.0
+moving_average,daily hybrid,w4,ppo,789,-4.67,-0.089,-18.26,909.0
+moving_average,daily hybrid,w4,ppo,1234,-0.99,0.03,-15.99,1667.0
+moving_average,daily hybrid,w4,sac,42,-15.68,-0.547,-26.99,625.0
+moving_average,daily hybrid,w4,sac,123,0.49,0.114,-15.17,592.0
+moving_average,daily hybrid,w4,sac,456,-20.6,-0.804,-25.63,743.0
+moving_average,daily hybrid,w4,sac,789,0.96,0.144,-19.81,423.0
+moving_average,daily hybrid,w4,sac,1234,-0.12,0.103,-15.32,401.0
+moving_average,daily hybrid,w3,a2c,42,13.27,0.845,-14.26,41.0
+moving_average,daily hybrid,w3,a2c,123,13.42,0.838,-15.58,45.0
+moving_average,daily hybrid,w3,a2c,456,5.12,0.38,-17.67,63.0
+moving_average,daily hybrid,w3,a2c,789,5.19,0.382,-15.76,55.0
+moving_average,daily hybrid,w3,a2c,1234,14.51,0.832,-16.13,75.0
+moving_average,daily hybrid,w3,ppo,42,13.0,0.78,-18.59,965.0
+moving_average,daily hybrid,w3,ppo,123,22.11,1.128,-18.55,896.0
+moving_average,daily hybrid,w3,ppo,456,26.01,1.153,-24.28,611.0
+moving_average,daily hybrid,w3,ppo,789,19.83,1.013,-18.29,683.0
+moving_average,daily hybrid,w3,ppo,1234,24.11,1.286,-17.98,874.0
+moving_average,daily hybrid,w3,sac,42,6.45,0.424,-18.84,186.0
+moving_average,daily hybrid,w3,sac,123,13.76,0.914,-12.07,223.0
+moving_average,daily hybrid,w3,sac,456,15.09,0.892,-15.78,232.0
+moving_average,daily hybrid,w3,sac,789,18.35,1.046,-21.01,158.0
+moving_average,daily hybrid,w3,sac,1234,8.43,0.56,-16.05,212.0
+moving_average,baseline restricted to selected dates,w1,a2c,42,32.27,1.153,-22.81,126.0
+moving_average,baseline restricted to selected dates,w1,a2c,123,32.76,1.216,-18.8,102.0
+moving_average,baseline restricted to selected dates,w1,a2c,456,36.31,1.222,-22.47,95.0
+moving_average,baseline restricted to selected dates,w1,a2c,789,46.74,1.593,-18.36,463.0
+moving_average,baseline restricted to selected dates,w1,a2c,1234,31.7,1.113,-22.7,102.0
+moving_average,baseline restricted to selected dates,w1,ppo,42,21.45,1.605,-9.1,1012.0
+moving_average,baseline restricted to selected dates,w1,ppo,123,20.14,1.443,-10.83,762.0
+moving_average,baseline restricted to selected dates,w1,ppo,456,21.89,1.711,-11.36,1189.0
+moving_average,baseline restricted to selected dates,w1,ppo,789,24.1,1.923,-7.45,968.0
+moving_average,baseline restricted to selected dates,w1,ppo,1234,17.99,1.869,-7.77,1078.0
+moving_average,baseline restricted to selected dates,w1,sac,42,31.77,1.211,-17.52,311.0
+moving_average,baseline restricted to selected dates,w1,sac,123,31.61,1.207,-21.55,390.0
+moving_average,baseline restricted to selected dates,w1,sac,456,37.62,1.339,-19.98,280.0
+moving_average,baseline restricted to selected dates,w1,sac,789,47.05,1.585,-18.53,359.0
+moving_average,baseline restricted to selected dates,w1,sac,1234,36.53,1.299,-18.53,254.0
+moving_average,baseline restricted to selected dates,w4,a2c,42,-7.98,-0.314,-18.47,60.0
+moving_average,baseline restricted to selected dates,w4,a2c,123,-16.95,-0.655,-26.24,72.0
+moving_average,baseline restricted to selected dates,w4,a2c,456,-8.68,-0.333,-19.05,57.0
+moving_average,baseline restricted to selected dates,w4,a2c,789,-5.93,-0.215,-22.1,161.0
+moving_average,baseline restricted to selected dates,w4,a2c,1234,-8.39,-0.297,-20.91,157.0
+moving_average,baseline restricted to selected dates,w4,ppo,42,0.65,0.129,-19.13,822.0
+moving_average,baseline restricted to selected dates,w4,ppo,123,-5.61,-0.239,-15.55,487.0
+moving_average,baseline restricted to selected dates,w4,ppo,456,-1.09,0.052,-19.98,832.0
+moving_average,baseline restricted to selected dates,w4,ppo,789,0.02,0.104,-16.73,597.0
+moving_average,baseline restricted to selected dates,w4,ppo,1234,-2.24,-0.101,-11.71,1088.0
+moving_average,baseline restricted to selected dates,w4,sac,42,-2.99,-0.008,-19.41,285.0
+moving_average,baseline restricted to selected dates,w4,sac,123,-13.72,-0.523,-26.51,331.0
+moving_average,baseline restricted to selected dates,w4,sac,456,-7.93,-0.199,-29.79,275.0
+moving_average,baseline restricted to selected dates,w4,sac,789,-15.37,-0.614,-26.47,344.0
+moving_average,baseline restricted to selected dates,w4,sac,1234,-4.55,-0.194,-17.12,358.0
+moving_average,baseline restricted to selected dates,w3,a2c,42,12.45,0.785,-16.47,49.0
+moving_average,baseline restricted to selected dates,w3,a2c,123,13.22,0.852,-14.98,47.0
+moving_average,baseline restricted to selected dates,w3,a2c,456,9.16,0.597,-17.1,61.0
+moving_average,baseline restricted to selected dates,w3,a2c,789,3.07,0.262,-16.62,55.0
+moving_average,baseline restricted to selected dates,w3,a2c,1234,2.11,0.21,-11.95,57.0
+moving_average,baseline restricted to selected dates,w3,ppo,42,23.93,1.688,-9.82,554.0
+moving_average,baseline restricted to selected dates,w3,ppo,123,29.52,1.884,-9.86,525.0
+moving_average,baseline restricted to selected dates,w3,ppo,456,29.22,1.564,-15.42,407.0
+moving_average,baseline restricted to selected dates,w3,ppo,789,19.64,1.546,-7.88,731.0
+moving_average,baseline restricted to selected dates,w3,ppo,1234,16.65,1.28,-8.95,688.0
+moving_average,baseline restricted to selected dates,w3,sac,42,-5.38,-0.202,-19.43,122.0
+moving_average,baseline restricted to selected dates,w3,sac,123,2.19,0.217,-14.55,129.0
+moving_average,baseline restricted to selected dates,w3,sac,456,20.59,1.168,-14.9,161.0
+moving_average,baseline restricted to selected dates,w3,sac,789,23.41,1.17,-21.1,143.0
+moving_average,baseline restricted to selected dates,w3,sac,1234,13.6,0.831,-16.37,112.0
+moving_average,baseline restricted to random dates,w1,a2c,42,37.43,1.461,-14.15,130.0
+moving_average,baseline restricted to random dates,w1,a2c,123,43.16,1.715,-10.25,110.0
+moving_average,baseline restricted to random dates,w1,a2c,456,38.38,1.332,-20.32,95.0
+moving_average,baseline restricted to random dates,w1,a2c,789,47.59,1.908,-11.26,443.0
+moving_average,baseline restricted to random dates,w1,a2c,1234,30.87,1.102,-22.58,101.0
+moving_average,baseline restricted to random dates,w1,ppo,42,21.58,1.603,-9.47,1006.0
+moving_average,baseline restricted to random dates,w1,ppo,123,19.2,1.448,-10.8,767.0
+moving_average,baseline restricted to random dates,w1,ppo,456,21.22,1.69,-11.32,1187.0
+moving_average,baseline restricted to random dates,w1,ppo,789,23.94,1.901,-7.71,954.0
+moving_average,baseline restricted to random dates,w1,ppo,1234,18.67,1.824,-8.07,1062.0
+moving_average,baseline restricted to random dates,w1,sac,42,33.13,1.434,-10.69,278.0
+moving_average,baseline restricted to random dates,w1,sac,123,45.88,1.832,-12.12,399.0
+moving_average,baseline restricted to random dates,w1,sac,456,38.68,1.463,-16.95,274.0
+moving_average,baseline restricted to random dates,w1,sac,789,55.5,2.093,-11.11,377.0
+moving_average,baseline restricted to random dates,w1,sac,1234,36.58,1.358,-16.78,250.0
+moving_average,baseline restricted to random dates,w4,a2c,42,-8.17,-0.324,-18.59,60.0
+moving_average,baseline restricted to random dates,w4,a2c,123,-15.39,-0.582,-25.27,74.0
+moving_average,baseline restricted to random dates,w4,a2c,456,-8.57,-0.327,-18.94,57.0
+moving_average,baseline restricted to random dates,w4,a2c,789,-2.94,-0.054,-19.76,148.0
+moving_average,baseline restricted to random dates,w4,a2c,1234,-8.03,-0.276,-20.82,156.0
+moving_average,baseline restricted to random dates,w4,ppo,42,1.03,0.149,-19.13,819.0
+moving_average,baseline restricted to random dates,w4,ppo,123,-5.54,-0.234,-15.8,486.0
+moving_average,baseline restricted to random dates,w4,ppo,456,-3.85,-0.07,-20.86,832.0
+moving_average,baseline restricted to random dates,w4,ppo,789,1.2,0.16,-16.72,597.0
+moving_average,baseline restricted to random dates,w4,ppo,1234,-1.78,-0.069,-11.17,1075.0
+moving_average,baseline restricted to random dates,w4,sac,42,-2.0,0.034,-18.86,299.0
+moving_average,baseline restricted to random dates,w4,sac,123,-10.33,-0.362,-25.59,345.0
+moving_average,baseline restricted to random dates,w4,sac,456,-6.71,-0.147,-29.12,291.0
+moving_average,baseline restricted to random dates,w4,sac,789,-9.96,-0.366,-22.94,392.0
+moving_average,baseline restricted to random dates,w4,sac,1234,-3.75,-0.145,-16.43,333.0
+moving_average,baseline restricted to random dates,w3,a2c,42,12.98,0.813,-16.4,50.0
+moving_average,baseline restricted to random dates,w3,a2c,123,11.2,0.746,-14.91,47.0
+moving_average,baseline restricted to random dates,w3,a2c,456,9.6,0.62,-17.09,60.0
+moving_average,baseline restricted to random dates,w3,a2c,789,2.73,0.243,-16.54,54.0
+moving_average,baseline restricted to random dates,w3,a2c,1234,4.09,0.323,-11.9,58.0
+moving_average,baseline restricted to random dates,w3,ppo,42,21.98,1.397,-12.98,537.0
+moving_average,baseline restricted to random dates,w3,ppo,123,27.22,1.827,-9.36,516.0
+moving_average,baseline restricted to random dates,w3,ppo,456,29.1,1.512,-16.35,392.0
+moving_average,baseline restricted to random dates,w3,ppo,789,19.42,1.538,-7.95,730.0
+moving_average,baseline restricted to random dates,w3,ppo,1234,16.24,1.173,-10.63,675.0
+moving_average,baseline restricted to random dates,w3,sac,42,-4.88,-0.172,-19.32,131.0
+moving_average,baseline restricted to random dates,w3,sac,123,2.45,0.233,-14.55,153.0
+moving_average,baseline restricted to random dates,w3,sac,456,21.56,1.216,-14.58,157.0
+moving_average,baseline restricted to random dates,w3,sac,789,23.65,1.183,-20.85,141.0
+moving_average,baseline restricted to random dates,w3,sac,1234,14.36,0.858,-16.54,107.0
+moving_average,scheduler hybrid,w1,a2c,42,41.64,1.396,-20.98,115.0
+moving_average,scheduler hybrid,w1,a2c,123,38.07,1.271,-20.89,139.0
+moving_average,scheduler hybrid,w1,a2c,456,36.84,1.521,-10.93,493.0
+moving_average,scheduler hybrid,w1,a2c,789,30.36,1.032,-25.44,100.0
+moving_average,scheduler hybrid,w1,a2c,1234,23.85,0.855,-28.72,103.0
+moving_average,scheduler hybrid,w1,ppo,42,31.5,2.046,-9.0,1165.0
+moving_average,scheduler hybrid,w1,ppo,123,28.78,1.986,-7.59,1231.0
+moving_average,scheduler hybrid,w1,ppo,456,18.91,1.97,-7.29,1611.0
+moving_average,scheduler hybrid,w1,ppo,789,18.79,1.598,-8.13,1330.0
+moving_average,scheduler hybrid,w1,ppo,1234,14.01,1.63,-4.99,1542.0
+moving_average,scheduler hybrid,w1,sac,42,31.16,1.11,-21.95,362.0
+moving_average,scheduler hybrid,w1,sac,123,35.83,1.363,-12.86,574.0
+moving_average,scheduler hybrid,w1,sac,456,35.68,1.383,-17.02,321.0
+moving_average,scheduler hybrid,w1,sac,789,31.67,1.459,-11.22,379.0
+moving_average,scheduler hybrid,w1,sac,1234,47.74,1.8,-13.46,463.0
+moving_average,scheduler hybrid,w4,a2c,42,-5.42,-0.163,-21.01,129.0
+moving_average,scheduler hybrid,w4,a2c,123,-7.18,-0.281,-16.9,64.0
+moving_average,scheduler hybrid,w4,a2c,456,-10.66,-0.462,-21.24,66.0
+moving_average,scheduler hybrid,w4,a2c,789,-7.21,-0.259,-19.36,58.0
+moving_average,scheduler hybrid,w4,a2c,1234,-12.64,-0.447,-27.35,123.0
+moving_average,scheduler hybrid,w4,ppo,42,-5.18,-0.181,-17.52,709.0
+moving_average,scheduler hybrid,w4,ppo,123,-2.5,-0.096,-16.81,1185.0
+moving_average,scheduler hybrid,w4,ppo,456,-2.87,-0.056,-19.27,1489.0
+moving_average,scheduler hybrid,w4,ppo,789,-0.74,0.017,-14.08,1780.0
+moving_average,scheduler hybrid,w4,ppo,1234,-4.16,-0.117,-17.29,694.0
+moving_average,scheduler hybrid,w4,sac,42,-17.44,-0.647,-27.57,246.0
+moving_average,scheduler hybrid,w4,sac,123,-9.74,-0.387,-22.94,380.0
+moving_average,scheduler hybrid,w4,sac,456,-6.1,-0.213,-22.34,292.0
+moving_average,scheduler hybrid,w4,sac,789,-2.59,-0.016,-17.99,250.0
+moving_average,scheduler hybrid,w4,sac,1234,3.62,0.284,-14.48,377.0
+moving_average,scheduler hybrid,w3,a2c,42,23.84,1.375,-17.12,61.0
+moving_average,scheduler hybrid,w3,a2c,123,5.61,0.432,-11.78,114.0
+moving_average,scheduler hybrid,w3,a2c,456,7.24,0.508,-17.31,68.0
+moving_average,scheduler hybrid,w3,a2c,789,14.52,0.798,-20.4,50.0
+moving_average,scheduler hybrid,w3,a2c,1234,14.92,0.857,-16.13,52.0
+moving_average,scheduler hybrid,w3,ppo,42,4.0,0.351,-12.65,988.0
+moving_average,scheduler hybrid,w3,ppo,123,27.32,1.793,-9.98,989.0
+moving_average,scheduler hybrid,w3,ppo,456,26.26,1.729,-10.2,880.0
+moving_average,scheduler hybrid,w3,ppo,789,25.68,1.547,-11.15,519.0
+moving_average,scheduler hybrid,w3,ppo,1234,1.25,0.164,-19.07,480.0
+moving_average,scheduler hybrid,w3,sac,42,14.08,0.949,-15.9,160.0
+moving_average,scheduler hybrid,w3,sac,123,12.8,0.659,-23.15,187.0
+moving_average,scheduler hybrid,w3,sac,456,21.78,1.268,-18.19,124.0
+moving_average,scheduler hybrid,w3,sac,789,24.04,1.192,-19.8,111.0
+moving_average,scheduler hybrid,w3,sac,1234,13.83,0.791,-18.28,149.0
+moving_average,scheduler binary state,w1,a2c,42,31.51,1.105,-23.02,154.0
+moving_average,scheduler binary state,w1,a2c,123,32.58,1.132,-22.63,189.0
+moving_average,scheduler binary state,w1,a2c,456,35.65,1.233,-18.89,185.0
+moving_average,scheduler binary state,w1,a2c,789,29.53,1.073,-20.92,147.0
+moving_average,scheduler binary state,w1,a2c,1234,32.37,1.086,-24.83,145.0
+moving_average,scheduler binary state,w1,ppo,42,28.73,1.737,-10.17,993.0
+moving_average,scheduler binary state,w1,ppo,123,22.68,1.524,-9.25,1144.0
+moving_average,scheduler binary state,w1,ppo,456,13.19,1.629,-6.19,1854.0
+moving_average,scheduler binary state,w1,ppo,789,19.37,1.818,-8.25,1484.0
+moving_average,scheduler binary state,w1,ppo,1234,16.38,1.235,-9.43,1322.0
+moving_average,scheduler binary state,w1,sac,42,47.14,1.633,-16.36,640.0
+moving_average,scheduler binary state,w1,sac,123,24.82,1.02,-19.71,431.0
+moving_average,scheduler binary state,w1,sac,456,32.45,1.237,-18.9,505.0
+moving_average,scheduler binary state,w1,sac,789,27.98,1.112,-18.6,584.0
+moving_average,scheduler binary state,w1,sac,1234,39.21,1.647,-10.57,684.0
+moving_average,scheduler binary state,w4,a2c,42,-12.4,-0.491,-23.91,176.0
+moving_average,scheduler binary state,w4,a2c,123,-12.57,-0.516,-21.63,66.0
+moving_average,scheduler binary state,w4,a2c,456,-11.56,-0.536,-23.45,267.0
+moving_average,scheduler binary state,w4,a2c,789,-6.31,-0.213,-18.1,57.0
+moving_average,scheduler binary state,w4,a2c,1234,-4.44,-0.136,-16.33,100.0
+moving_average,scheduler binary state,w4,ppo,42,-1.31,0.02,-15.26,1153.0
+moving_average,scheduler binary state,w4,ppo,123,-6.33,-0.226,-16.12,924.0
+moving_average,scheduler binary state,w4,ppo,456,-2.93,-0.067,-19.01,1426.0
+moving_average,scheduler binary state,w4,ppo,789,-1.8,-0.028,-15.79,1508.0
+moving_average,scheduler binary state,w4,ppo,1234,-3.53,-0.1,-14.79,1112.0
+moving_average,scheduler binary state,w4,sac,42,-5.05,-0.159,-14.66,390.0
+moving_average,scheduler binary state,w4,sac,123,-19.34,-0.596,-28.47,550.0
+moving_average,scheduler binary state,w4,sac,456,-0.17,0.089,-18.33,402.0
+moving_average,scheduler binary state,w4,sac,789,-4.7,-0.147,-18.15,457.0
+moving_average,scheduler binary state,w4,sac,1234,-2.28,-0.013,-13.92,588.0
+moving_average,scheduler binary state,w3,a2c,42,28.67,1.35,-21.37,110.0
+moving_average,scheduler binary state,w3,a2c,123,8.6,0.629,-12.33,51.0
+moving_average,scheduler binary state,w3,a2c,456,2.81,0.253,-13.39,61.0
+moving_average,scheduler binary state,w3,a2c,789,26.05,1.334,-19.13,94.0
+moving_average,scheduler binary state,w3,a2c,1234,7.13,0.52,-13.75,131.0
+moving_average,scheduler binary state,w3,ppo,42,27.33,1.505,-13.72,983.0
+moving_average,scheduler binary state,w3,ppo,123,30.95,1.864,-12.07,815.0
+moving_average,scheduler binary state,w3,ppo,456,32.26,2.301,-6.82,1023.0
+moving_average,scheduler binary state,w3,ppo,789,22.42,1.124,-18.06,634.0
+moving_average,scheduler binary state,w3,ppo,1234,8.38,0.608,-10.19,732.0
+moving_average,scheduler binary state,w3,sac,42,16.85,0.91,-18.6,209.0
+moving_average,scheduler binary state,w3,sac,123,7.02,0.438,-22.42,167.0
+moving_average,scheduler binary state,w3,sac,456,18.66,0.932,-22.82,247.0
+moving_average,scheduler binary state,w3,sac,789,-5.94,-0.238,-19.81,217.0
+moving_average,scheduler binary state,w3,sac,1234,16.41,0.909,-19.44,295.0
+bollinger,daily baseline,w1,a2c,42,27.29,0.985,-24.09,98.0
+bollinger,daily baseline,w1,a2c,123,19.4,0.709,-30.49,96.0
+bollinger,daily baseline,w1,a2c,456,26.08,0.916,-26.1,74.0
+bollinger,daily baseline,w1,a2c,789,20.98,0.753,-31.18,88.0
+bollinger,daily baseline,w1,a2c,1234,27.53,1.0,-26.06,182.0
+bollinger,daily baseline,w1,ppo,42,39.09,1.731,-11.57,1422.0
+bollinger,daily baseline,w1,ppo,123,38.34,1.633,-11.24,1052.0
+bollinger,daily baseline,w1,ppo,456,30.49,1.536,-12.15,792.0
+bollinger,daily baseline,w1,ppo,789,29.77,1.694,-9.18,1565.0
+bollinger,daily baseline,w1,ppo,1234,38.25,1.985,-11.71,1586.0
+bollinger,daily baseline,w1,sac,42,11.6,0.521,-34.61,394.0
+bollinger,daily baseline,w1,sac,123,25.96,0.92,-27.69,364.0
+bollinger,daily baseline,w1,sac,456,29.45,1.156,-20.92,209.0
+bollinger,daily baseline,w1,sac,789,21.32,0.821,-25.91,373.0
+bollinger,daily baseline,w1,sac,1234,13.12,0.563,-31.53,244.0
+bollinger,daily baseline,w4,a2c,42,-6.49,-0.229,-17.41,56.0
+bollinger,daily baseline,w4,a2c,123,-21.05,-0.764,-29.38,74.0
+bollinger,daily baseline,w4,a2c,456,-7.92,-0.301,-19.37,67.0
+bollinger,daily baseline,w4,a2c,789,-8.25,-0.324,-21.27,61.0
+bollinger,daily baseline,w4,a2c,1234,-5.64,-0.205,-16.18,70.0
+bollinger,daily baseline,w4,ppo,42,-0.65,0.062,-16.33,931.0
+bollinger,daily baseline,w4,ppo,123,-1.76,-0.011,-15.57,640.0
+bollinger,daily baseline,w4,ppo,456,-10.54,-0.361,-21.55,1194.0
+bollinger,daily baseline,w4,ppo,789,-3.96,-0.066,-20.89,1011.0
+bollinger,daily baseline,w4,ppo,1234,2.6,0.231,-17.13,1483.0
+bollinger,daily baseline,w4,sac,42,-6.03,-0.208,-17.39,288.0
+bollinger,daily baseline,w4,sac,123,-7.68,-0.339,-20.16,635.0
+bollinger,daily baseline,w4,sac,456,-3.0,-0.073,-16.2,268.0
+bollinger,daily baseline,w4,sac,789,-9.16,-0.331,-20.06,452.0
+bollinger,daily baseline,w4,sac,1234,-10.94,-0.466,-20.88,279.0
+bollinger,daily baseline,w3,a2c,42,18.22,1.114,-16.0,49.0
+bollinger,daily baseline,w3,a2c,123,15.33,0.935,-16.83,43.0
+bollinger,daily baseline,w3,a2c,456,10.87,0.665,-19.13,50.0
+bollinger,daily baseline,w3,a2c,789,11.42,0.715,-15.55,51.0
+bollinger,daily baseline,w3,a2c,1234,1.98,0.2,-15.46,69.0
+bollinger,daily baseline,w3,ppo,42,9.32,0.614,-17.69,381.0
+bollinger,daily baseline,w3,ppo,123,17.43,1.008,-16.19,404.0
+bollinger,daily baseline,w3,ppo,456,24.92,1.216,-22.46,560.0
+bollinger,daily baseline,w3,ppo,789,14.84,0.812,-16.14,662.0
+bollinger,daily baseline,w3,ppo,1234,3.36,0.291,-14.14,572.0
+bollinger,daily baseline,w3,sac,42,9.59,0.623,-18.66,266.0
+bollinger,daily baseline,w3,sac,123,5.4,0.436,-11.09,165.0
+bollinger,daily baseline,w3,sac,456,4.7,0.36,-15.06,241.0
+bollinger,daily baseline,w3,sac,789,15.0,0.88,-20.24,147.0
+bollinger,daily baseline,w3,sac,1234,14.04,0.861,-17.76,250.0
+bollinger,daily hybrid,w1,a2c,42,39.92,1.517,-17.68,211.0
+bollinger,daily hybrid,w1,a2c,123,16.55,0.641,-32.08,99.0
+bollinger,daily hybrid,w1,a2c,456,28.71,1.027,-24.91,79.0
+bollinger,daily hybrid,w1,a2c,789,19.86,0.728,-31.12,87.0
+bollinger,daily hybrid,w1,a2c,1234,18.86,0.728,-31.58,99.0
+bollinger,daily hybrid,w1,ppo,42,26.78,1.778,-8.19,2474.0
+bollinger,daily hybrid,w1,ppo,123,27.18,1.361,-12.67,1769.0
+bollinger,daily hybrid,w1,ppo,456,29.98,1.34,-13.03,1482.0
+bollinger,daily hybrid,w1,ppo,789,30.73,1.798,-8.28,1723.0
+bollinger,daily hybrid,w1,ppo,1234,29.95,1.929,-10.75,2075.0
+bollinger,daily hybrid,w1,sac,42,22.1,0.873,-24.0,584.0
+bollinger,daily hybrid,w1,sac,123,25.03,0.976,-18.82,390.0
+bollinger,daily hybrid,w1,sac,456,35.47,1.288,-20.76,930.0
+bollinger,daily hybrid,w1,sac,789,18.87,0.715,-28.09,545.0
+bollinger,daily hybrid,w1,sac,1234,28.12,1.024,-21.69,378.0
+bollinger,daily hybrid,w4,a2c,42,-7.83,-0.28,-19.12,48.0
+bollinger,daily hybrid,w4,a2c,123,-13.42,-0.498,-21.28,66.0
+bollinger,daily hybrid,w4,a2c,456,-8.0,-0.234,-24.74,70.0
+bollinger,daily hybrid,w4,a2c,789,-0.78,0.055,-18.26,76.0
+bollinger,daily hybrid,w4,a2c,1234,-2.68,-0.034,-18.58,61.0
+bollinger,daily hybrid,w4,ppo,42,-1.47,0.01,-17.36,1268.0
+bollinger,daily hybrid,w4,ppo,123,-14.33,-0.555,-21.43,1385.0
+bollinger,daily hybrid,w4,ppo,456,-5.02,-0.129,-19.63,1490.0
+bollinger,daily hybrid,w4,ppo,789,-0.38,0.092,-18.13,1040.0
+bollinger,daily hybrid,w4,ppo,1234,3.89,0.307,-13.54,2060.0
+bollinger,daily hybrid,w4,sac,42,-1.03,0.044,-16.84,394.0
+bollinger,daily hybrid,w4,sac,123,-10.04,-0.425,-24.22,331.0
+bollinger,daily hybrid,w4,sac,456,-2.18,-0.03,-17.04,705.0
+bollinger,daily hybrid,w4,sac,789,-2.44,-0.014,-17.22,566.0
+bollinger,daily hybrid,w4,sac,1234,-9.53,-0.353,-18.63,489.0
+bollinger,daily hybrid,w3,a2c,42,29.18,1.347,-21.45,60.0
+bollinger,daily hybrid,w3,a2c,123,16.98,1.004,-16.8,46.0
+bollinger,daily hybrid,w3,a2c,456,-0.71,0.037,-16.21,68.0
+bollinger,daily hybrid,w3,a2c,789,-3.86,-0.113,-17.76,52.0
+bollinger,daily hybrid,w3,a2c,1234,23.19,1.406,-12.11,77.0
+bollinger,daily hybrid,w3,ppo,42,10.14,0.69,-11.38,1197.0
+bollinger,daily hybrid,w3,ppo,123,21.84,1.106,-21.34,633.0
+bollinger,daily hybrid,w3,ppo,456,23.72,1.102,-22.59,942.0
+bollinger,daily hybrid,w3,ppo,789,25.41,1.218,-19.4,1008.0
+bollinger,daily hybrid,w3,ppo,1234,2.33,0.217,-18.86,565.0
+bollinger,daily hybrid,w3,sac,42,-6.3,-0.272,-19.23,150.0
+bollinger,daily hybrid,w3,sac,123,3.2,0.264,-18.57,231.0
+bollinger,daily hybrid,w3,sac,456,11.29,0.779,-11.53,352.0
+bollinger,daily hybrid,w3,sac,789,29.4,1.64,-16.65,301.0
+bollinger,daily hybrid,w3,sac,1234,7.92,0.497,-19.2,297.0
+bollinger,baseline restricted to selected dates,w1,a2c,42,31.89,1.221,-20.46,100.0
+bollinger,baseline restricted to selected dates,w1,a2c,123,29.62,1.007,-24.54,104.0
+bollinger,baseline restricted to selected dates,w1,a2c,456,28.89,1.026,-23.69,77.0
+bollinger,baseline restricted to selected dates,w1,a2c,789,31.87,1.082,-24.42,97.0
+bollinger,baseline restricted to selected dates,w1,a2c,1234,36.45,1.378,-20.06,189.0
+bollinger,baseline restricted to selected dates,w1,ppo,42,26.25,1.633,-9.79,1022.0
+bollinger,baseline restricted to selected dates,w1,ppo,123,27.47,1.529,-9.77,876.0
+bollinger,baseline restricted to selected dates,w1,ppo,456,23.38,1.49,-11.97,698.0
+bollinger,baseline restricted to selected dates,w1,ppo,789,21.26,1.62,-9.07,1131.0
+bollinger,baseline restricted to selected dates,w1,ppo,1234,23.48,1.548,-11.43,1203.0
+bollinger,baseline restricted to selected dates,w1,sac,42,25.3,0.983,-23.06,311.0
+bollinger,baseline restricted to selected dates,w1,sac,123,36.53,1.398,-18.53,280.0
+bollinger,baseline restricted to selected dates,w1,sac,456,30.89,1.522,-13.52,252.0
+bollinger,baseline restricted to selected dates,w1,sac,789,28.34,1.097,-21.74,282.0
+bollinger,baseline restricted to selected dates,w1,sac,1234,22.39,0.822,-26.81,216.0
+bollinger,baseline restricted to selected dates,w4,a2c,42,-6.49,-0.229,-17.41,56.0
+bollinger,baseline restricted to selected dates,w4,a2c,123,-21.05,-0.764,-29.38,74.0
+bollinger,baseline restricted to selected dates,w4,a2c,456,-7.92,-0.301,-19.37,67.0
+bollinger,baseline restricted to selected dates,w4,a2c,789,-8.25,-0.324,-21.27,61.0
+bollinger,baseline restricted to selected dates,w4,a2c,1234,-5.64,-0.205,-16.18,70.0
+bollinger,baseline restricted to selected dates,w4,ppo,42,-0.83,0.047,-16.09,785.0
+bollinger,baseline restricted to selected dates,w4,ppo,123,-1.21,0.019,-15.56,551.0
+bollinger,baseline restricted to selected dates,w4,ppo,456,-10.66,-0.385,-21.06,1008.0
+bollinger,baseline restricted to selected dates,w4,ppo,789,-3.23,-0.042,-19.9,879.0
+bollinger,baseline restricted to selected dates,w4,ppo,1234,3.8,0.308,-16.87,1444.0
+bollinger,baseline restricted to selected dates,w4,sac,42,-6.31,-0.218,-17.69,259.0
+bollinger,baseline restricted to selected dates,w4,sac,123,-7.84,-0.35,-20.14,506.0
+bollinger,baseline restricted to selected dates,w4,sac,456,-3.11,-0.079,-16.25,241.0
+bollinger,baseline restricted to selected dates,w4,sac,789,-8.86,-0.316,-20.0,355.0
+bollinger,baseline restricted to selected dates,w4,sac,1234,-10.43,-0.433,-20.52,249.0
+bollinger,baseline restricted to selected dates,w3,a2c,42,18.04,1.104,-16.01,49.0
+bollinger,baseline restricted to selected dates,w3,a2c,123,14.77,0.905,-16.91,42.0
+bollinger,baseline restricted to selected dates,w3,a2c,456,10.27,0.634,-19.13,50.0
+bollinger,baseline restricted to selected dates,w3,a2c,789,11.04,0.695,-15.53,52.0
+bollinger,baseline restricted to selected dates,w3,a2c,1234,1.71,0.185,-15.42,69.0
+bollinger,baseline restricted to selected dates,w3,ppo,42,9.32,0.617,-17.35,371.0
+bollinger,baseline restricted to selected dates,w3,ppo,123,17.13,0.994,-16.12,399.0
+bollinger,baseline restricted to selected dates,w3,ppo,456,24.37,1.193,-22.51,544.0
+bollinger,baseline restricted to selected dates,w3,ppo,789,15.8,0.889,-14.58,646.0
+bollinger,baseline restricted to selected dates,w3,ppo,1234,3.27,0.286,-14.06,569.0
+bollinger,baseline restricted to selected dates,w3,sac,42,10.48,0.666,-18.98,281.0
+bollinger,baseline restricted to selected dates,w3,sac,123,3.16,0.289,-10.34,158.0
+bollinger,baseline restricted to selected dates,w3,sac,456,7.32,0.507,-15.04,201.0
+bollinger,baseline restricted to selected dates,w3,sac,789,14.56,0.861,-20.09,135.0
+bollinger,baseline restricted to selected dates,w3,sac,1234,13.83,0.852,-17.7,217.0
+bollinger,baseline restricted to random dates,w1,a2c,42,33.67,1.256,-19.64,101.0
+bollinger,baseline restricted to random dates,w1,a2c,123,37.13,1.213,-19.8,110.0
+bollinger,baseline restricted to random dates,w1,a2c,456,30.04,1.058,-23.06,77.0
+bollinger,baseline restricted to random dates,w1,a2c,789,38.23,1.285,-19.92,100.0
+bollinger,baseline restricted to random dates,w1,a2c,1234,45.48,1.712,-14.62,199.0
+bollinger,baseline restricted to random dates,w1,ppo,42,32.02,1.78,-9.82,1119.0
+bollinger,baseline restricted to random dates,w1,ppo,123,31.42,1.639,-10.34,871.0
+bollinger,baseline restricted to random dates,w1,ppo,456,26.46,1.618,-12.01,727.0
+bollinger,baseline restricted to random dates,w1,ppo,789,23.55,1.738,-8.91,1164.0
+bollinger,baseline restricted to random dates,w1,ppo,1234,27.04,1.731,-11.44,1224.0
+bollinger,baseline restricted to random dates,w1,sac,42,31.52,1.069,-23.32,380.0
+bollinger,baseline restricted to random dates,w1,sac,123,43.17,1.595,-15.04,384.0
+bollinger,baseline restricted to random dates,w1,sac,456,38.69,1.705,-12.65,285.0
+bollinger,baseline restricted to random dates,w1,sac,789,34.32,1.314,-17.67,308.0
+bollinger,baseline restricted to random dates,w1,sac,1234,33.29,1.143,-20.12,235.0
+bollinger,baseline restricted to random dates,w4,a2c,42,-6.11,-0.208,-16.95,56.0
+bollinger,baseline restricted to random dates,w4,a2c,123,-18.85,-0.668,-28.04,76.0
+bollinger,baseline restricted to random dates,w4,a2c,456,-7.45,-0.277,-18.89,66.0
+bollinger,baseline restricted to random dates,w4,a2c,789,-8.06,-0.314,-21.09,61.0
+bollinger,baseline restricted to random dates,w4,a2c,1234,-5.03,-0.171,-15.71,70.0
+bollinger,baseline restricted to random dates,w4,ppo,42,-0.55,0.06,-15.99,795.0
+bollinger,baseline restricted to random dates,w4,ppo,123,-0.38,0.064,-15.47,562.0
+bollinger,baseline restricted to random dates,w4,ppo,456,-8.8,-0.309,-19.54,978.0
+bollinger,baseline restricted to random dates,w4,ppo,789,-1.01,0.055,-18.46,932.0
+bollinger,baseline restricted to random dates,w4,ppo,1234,5.1,0.39,-16.75,1451.0
+bollinger,baseline restricted to random dates,w4,sac,42,-5.96,-0.196,-17.09,239.0
+bollinger,baseline restricted to random dates,w4,sac,123,-8.13,-0.354,-19.52,523.0
+bollinger,baseline restricted to random dates,w4,sac,456,-3.02,-0.075,-16.21,235.0
+bollinger,baseline restricted to random dates,w4,sac,789,-9.12,-0.328,-19.62,356.0
+bollinger,baseline restricted to random dates,w4,sac,1234,-9.94,-0.408,-19.73,240.0
+bollinger,baseline restricted to random dates,w3,a2c,42,18.22,1.114,-16.0,49.0
+bollinger,baseline restricted to random dates,w3,a2c,123,15.33,0.935,-16.83,43.0
+bollinger,baseline restricted to random dates,w3,a2c,456,10.88,0.665,-19.13,50.0
+bollinger,baseline restricted to random dates,w3,a2c,789,10.85,0.689,-15.52,52.0
+bollinger,baseline restricted to random dates,w3,a2c,1234,1.25,0.159,-15.22,69.0
+bollinger,baseline restricted to random dates,w3,ppo,42,10.45,0.681,-16.63,356.0
+bollinger,baseline restricted to random dates,w3,ppo,123,16.79,0.977,-15.9,382.0
+bollinger,baseline restricted to random dates,w3,ppo,456,23.77,1.173,-22.3,524.0
+bollinger,baseline restricted to random dates,w3,ppo,789,17.23,1.026,-12.26,658.0
+bollinger,baseline restricted to random dates,w3,ppo,1234,3.01,0.27,-13.8,558.0
+bollinger,baseline restricted to random dates,w3,sac,42,10.36,0.651,-19.25,276.0
+bollinger,baseline restricted to random dates,w3,sac,123,5.04,0.418,-10.16,164.0
+bollinger,baseline restricted to random dates,w3,sac,456,6.38,0.458,-14.46,203.0
+bollinger,baseline restricted to random dates,w3,sac,789,16.09,0.935,-20.21,137.0
+bollinger,baseline restricted to random dates,w3,sac,1234,13.85,0.855,-17.62,218.0
+bollinger,scheduler hybrid,w1,a2c,42,33.49,1.283,-17.91,403.0
+bollinger,scheduler hybrid,w1,a2c,123,34.27,1.285,-19.26,98.0
+bollinger,scheduler hybrid,w1,a2c,456,34.96,1.337,-18.09,158.0
+bollinger,scheduler hybrid,w1,a2c,789,28.17,1.103,-21.49,181.0
+bollinger,scheduler hybrid,w1,a2c,1234,37.43,1.285,-23.5,103.0
+bollinger,scheduler hybrid,w1,ppo,42,22.92,1.639,-9.09,1111.0
+bollinger,scheduler hybrid,w1,ppo,123,24.4,1.638,-9.74,1767.0
+bollinger,scheduler hybrid,w1,ppo,456,21.03,1.534,-9.77,1394.0
+bollinger,scheduler hybrid,w1,ppo,789,18.82,1.496,-8.4,1442.0
+bollinger,scheduler hybrid,w1,ppo,1234,18.38,1.707,-7.06,1717.0
+bollinger,scheduler hybrid,w1,sac,42,34.79,1.6,-11.81,461.0
+bollinger,scheduler hybrid,w1,sac,123,31.16,1.459,-11.16,481.0
+bollinger,scheduler hybrid,w1,sac,456,30.05,1.199,-17.78,670.0
+bollinger,scheduler hybrid,w1,sac,789,49.3,1.914,-11.7,536.0
+bollinger,scheduler hybrid,w1,sac,1234,12.92,0.764,-10.13,558.0
+bollinger,scheduler hybrid,w4,a2c,42,-12.21,-0.451,-27.15,144.0
+bollinger,scheduler hybrid,w4,a2c,123,-10.34,-0.423,-21.14,75.0
+bollinger,scheduler hybrid,w4,a2c,456,2.73,0.235,-17.26,97.0
+bollinger,scheduler hybrid,w4,a2c,789,-5.41,-0.157,-19.4,97.0
+bollinger,scheduler hybrid,w4,a2c,1234,-8.42,-0.32,-18.62,55.0
+bollinger,scheduler hybrid,w4,ppo,42,3.54,0.285,-14.32,1703.0
+bollinger,scheduler hybrid,w4,ppo,123,-9.31,-0.344,-20.55,1233.0
+bollinger,scheduler hybrid,w4,ppo,456,-3.31,-0.074,-20.27,1374.0
+bollinger,scheduler hybrid,w4,ppo,789,-10.77,-0.44,-20.27,667.0
+bollinger,scheduler hybrid,w4,ppo,1234,-13.43,-0.53,-22.41,1645.0
+bollinger,scheduler hybrid,w4,sac,42,-19.62,-0.776,-25.71,408.0
+bollinger,scheduler hybrid,w4,sac,123,-5.8,-0.174,-23.1,365.0
+bollinger,scheduler hybrid,w4,sac,456,-9.0,-0.341,-16.38,346.0
+bollinger,scheduler hybrid,w4,sac,789,8.02,0.512,-20.01,327.0
+bollinger,scheduler hybrid,w4,sac,1234,-13.92,-0.605,-21.33,447.0
+bollinger,scheduler hybrid,w3,a2c,42,19.25,1.139,-15.91,72.0
+bollinger,scheduler hybrid,w3,a2c,123,16.44,0.939,-18.4,51.0
+bollinger,scheduler hybrid,w3,a2c,456,3.91,0.318,-15.95,77.0
+bollinger,scheduler hybrid,w3,a2c,789,18.75,1.049,-18.59,110.0
+bollinger,scheduler hybrid,w3,a2c,1234,14.77,0.863,-16.68,71.0
+bollinger,scheduler hybrid,w3,ppo,42,23.09,1.367,-17.52,855.0
+bollinger,scheduler hybrid,w3,ppo,123,2.54,0.225,-19.8,1337.0
+bollinger,scheduler hybrid,w3,ppo,456,23.82,1.172,-20.7,569.0
+bollinger,scheduler hybrid,w3,ppo,789,5.84,0.432,-13.38,1369.0
+bollinger,scheduler hybrid,w3,ppo,1234,-2.9,-0.087,-14.58,1142.0
+bollinger,scheduler hybrid,w3,sac,42,16.15,0.984,-15.73,194.0
+bollinger,scheduler hybrid,w3,sac,123,30.56,1.448,-18.22,161.0
+bollinger,scheduler hybrid,w3,sac,456,9.29,0.681,-12.79,156.0
+bollinger,scheduler hybrid,w3,sac,789,2.09,0.208,-26.88,185.0
+bollinger,scheduler hybrid,w3,sac,1234,25.82,1.373,-19.08,223.0
+bollinger,scheduler binary state,w1,a2c,42,32.71,1.535,-11.98,209.0
+bollinger,scheduler binary state,w1,a2c,123,34.41,1.598,-10.94,119.0
+bollinger,scheduler binary state,w1,a2c,456,35.84,1.602,-11.34,156.0
+bollinger,scheduler binary state,w1,a2c,789,33.8,1.581,-10.23,273.0
+bollinger,scheduler binary state,w1,a2c,1234,43.04,1.736,-14.04,109.0
+bollinger,scheduler binary state,w1,ppo,42,17.4,1.497,-8.38,2245.0
+bollinger,scheduler binary state,w1,ppo,123,19.14,1.502,-8.83,1582.0
+bollinger,scheduler binary state,w1,ppo,456,16.27,1.551,-7.73,2025.0
+bollinger,scheduler binary state,w1,ppo,789,14.56,1.317,-8.95,2125.0
+bollinger,scheduler binary state,w1,ppo,1234,22.21,1.729,-8.41,1511.0
+bollinger,scheduler binary state,w1,sac,42,28.15,1.459,-9.53,557.0
+bollinger,scheduler binary state,w1,sac,123,33.72,1.524,-12.28,557.0
+bollinger,scheduler binary state,w1,sac,456,30.99,1.519,-9.68,500.0
+bollinger,scheduler binary state,w1,sac,789,28.28,1.569,-10.21,732.0
+bollinger,scheduler binary state,w1,sac,1234,36.93,1.71,-10.24,880.0
+bollinger,scheduler binary state,w4,a2c,42,-13.12,-0.558,-24.42,88.0
+bollinger,scheduler binary state,w4,a2c,123,-9.85,-0.368,-24.43,105.0
+bollinger,scheduler binary state,w4,a2c,456,-10.63,-0.433,-21.84,155.0
+bollinger,scheduler binary state,w4,a2c,789,3.37,0.268,-15.91,182.0
+bollinger,scheduler binary state,w4,a2c,1234,-7.44,-0.25,-20.5,262.0
+bollinger,scheduler binary state,w4,ppo,42,-5.98,-0.226,-18.76,1523.0
+bollinger,scheduler binary state,w4,ppo,123,-3.57,-0.059,-21.91,2115.0
+bollinger,scheduler binary state,w4,ppo,456,-10.84,-0.314,-25.72,1535.0
+bollinger,scheduler binary state,w4,ppo,789,-2.42,-0.074,-15.25,1773.0
+bollinger,scheduler binary state,w4,ppo,1234,-13.06,-0.511,-23.39,1529.0
+bollinger,scheduler binary state,w4,sac,42,-10.71,-0.566,-23.27,698.0
+bollinger,scheduler binary state,w4,sac,123,1.37,0.166,-15.35,635.0
+bollinger,scheduler binary state,w4,sac,456,-4.47,-0.121,-19.32,710.0
+bollinger,scheduler binary state,w4,sac,789,-2.51,-0.053,-14.9,693.0
+bollinger,scheduler binary state,w4,sac,1234,-6.04,-0.208,-21.4,673.0
+bollinger,scheduler binary state,w3,a2c,42,27.06,1.605,-14.01,154.0
+bollinger,scheduler binary state,w3,a2c,123,16.12,0.936,-18.27,58.0
+bollinger,scheduler binary state,w3,a2c,456,10.53,0.672,-15.14,52.0
+bollinger,scheduler binary state,w3,a2c,789,14.74,0.802,-19.78,134.0
+bollinger,scheduler binary state,w3,a2c,1234,14.14,0.787,-21.98,94.0
+bollinger,scheduler binary state,w3,ppo,42,13.23,0.844,-15.02,1663.0
+bollinger,scheduler binary state,w3,ppo,123,9.68,0.803,-9.87,2062.0
+bollinger,scheduler binary state,w3,ppo,456,12.03,0.79,-10.15,1586.0
+bollinger,scheduler binary state,w3,ppo,789,22.06,1.154,-16.02,1686.0
+bollinger,scheduler binary state,w3,ppo,1234,23.8,1.37,-15.64,1476.0
+bollinger,scheduler binary state,w3,sac,42,16.35,0.802,-23.09,425.0
+bollinger,scheduler binary state,w3,sac,123,-4.36,-0.077,-23.79,337.0
+bollinger,scheduler binary state,w3,sac,456,31.03,1.639,-13.51,379.0
+bollinger,scheduler binary state,w3,sac,789,-4.63,-0.108,-22.39,328.0
+bollinger,scheduler binary state,w3,sac,1234,33.56,1.602,-18.08,316.0
+all,daily benchmark,w1,a2c,42,37.4,1.282,-22.39,199.0
+all,daily benchmark,w1,a2c,123,22.22,0.788,-27.17,101.0
+all,daily benchmark,w1,a2c,456,30.7,1.055,-23.03,123.0
+all,daily benchmark,w1,a2c,789,23.87,0.867,-24.83,131.0
+all,daily benchmark,w1,a2c,1234,16.97,0.659,-33.77,168.0
+all,daily benchmark,w1,ppo,42,25.37,1.276,-13.73,3263.0
+all,daily benchmark,w1,ppo,123,39.31,1.924,-7.94,1865.0
+all,daily benchmark,w1,ppo,456,27.75,1.661,-9.66,1879.0
+all,daily benchmark,w1,ppo,789,34.39,1.781,-9.08,1930.0
+all,daily benchmark,w1,ppo,1234,39.23,1.81,-9.28,2637.0
+all,daily benchmark,w1,sac,42,18.33,0.74,-24.76,890.0
+all,daily benchmark,w1,sac,123,12.7,0.543,-28.67,1019.0
+all,daily benchmark,w1,sac,456,21.38,0.733,-30.9,794.0
+all,daily benchmark,w1,sac,789,26.63,0.959,-23.96,682.0
+all,daily benchmark,w1,sac,1234,13.32,0.603,-27.26,586.0
+all,daily benchmark,w4,a2c,42,-5.05,-0.169,-20.97,100.0
+all,daily benchmark,w4,a2c,123,-14.51,-0.589,-21.52,67.0
+all,daily benchmark,w4,a2c,456,-9.76,-0.359,-19.93,181.0
+all,daily benchmark,w4,a2c,789,-3.9,-0.115,-14.6,352.0
+all,daily benchmark,w4,a2c,1234,-7.2,-0.296,-17.39,88.0
+all,daily benchmark,w4,ppo,42,1.35,0.167,-15.11,1485.0
+all,daily benchmark,w4,ppo,123,-15.7,-0.58,-25.61,1716.0
+all,daily benchmark,w4,ppo,456,-3.81,-0.056,-20.46,1799.0
+all,daily benchmark,w4,ppo,789,-11.09,-0.385,-21.66,1804.0
+all,daily benchmark,w4,ppo,1234,-15.72,-0.67,-23.08,1520.0
+all,daily benchmark,w4,sac,42,-8.22,-0.246,-22.91,710.0
+all,daily benchmark,w4,sac,123,-7.93,-0.333,-17.08,818.0
+all,daily benchmark,w4,sac,456,-17.11,-0.407,-35.58,522.0
+all,daily benchmark,w4,sac,789,-3.39,-0.076,-21.12,491.0
+all,daily benchmark,w4,sac,1234,-10.26,-0.416,-25.74,732.0
+all,daily benchmark,w3,a2c,42,5.26,0.393,-13.9,67.0
+all,daily benchmark,w3,a2c,123,25.19,1.436,-15.98,82.0
+all,daily benchmark,w3,a2c,456,11.71,0.68,-17.86,55.0
+all,daily benchmark,w3,a2c,789,8.37,0.583,-13.92,62.0
+all,daily benchmark,w3,a2c,1234,11.56,0.691,-16.32,68.0
+all,daily benchmark,w3,ppo,42,21.26,1.157,-13.02,1701.0
+all,daily benchmark,w3,ppo,123,23.86,1.145,-20.7,1111.0
+all,daily benchmark,w3,ppo,456,43.96,1.573,-26.39,685.0
+all,daily benchmark,w3,ppo,789,16.22,1.003,-13.95,1125.0
+all,daily benchmark,w3,ppo,1234,0.65,0.117,-14.29,1194.0
+all,daily benchmark,w3,sac,42,9.01,0.524,-21.58,315.0
+all,daily benchmark,w3,sac,123,27.48,1.489,-14.35,694.0
+all,daily benchmark,w3,sac,456,3.77,0.288,-21.93,611.0
+all,daily benchmark,w3,sac,789,25.59,1.314,-20.34,281.0
+all,daily benchmark,w3,sac,1234,16.5,1.006,-14.14,478.0
+moving_average,daily benchmark restricted to selected dates,w1,a2c,42,46.22,1.776,-14.5,164.0
+moving_average,daily benchmark restricted to selected dates,w1,a2c,123,31.46,1.073,-21.51,110.0
+moving_average,daily benchmark restricted to selected dates,w1,a2c,456,38.9,1.35,-17.99,120.0
+moving_average,daily benchmark restricted to selected dates,w1,a2c,789,32.72,1.192,-19.37,118.0
+moving_average,daily benchmark restricted to selected dates,w1,a2c,1234,35.22,1.156,-24.24,154.0
+moving_average,daily benchmark restricted to selected dates,w1,ppo,42,13.94,1.383,-7.71,1631.0
+moving_average,daily benchmark restricted to selected dates,w1,ppo,123,25.21,1.915,-7.14,1094.0
+moving_average,daily benchmark restricted to selected dates,w1,ppo,456,20.03,1.616,-9.47,1135.0
+moving_average,daily benchmark restricted to selected dates,w1,ppo,789,22.39,1.601,-9.92,1277.0
+moving_average,daily benchmark restricted to selected dates,w1,ppo,1234,24.91,1.907,-7.75,1669.0
+moving_average,daily benchmark restricted to selected dates,w1,sac,42,31.25,1.194,-17.51,564.0
+moving_average,daily benchmark restricted to selected dates,w1,sac,123,20.8,0.837,-19.72,622.0
+moving_average,daily benchmark restricted to selected dates,w1,sac,456,35.48,1.19,-21.91,650.0
+moving_average,daily benchmark restricted to selected dates,w1,sac,789,39.79,1.457,-17.28,523.0
+moving_average,daily benchmark restricted to selected dates,w1,sac,1234,32.07,1.168,-22.92,455.0
+moving_average,daily benchmark restricted to selected dates,w4,a2c,42,-4.63,-0.146,-20.59,91.0
+moving_average,daily benchmark restricted to selected dates,w4,a2c,123,-13.89,-0.559,-21.06,66.0
+moving_average,daily benchmark restricted to selected dates,w4,a2c,456,-9.23,-0.336,-19.41,140.0
+moving_average,daily benchmark restricted to selected dates,w4,a2c,789,-3.92,-0.116,-14.97,264.0
+moving_average,daily benchmark restricted to selected dates,w4,a2c,1234,-6.81,-0.273,-17.01,94.0
+moving_average,daily benchmark restricted to selected dates,w4,ppo,42,2.43,0.222,-15.62,1117.0
+moving_average,daily benchmark restricted to selected dates,w4,ppo,123,-7.87,-0.311,-19.79,1310.0
+moving_average,daily benchmark restricted to selected dates,w4,ppo,456,-3.04,-0.045,-19.09,1402.0
+moving_average,daily benchmark restricted to selected dates,w4,ppo,789,-4.84,-0.164,-18.31,1245.0
+moving_average,daily benchmark restricted to selected dates,w4,ppo,1234,-9.27,-0.399,-18.47,1071.0
+moving_average,daily benchmark restricted to selected dates,w4,sac,42,-11.86,-0.41,-24.09,421.0
+moving_average,daily benchmark restricted to selected dates,w4,sac,123,-10.27,-0.486,-19.94,591.0
+moving_average,daily benchmark restricted to selected dates,w4,sac,456,-15.8,-0.414,-32.96,402.0
+moving_average,daily benchmark restricted to selected dates,w4,sac,789,-1.42,0.016,-17.06,358.0
+moving_average,daily benchmark restricted to selected dates,w4,sac,1234,-10.36,-0.411,-23.83,514.0
+moving_average,daily benchmark restricted to selected dates,w3,a2c,42,3.97,0.318,-13.9,63.0
+moving_average,daily benchmark restricted to selected dates,w3,a2c,123,24.71,1.42,-15.88,72.0
+moving_average,daily benchmark restricted to selected dates,w3,a2c,456,11.06,0.649,-17.86,55.0
+moving_average,daily benchmark restricted to selected dates,w3,a2c,789,7.56,0.537,-13.9,59.0
+moving_average,daily benchmark restricted to selected dates,w3,a2c,1234,9.8,0.604,-16.32,55.0
+moving_average,daily benchmark restricted to selected dates,w3,ppo,42,11.37,1.065,-8.95,1206.0
+moving_average,daily benchmark restricted to selected dates,w3,ppo,123,24.48,1.312,-14.4,814.0
+moving_average,daily benchmark restricted to selected dates,w3,ppo,456,42.74,1.615,-22.9,599.0
+moving_average,daily benchmark restricted to selected dates,w3,ppo,789,17.38,1.242,-10.51,844.0
+moving_average,daily benchmark restricted to selected dates,w3,ppo,1234,6.59,0.628,-8.22,1018.0
+moving_average,daily benchmark restricted to selected dates,w3,sac,42,9.43,0.551,-21.41,286.0
+moving_average,daily benchmark restricted to selected dates,w3,sac,123,20.57,1.142,-15.67,466.0
+moving_average,daily benchmark restricted to selected dates,w3,sac,456,5.4,0.37,-21.68,426.0
+moving_average,daily benchmark restricted to selected dates,w3,sac,789,21.6,1.162,-20.73,247.0
+moving_average,daily benchmark restricted to selected dates,w3,sac,1234,13.91,0.834,-18.46,393.0
+moving_average,daily benchmark restricted to random dates,w1,a2c,42,45.79,2.023,-9.2,164.0
+moving_average,daily benchmark restricted to random dates,w1,a2c,123,43.39,1.522,-11.26,121.0
+moving_average,daily benchmark restricted to random dates,w1,a2c,456,41.66,1.482,-15.6,115.0
+moving_average,daily benchmark restricted to random dates,w1,a2c,789,36.9,1.562,-11.58,118.0
+moving_average,daily benchmark restricted to random dates,w1,a2c,1234,33.79,1.178,-21.53,152.0
+moving_average,daily benchmark restricted to random dates,w1,ppo,42,14.22,1.419,-7.73,1579.0
+moving_average,daily benchmark restricted to random dates,w1,ppo,123,25.11,2.042,-7.15,1049.0
+moving_average,daily benchmark restricted to random dates,w1,ppo,456,19.69,1.618,-9.06,1158.0
+moving_average,daily benchmark restricted to random dates,w1,ppo,789,23.58,1.662,-9.59,1160.0
+moving_average,daily benchmark restricted to random dates,w1,ppo,1234,24.67,1.783,-8.35,1675.0
+moving_average,daily benchmark restricted to random dates,w1,sac,42,34.5,1.366,-11.64,580.0
+moving_average,daily benchmark restricted to random dates,w1,sac,123,33.14,1.39,-11.07,663.0
+moving_average,daily benchmark restricted to random dates,w1,sac,456,39.46,1.308,-18.89,650.0
+moving_average,daily benchmark restricted to random dates,w1,sac,789,42.1,1.786,-11.11,505.0
+moving_average,daily benchmark restricted to random dates,w1,sac,1234,30.39,1.151,-21.21,495.0
+moving_average,daily benchmark restricted to random dates,w4,a2c,42,-5.14,-0.174,-20.98,88.0
+moving_average,daily benchmark restricted to random dates,w4,a2c,123,-12.87,-0.511,-20.86,67.0
+moving_average,daily benchmark restricted to random dates,w4,a2c,456,-8.76,-0.313,-19.02,129.0
+moving_average,daily benchmark restricted to random dates,w4,a2c,789,-1.76,0.0,-15.14,246.0
+moving_average,daily benchmark restricted to random dates,w4,a2c,1234,-6.11,-0.235,-16.75,107.0
+moving_average,daily benchmark restricted to random dates,w4,ppo,42,3.38,0.274,-15.08,1169.0
+moving_average,daily benchmark restricted to random dates,w4,ppo,123,-7.21,-0.275,-19.92,1323.0
+moving_average,daily benchmark restricted to random dates,w4,ppo,456,-4.9,-0.119,-21.44,1301.0
+moving_average,daily benchmark restricted to random dates,w4,ppo,789,-4.38,-0.139,-18.5,1215.0
+moving_average,daily benchmark restricted to random dates,w4,ppo,1234,-8.65,-0.372,-18.03,1067.0
+moving_average,daily benchmark restricted to random dates,w4,sac,42,-12.57,-0.443,-24.35,421.0
+moving_average,daily benchmark restricted to random dates,w4,sac,123,-6.34,-0.27,-17.72,546.0
+moving_average,daily benchmark restricted to random dates,w4,sac,456,-16.69,-0.455,-32.44,365.0
+moving_average,daily benchmark restricted to random dates,w4,sac,789,0.8,0.135,-16.93,365.0
+moving_average,daily benchmark restricted to random dates,w4,sac,1234,-9.74,-0.395,-23.25,514.0
+moving_average,daily benchmark restricted to random dates,w3,a2c,42,4.32,0.339,-13.89,60.0
+moving_average,daily benchmark restricted to random dates,w3,a2c,123,20.86,1.235,-16.16,82.0
+moving_average,daily benchmark restricted to random dates,w3,a2c,456,11.34,0.661,-17.88,52.0
+moving_average,daily benchmark restricted to random dates,w3,a2c,789,4.85,0.373,-13.95,58.0
+moving_average,daily benchmark restricted to random dates,w3,a2c,1234,10.83,0.653,-16.32,54.0
+moving_average,daily benchmark restricted to random dates,w3,ppo,42,13.18,1.122,-9.01,1234.0
+moving_average,daily benchmark restricted to random dates,w3,ppo,123,22.01,1.248,-13.33,811.0
+moving_average,daily benchmark restricted to random dates,w3,ppo,456,42.59,1.62,-22.97,642.0
+moving_average,daily benchmark restricted to random dates,w3,ppo,789,18.15,1.318,-10.05,844.0
+moving_average,daily benchmark restricted to random dates,w3,ppo,1234,6.39,0.6,-8.76,1008.0
+moving_average,daily benchmark restricted to random dates,w3,sac,42,8.22,0.49,-21.57,217.0
+moving_average,daily benchmark restricted to random dates,w3,sac,123,16.91,1.025,-14.49,402.0
+moving_average,daily benchmark restricted to random dates,w3,sac,456,9.9,0.576,-20.81,419.0
+moving_average,daily benchmark restricted to random dates,w3,sac,789,17.74,1.031,-19.01,257.0
+moving_average,daily benchmark restricted to random dates,w3,sac,1234,16.84,1.012,-16.06,350.0
+bollinger,daily benchmark restricted to selected dates,w1,a2c,42,40.6,1.763,-13.47,185.0
+bollinger,daily benchmark restricted to selected dates,w1,a2c,123,30.7,1.092,-20.77,108.0
+bollinger,daily benchmark restricted to selected dates,w1,a2c,456,37.78,1.37,-17.72,113.0
+bollinger,daily benchmark restricted to selected dates,w1,a2c,789,30.96,1.218,-17.85,114.0
+bollinger,daily benchmark restricted to selected dates,w1,a2c,1234,30.76,1.134,-22.21,161.0
+bollinger,daily benchmark restricted to selected dates,w1,ppo,42,14.91,1.185,-11.03,2142.0
+bollinger,daily benchmark restricted to selected dates,w1,ppo,123,27.96,2.085,-6.59,1261.0
+bollinger,daily benchmark restricted to selected dates,w1,ppo,456,21.84,1.653,-9.07,1286.0
+bollinger,daily benchmark restricted to selected dates,w1,ppo,789,23.29,1.53,-9.74,1360.0
+bollinger,daily benchmark restricted to selected dates,w1,ppo,1234,22.93,1.711,-8.43,1817.0
+bollinger,daily benchmark restricted to selected dates,w1,sac,42,27.81,1.124,-17.14,629.0
+bollinger,daily benchmark restricted to selected dates,w1,sac,123,22.33,0.981,-16.95,787.0
+bollinger,daily benchmark restricted to selected dates,w1,sac,456,35.04,1.146,-21.0,709.0
+bollinger,daily benchmark restricted to selected dates,w1,sac,789,36.7,1.444,-16.71,581.0
+bollinger,daily benchmark restricted to selected dates,w1,sac,1234,31.63,1.211,-21.45,507.0
+bollinger,daily benchmark restricted to selected dates,w4,a2c,42,-5.1,-0.172,-20.97,94.0
+bollinger,daily benchmark restricted to selected dates,w4,a2c,123,-14.51,-0.589,-21.52,67.0
+bollinger,daily benchmark restricted to selected dates,w4,a2c,456,-9.81,-0.361,-19.99,168.0
+bollinger,daily benchmark restricted to selected dates,w4,a2c,789,-4.07,-0.124,-14.67,294.0
+bollinger,daily benchmark restricted to selected dates,w4,a2c,1234,-7.2,-0.296,-17.39,88.0
+bollinger,daily benchmark restricted to selected dates,w4,ppo,42,0.77,0.136,-15.34,1174.0
+bollinger,daily benchmark restricted to selected dates,w4,ppo,123,-12.61,-0.482,-23.28,1438.0
+bollinger,daily benchmark restricted to selected dates,w4,ppo,456,-2.95,-0.022,-21.45,1481.0
+bollinger,daily benchmark restricted to selected dates,w4,ppo,789,-9.78,-0.349,-18.87,1310.0
+bollinger,daily benchmark restricted to selected dates,w4,ppo,1234,-14.25,-0.613,-22.22,1207.0
+bollinger,daily benchmark restricted to selected dates,w4,sac,42,-10.18,-0.338,-23.32,502.0
+bollinger,daily benchmark restricted to selected dates,w4,sac,123,-8.87,-0.415,-18.64,615.0
+bollinger,daily benchmark restricted to selected dates,w4,sac,456,-17.94,-0.472,-34.75,418.0
+bollinger,daily benchmark restricted to selected dates,w4,sac,789,-3.71,-0.098,-21.44,409.0
+bollinger,daily benchmark restricted to selected dates,w4,sac,1234,-10.8,-0.439,-25.13,618.0
+bollinger,daily benchmark restricted to selected dates,w3,a2c,42,4.22,0.333,-13.9,64.0
+bollinger,daily benchmark restricted to selected dates,w3,a2c,123,24.33,1.392,-15.96,80.0
+bollinger,daily benchmark restricted to selected dates,w3,a2c,456,10.75,0.633,-17.86,54.0
+bollinger,daily benchmark restricted to selected dates,w3,a2c,789,7.57,0.536,-13.88,62.0
+bollinger,daily benchmark restricted to selected dates,w3,a2c,1234,10.41,0.633,-16.31,65.0
+bollinger,daily benchmark restricted to selected dates,w3,ppo,42,15.54,1.052,-10.34,1384.0
+bollinger,daily benchmark restricted to selected dates,w3,ppo,123,21.89,1.062,-20.78,904.0
+bollinger,daily benchmark restricted to selected dates,w3,ppo,456,42.2,1.527,-26.41,616.0
+bollinger,daily benchmark restricted to selected dates,w3,ppo,789,15.55,0.973,-14.27,1039.0
+bollinger,daily benchmark restricted to selected dates,w3,ppo,1234,1.97,0.206,-14.08,1127.0
+bollinger,daily benchmark restricted to selected dates,w3,sac,42,8.84,0.517,-21.1,258.0
+bollinger,daily benchmark restricted to selected dates,w3,sac,123,23.07,1.299,-14.65,547.0
+bollinger,daily benchmark restricted to selected dates,w3,sac,456,5.97,0.395,-21.42,459.0
+bollinger,daily benchmark restricted to selected dates,w3,sac,789,20.69,1.116,-19.93,240.0
+bollinger,daily benchmark restricted to selected dates,w3,sac,1234,14.79,0.955,-13.51,412.0
+bollinger,daily benchmark restricted to random dates,w1,a2c,42,47.76,1.843,-13.49,178.0
+bollinger,daily benchmark restricted to random dates,w1,a2c,123,38.25,1.293,-16.82,115.0
+bollinger,daily benchmark restricted to random dates,w1,a2c,456,40.48,1.445,-16.5,114.0
+bollinger,daily benchmark restricted to random dates,w1,a2c,789,36.37,1.423,-14.39,119.0
+bollinger,daily benchmark restricted to random dates,w1,a2c,1234,39.16,1.38,-16.52,178.0
+bollinger,daily benchmark restricted to random dates,w1,ppo,42,18.41,1.345,-10.74,2203.0
+bollinger,daily benchmark restricted to random dates,w1,ppo,123,31.54,2.168,-6.87,1338.0
+bollinger,daily benchmark restricted to random dates,w1,ppo,456,24.01,1.773,-9.19,1356.0
+bollinger,daily benchmark restricted to random dates,w1,ppo,789,26.89,1.722,-9.44,1422.0
+bollinger,daily benchmark restricted to random dates,w1,ppo,1234,31.34,2.039,-8.54,1871.0
+bollinger,daily benchmark restricted to random dates,w1,sac,42,31.64,1.229,-15.72,703.0
+bollinger,daily benchmark restricted to random dates,w1,sac,123,26.82,1.079,-13.94,802.0
+bollinger,daily benchmark restricted to random dates,w1,sac,456,39.95,1.278,-19.7,735.0
+bollinger,daily benchmark restricted to random dates,w1,sac,789,43.45,1.68,-13.9,574.0
+bollinger,daily benchmark restricted to random dates,w1,sac,1234,39.9,1.539,-15.2,532.0
+bollinger,daily benchmark restricted to random dates,w4,a2c,42,-5.02,-0.168,-20.69,89.0
+bollinger,daily benchmark restricted to random dates,w4,a2c,123,-12.58,-0.495,-20.84,67.0
+bollinger,daily benchmark restricted to random dates,w4,a2c,456,-10.35,-0.386,-20.27,146.0
+bollinger,daily benchmark restricted to random dates,w4,a2c,789,-3.83,-0.111,-14.78,282.0
+bollinger,daily benchmark restricted to random dates,w4,a2c,1234,-6.67,-0.266,-16.9,103.0
+bollinger,daily benchmark restricted to random dates,w4,ppo,42,3.19,0.261,-14.71,1176.0
+bollinger,daily benchmark restricted to random dates,w4,ppo,123,-10.32,-0.38,-22.7,1475.0
+bollinger,daily benchmark restricted to random dates,w4,ppo,456,-3.39,-0.046,-21.58,1462.0
+bollinger,daily benchmark restricted to random dates,w4,ppo,789,-6.11,-0.198,-18.81,1347.0
+bollinger,daily benchmark restricted to random dates,w4,ppo,1234,-12.48,-0.525,-21.06,1229.0
+bollinger,daily benchmark restricted to random dates,w4,sac,42,-10.33,-0.331,-23.39,511.0
+bollinger,daily benchmark restricted to random dates,w4,sac,123,-6.09,-0.261,-16.1,604.0
+bollinger,daily benchmark restricted to random dates,w4,sac,456,-16.78,-0.444,-33.8,442.0
+bollinger,daily benchmark restricted to random dates,w4,sac,789,0.2,0.103,-17.26,383.0
+bollinger,daily benchmark restricted to random dates,w4,sac,1234,-9.84,-0.38,-24.31,573.0
+bollinger,daily benchmark restricted to random dates,w3,a2c,42,4.45,0.346,-13.9,67.0
+bollinger,daily benchmark restricted to random dates,w3,a2c,123,23.89,1.38,-16.03,87.0
+bollinger,daily benchmark restricted to random dates,w3,a2c,456,11.34,0.661,-17.88,52.0
+bollinger,daily benchmark restricted to random dates,w3,a2c,789,7.81,0.551,-13.93,62.0
+bollinger,daily benchmark restricted to random dates,w3,a2c,1234,10.12,0.62,-16.3,68.0
+bollinger,daily benchmark restricted to random dates,w3,ppo,42,16.52,1.105,-10.58,1297.0
+bollinger,daily benchmark restricted to random dates,w3,ppo,123,23.99,1.151,-19.82,918.0
+bollinger,daily benchmark restricted to random dates,w3,ppo,456,41.75,1.505,-26.56,581.0
+bollinger,daily benchmark restricted to random dates,w3,ppo,789,15.41,0.985,-13.65,1011.0
+bollinger,daily benchmark restricted to random dates,w3,ppo,1234,3.95,0.338,-13.66,1196.0
+bollinger,daily benchmark restricted to random dates,w3,sac,42,8.99,0.523,-21.34,246.0
+bollinger,daily benchmark restricted to random dates,w3,sac,123,24.76,1.361,-14.45,553.0
+bollinger,daily benchmark restricted to random dates,w3,sac,456,6.82,0.433,-21.46,489.0
+bollinger,daily benchmark restricted to random dates,w3,sac,789,22.19,1.135,-21.26,234.0
+bollinger,daily benchmark restricted to random dates,w3,sac,1234,14.88,0.911,-16.49,456.0

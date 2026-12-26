@@ -1,0 +1,1051 @@
+cell,family,algo,seed,metric,legacy,corrected
+baseline restricted to selected dates (D·I@crossover),moving_average,a2c,42,Return%,12.45,12.45
+baseline restricted to selected dates (D·I@crossover),moving_average,a2c,42,Sharpe,0.785,0.785
+baseline restricted to selected dates (D·I@crossover),moving_average,a2c,42,MaxDD%,-16.47,-16.47
+baseline restricted to selected dates (D·I@crossover),moving_average,a2c,42,Trades,37.0,49.0
+baseline restricted to selected dates (D·I@crossover),moving_average,a2c,42,Invested fraction (pp),97.88962126696683,97.6899242456399
+baseline restricted to selected dates (D·I@crossover),moving_average,a2c,123,Return%,13.22,13.22
+baseline restricted to selected dates (D·I@crossover),moving_average,a2c,123,Sharpe,0.852,0.852
+baseline restricted to selected dates (D·I@crossover),moving_average,a2c,123,MaxDD%,-14.98,-14.98
+baseline restricted to selected dates (D·I@crossover),moving_average,a2c,123,Trades,27.0,47.0
+baseline restricted to selected dates (D·I@crossover),moving_average,a2c,123,Invested fraction (pp),98.61860755147633,98.57392701196031
+baseline restricted to selected dates (D·I@crossover),moving_average,a2c,456,Return%,9.16,9.16
+baseline restricted to selected dates (D·I@crossover),moving_average,a2c,456,Sharpe,0.597,0.597
+baseline restricted to selected dates (D·I@crossover),moving_average,a2c,456,MaxDD%,-17.1,-17.1
+baseline restricted to selected dates (D·I@crossover),moving_average,a2c,456,Trades,37.0,61.0
+baseline restricted to selected dates (D·I@crossover),moving_average,a2c,456,Invested fraction (pp),98.62892278337395,98.58856797659527
+baseline restricted to selected dates (D·I@crossover),moving_average,a2c,789,Return%,3.07,3.07
+baseline restricted to selected dates (D·I@crossover),moving_average,a2c,789,Sharpe,0.262,0.262
+baseline restricted to selected dates (D·I@crossover),moving_average,a2c,789,MaxDD%,-16.62,-16.62
+baseline restricted to selected dates (D·I@crossover),moving_average,a2c,789,Trades,40.0,55.0
+baseline restricted to selected dates (D·I@crossover),moving_average,a2c,789,Invested fraction (pp),98.03022765204373,97.85596195847111
+baseline restricted to selected dates (D·I@crossover),moving_average,a2c,1234,Return%,2.11,2.11
+baseline restricted to selected dates (D·I@crossover),moving_average,a2c,1234,Sharpe,0.21,0.21
+baseline restricted to selected dates (D·I@crossover),moving_average,a2c,1234,MaxDD%,-11.95,-11.95
+baseline restricted to selected dates (D·I@crossover),moving_average,a2c,1234,Trades,45.0,57.0
+baseline restricted to selected dates (D·I@crossover),moving_average,a2c,1234,Invested fraction (pp),97.07061874132118,96.84013251791268
+baseline restricted to selected dates (D·I@crossover),moving_average,ppo,42,Return%,23.93,23.93
+baseline restricted to selected dates (D·I@crossover),moving_average,ppo,42,Sharpe,1.688,1.688
+baseline restricted to selected dates (D·I@crossover),moving_average,ppo,42,MaxDD%,-9.83,-9.82
+baseline restricted to selected dates (D·I@crossover),moving_average,ppo,42,Trades,541.0,554.0
+baseline restricted to selected dates (D·I@crossover),moving_average,ppo,42,Invested fraction (pp),82.10583277973937,81.71716464439268
+baseline restricted to selected dates (D·I@crossover),moving_average,ppo,123,Return%,29.52,29.52
+baseline restricted to selected dates (D·I@crossover),moving_average,ppo,123,Sharpe,1.884,1.884
+baseline restricted to selected dates (D·I@crossover),moving_average,ppo,123,MaxDD%,-9.86,-9.86
+baseline restricted to selected dates (D·I@crossover),moving_average,ppo,123,Trades,510.0,525.0
+baseline restricted to selected dates (D·I@crossover),moving_average,ppo,123,Invested fraction (pp),81.82703900268903,81.4433477436341
+baseline restricted to selected dates (D·I@crossover),moving_average,ppo,456,Return%,29.22,29.22
+baseline restricted to selected dates (D·I@crossover),moving_average,ppo,456,Sharpe,1.564,1.564
+baseline restricted to selected dates (D·I@crossover),moving_average,ppo,456,MaxDD%,-15.42,-15.42
+baseline restricted to selected dates (D·I@crossover),moving_average,ppo,456,Trades,394.0,407.0
+baseline restricted to selected dates (D·I@crossover),moving_average,ppo,456,Invested fraction (pp),85.84116846054543,85.45797597577317
+baseline restricted to selected dates (D·I@crossover),moving_average,ppo,789,Return%,19.64,19.64
+baseline restricted to selected dates (D·I@crossover),moving_average,ppo,789,Sharpe,1.546,1.546
+baseline restricted to selected dates (D·I@crossover),moving_average,ppo,789,MaxDD%,-7.88,-7.88
+baseline restricted to selected dates (D·I@crossover),moving_average,ppo,789,Trades,719.0,731.0
+baseline restricted to selected dates (D·I@crossover),moving_average,ppo,789,Invested fraction (pp),75.53760053402368,75.15555593554531
+baseline restricted to selected dates (D·I@crossover),moving_average,ppo,1234,Return%,16.65,16.65
+baseline restricted to selected dates (D·I@crossover),moving_average,ppo,1234,Sharpe,1.28,1.28
+baseline restricted to selected dates (D·I@crossover),moving_average,ppo,1234,MaxDD%,-8.95,-8.95
+baseline restricted to selected dates (D·I@crossover),moving_average,ppo,1234,Trades,671.0,688.0
+baseline restricted to selected dates (D·I@crossover),moving_average,ppo,1234,Invested fraction (pp),81.42121524710954,81.03376950885442
+baseline restricted to selected dates (D·I@crossover),moving_average,sac,42,Return%,-5.38,-5.38
+baseline restricted to selected dates (D·I@crossover),moving_average,sac,42,Sharpe,-0.202,-0.202
+baseline restricted to selected dates (D·I@crossover),moving_average,sac,42,MaxDD%,-19.42,-19.43
+baseline restricted to selected dates (D·I@crossover),moving_average,sac,42,Trades,110.0,122.0
+baseline restricted to selected dates (D·I@crossover),moving_average,sac,42,Invested fraction (pp),97.24863702338399,97.02627485343217
+baseline restricted to selected dates (D·I@crossover),moving_average,sac,123,Return%,2.19,2.19
+baseline restricted to selected dates (D·I@crossover),moving_average,sac,123,Sharpe,0.217,0.217
+baseline restricted to selected dates (D·I@crossover),moving_average,sac,123,MaxDD%,-14.55,-14.55
+baseline restricted to selected dates (D·I@crossover),moving_average,sac,123,Trades,115.0,129.0
+baseline restricted to selected dates (D·I@crossover),moving_average,sac,123,Invested fraction (pp),96.91550198837267,96.68365544925256
+baseline restricted to selected dates (D·I@crossover),moving_average,sac,456,Return%,20.59,20.59
+baseline restricted to selected dates (D·I@crossover),moving_average,sac,456,Sharpe,1.168,1.168
+baseline restricted to selected dates (D·I@crossover),moving_average,sac,456,MaxDD%,-14.9,-14.9
+baseline restricted to selected dates (D·I@crossover),moving_average,sac,456,Trades,145.0,161.0
+baseline restricted to selected dates (D·I@crossover),moving_average,sac,456,Invested fraction (pp),97.99834941670214,97.81931950931308
+baseline restricted to selected dates (D·I@crossover),moving_average,sac,789,Return%,23.41,23.41
+baseline restricted to selected dates (D·I@crossover),moving_average,sac,789,Sharpe,1.17,1.17
+baseline restricted to selected dates (D·I@crossover),moving_average,sac,789,MaxDD%,-21.1,-21.1
+baseline restricted to selected dates (D·I@crossover),moving_average,sac,789,Trades,127.0,143.0
+baseline restricted to selected dates (D·I@crossover),moving_average,sac,789,Invested fraction (pp),98.0243865826236,97.84405410097682
+baseline restricted to selected dates (D·I@crossover),moving_average,sac,1234,Return%,13.6,13.6
+baseline restricted to selected dates (D·I@crossover),moving_average,sac,1234,Sharpe,0.831,0.831
+baseline restricted to selected dates (D·I@crossover),moving_average,sac,1234,MaxDD%,-16.37,-16.37
+baseline restricted to selected dates (D·I@crossover),moving_average,sac,1234,Trades,101.0,112.0
+baseline restricted to selected dates (D·I@crossover),moving_average,sac,1234,Invested fraction (pp),97.07435522554808,96.84389816857065
+baseline restricted to selected dates (D·I@crossover),bollinger,a2c,42,Return%,18.04,18.04
+baseline restricted to selected dates (D·I@crossover),bollinger,a2c,42,Sharpe,1.104,1.104
+baseline restricted to selected dates (D·I@crossover),bollinger,a2c,42,MaxDD%,-16.01,-16.01
+baseline restricted to selected dates (D·I@crossover),bollinger,a2c,42,Trades,32.0,49.0
+baseline restricted to selected dates (D·I@crossover),bollinger,a2c,42,Invested fraction (pp),99.08149593307894,98.8222306619973
+baseline restricted to selected dates (D·I@crossover),bollinger,a2c,123,Return%,14.77,14.77
+baseline restricted to selected dates (D·I@crossover),bollinger,a2c,123,Sharpe,0.905,0.905
+baseline restricted to selected dates (D·I@crossover),bollinger,a2c,123,MaxDD%,-16.91,-16.91
+baseline restricted to selected dates (D·I@crossover),bollinger,a2c,123,Trades,22.0,42.0
+baseline restricted to selected dates (D·I@crossover),bollinger,a2c,123,Invested fraction (pp),99.19935165542356,99.00172060876625
+baseline restricted to selected dates (D·I@crossover),bollinger,a2c,456,Return%,10.27,10.27
+baseline restricted to selected dates (D·I@crossover),bollinger,a2c,456,Sharpe,0.635,0.634
+baseline restricted to selected dates (D·I@crossover),bollinger,a2c,456,MaxDD%,-19.13,-19.13
+baseline restricted to selected dates (D·I@crossover),bollinger,a2c,456,Trades,28.0,50.0
+baseline restricted to selected dates (D·I@crossover),bollinger,a2c,456,Invested fraction (pp),99.16688233322216,98.95056415908786
+baseline restricted to selected dates (D·I@crossover),bollinger,a2c,789,Return%,11.04,11.04
+baseline restricted to selected dates (D·I@crossover),bollinger,a2c,789,Sharpe,0.695,0.695
+baseline restricted to selected dates (D·I@crossover),bollinger,a2c,789,MaxDD%,-15.53,-15.53
+baseline restricted to selected dates (D·I@crossover),bollinger,a2c,789,Trades,37.0,52.0
+baseline restricted to selected dates (D·I@crossover),bollinger,a2c,789,Invested fraction (pp),98.98557923654484,98.7036251357003
+baseline restricted to selected dates (D·I@crossover),bollinger,a2c,1234,Return%,1.71,1.71
+baseline restricted to selected dates (D·I@crossover),bollinger,a2c,1234,Sharpe,0.185,0.185
+baseline restricted to selected dates (D·I@crossover),bollinger,a2c,1234,MaxDD%,-15.42,-15.42
+baseline restricted to selected dates (D·I@crossover),bollinger,a2c,1234,Trades,56.0,69.0
+baseline restricted to selected dates (D·I@crossover),bollinger,a2c,1234,Invested fraction (pp),98.65901918527204,98.33514364500381
+baseline restricted to selected dates (D·I@crossover),bollinger,ppo,42,Return%,9.32,9.32
+baseline restricted to selected dates (D·I@crossover),bollinger,ppo,42,Sharpe,0.617,0.617
+baseline restricted to selected dates (D·I@crossover),bollinger,ppo,42,MaxDD%,-17.35,-17.35
+baseline restricted to selected dates (D·I@crossover),bollinger,ppo,42,Trades,359.0,371.0
+baseline restricted to selected dates (D·I@crossover),bollinger,ppo,42,Invested fraction (pp),93.47783840937913,93.0928461431211
+baseline restricted to selected dates (D·I@crossover),bollinger,ppo,123,Return%,17.13,17.13
+baseline restricted to selected dates (D·I@crossover),bollinger,ppo,123,Sharpe,0.994,0.994
+baseline restricted to selected dates (D·I@crossover),bollinger,ppo,123,MaxDD%,-16.11,-16.12
+baseline restricted to selected dates (D·I@crossover),bollinger,ppo,123,Trades,381.0,399.0
+baseline restricted to selected dates (D·I@crossover),bollinger,ppo,123,Invested fraction (pp),95.31721124353982,94.94140575373065
+baseline restricted to selected dates (D·I@crossover),bollinger,ppo,456,Return%,24.37,24.37
+baseline restricted to selected dates (D·I@crossover),bollinger,ppo,456,Sharpe,1.193,1.193
+baseline restricted to selected dates (D·I@crossover),bollinger,ppo,456,MaxDD%,-22.51,-22.51
+baseline restricted to selected dates (D·I@crossover),bollinger,ppo,456,Trades,526.0,544.0
+baseline restricted to selected dates (D·I@crossover),bollinger,ppo,456,Invested fraction (pp),94.23992476795007,93.86014603793255
+baseline restricted to selected dates (D·I@crossover),bollinger,ppo,789,Return%,15.8,15.8
+baseline restricted to selected dates (D·I@crossover),bollinger,ppo,789,Sharpe,0.889,0.889
+baseline restricted to selected dates (D·I@crossover),bollinger,ppo,789,MaxDD%,-14.58,-14.58
+baseline restricted to selected dates (D·I@crossover),bollinger,ppo,789,Trades,634.0,646.0
+baseline restricted to selected dates (D·I@crossover),bollinger,ppo,789,Invested fraction (pp),87.90947223514006,87.51086587488905
+baseline restricted to selected dates (D·I@crossover),bollinger,ppo,1234,Return%,3.27,3.27
+baseline restricted to selected dates (D·I@crossover),bollinger,ppo,1234,Sharpe,0.286,0.286
+baseline restricted to selected dates (D·I@crossover),bollinger,ppo,1234,MaxDD%,-14.06,-14.06
+baseline restricted to selected dates (D·I@crossover),bollinger,ppo,1234,Trades,551.0,569.0
+baseline restricted to selected dates (D·I@crossover),bollinger,ppo,1234,Invested fraction (pp),92.66308776804512,92.27985630317632
+baseline restricted to selected dates (D·I@crossover),bollinger,sac,42,Return%,10.48,10.48
+baseline restricted to selected dates (D·I@crossover),bollinger,sac,42,Sharpe,0.666,0.666
+baseline restricted to selected dates (D·I@crossover),bollinger,sac,42,MaxDD%,-18.98,-18.98
+baseline restricted to selected dates (D·I@crossover),bollinger,sac,42,Trades,267.0,281.0
+baseline restricted to selected dates (D·I@crossover),bollinger,sac,42,Invested fraction (pp),98.77259257525616,98.46072765503234
+baseline restricted to selected dates (D·I@crossover),bollinger,sac,123,Return%,3.16,3.16
+baseline restricted to selected dates (D·I@crossover),bollinger,sac,123,Sharpe,0.289,0.289
+baseline restricted to selected dates (D·I@crossover),bollinger,sac,123,MaxDD%,-10.34,-10.34
+baseline restricted to selected dates (D·I@crossover),bollinger,sac,123,Trades,142.0,158.0
+baseline restricted to selected dates (D·I@crossover),bollinger,sac,123,Invested fraction (pp),98.80506058115715,98.49341652188511
+baseline restricted to selected dates (D·I@crossover),bollinger,sac,456,Return%,7.32,7.32
+baseline restricted to selected dates (D·I@crossover),bollinger,sac,456,Sharpe,0.507,0.507
+baseline restricted to selected dates (D·I@crossover),bollinger,sac,456,MaxDD%,-15.04,-15.04
+baseline restricted to selected dates (D·I@crossover),bollinger,sac,456,Trades,190.0,201.0
+baseline restricted to selected dates (D·I@crossover),bollinger,sac,456,Invested fraction (pp),98.88014708608011,98.57726059868371
+baseline restricted to selected dates (D·I@crossover),bollinger,sac,789,Return%,14.56,14.56
+baseline restricted to selected dates (D·I@crossover),bollinger,sac,789,Sharpe,0.861,0.861
+baseline restricted to selected dates (D·I@crossover),bollinger,sac,789,MaxDD%,-20.09,-20.09
+baseline restricted to selected dates (D·I@crossover),bollinger,sac,789,Trades,116.0,135.0
+baseline restricted to selected dates (D·I@crossover),bollinger,sac,789,Invested fraction (pp),99.09574340714595,98.84245862250218
+baseline restricted to selected dates (D·I@crossover),bollinger,sac,1234,Return%,13.83,13.83
+baseline restricted to selected dates (D·I@crossover),bollinger,sac,1234,Sharpe,0.852,0.852
+baseline restricted to selected dates (D·I@crossover),bollinger,sac,1234,MaxDD%,-17.7,-17.7
+baseline restricted to selected dates (D·I@crossover),bollinger,sac,1234,Trades,199.0,217.0
+baseline restricted to selected dates (D·I@crossover),bollinger,sac,1234,Invested fraction (pp),98.92881936815093,98.6328321529613
+DE (D·C@crossover),moving_average,a2c,42,Return%,12.76,12.76
+DE (D·C@crossover),moving_average,a2c,42,Sharpe,0.82,0.82
+DE (D·C@crossover),moving_average,a2c,42,MaxDD%,-14.24,-14.24
+DE (D·C@crossover),moving_average,a2c,42,Trades,28.0,42.0
+DE (D·C@crossover),moving_average,a2c,42,Invested fraction (pp),98.27586074230659,98.14549783013975
+DE (D·C@crossover),moving_average,a2c,123,Return%,13.17,13.17
+DE (D·C@crossover),moving_average,a2c,123,Sharpe,0.827,0.827
+DE (D·C@crossover),moving_average,a2c,123,MaxDD%,-15.55,-15.55
+DE (D·C@crossover),moving_average,a2c,123,Trades,24.0,44.0
+DE (D·C@crossover),moving_average,a2c,123,Invested fraction (pp),98.70146981072851,98.67761156894879
+DE (D·C@crossover),moving_average,a2c,456,Return%,4.39,4.39
+DE (D·C@crossover),moving_average,a2c,456,Sharpe,0.34,0.34
+DE (D·C@crossover),moving_average,a2c,456,MaxDD%,-17.64,-17.64
+DE (D·C@crossover),moving_average,a2c,456,Trades,41.0,64.0
+DE (D·C@crossover),moving_average,a2c,456,Invested fraction (pp),98.43248357682491,98.34474947443346
+DE (D·C@crossover),moving_average,a2c,789,Return%,3.96,3.96
+DE (D·C@crossover),moving_average,a2c,789,Sharpe,0.314,0.314
+DE (D·C@crossover),moving_average,a2c,789,MaxDD%,-15.74,-15.74
+DE (D·C@crossover),moving_average,a2c,789,Trades,41.0,55.0
+DE (D·C@crossover),moving_average,a2c,789,Invested fraction (pp),97.92160173077134,97.72762126719559
+DE (D·C@crossover),moving_average,a2c,1234,Return%,11.85,11.85
+DE (D·C@crossover),moving_average,a2c,1234,Sharpe,0.705,0.705
+DE (D·C@crossover),moving_average,a2c,1234,MaxDD%,-16.21,-16.21
+DE (D·C@crossover),moving_average,a2c,1234,Trades,62.0,75.0
+DE (D·C@crossover),moving_average,a2c,1234,Invested fraction (pp),97.13172460175501,96.90432850886286
+DE (D·C@crossover),moving_average,ppo,42,Return%,16.88,16.88
+DE (D·C@crossover),moving_average,ppo,42,Sharpe,1.33,1.33
+DE (D·C@crossover),moving_average,ppo,42,MaxDD%,-8.8,-8.8
+DE (D·C@crossover),moving_average,ppo,42,Trades,900.0,912.0
+DE (D·C@crossover),moving_average,ppo,42,Invested fraction (pp),76.53770300222352,76.15583168474032
+DE (D·C@crossover),moving_average,ppo,123,Return%,29.05,29.05
+DE (D·C@crossover),moving_average,ppo,123,Sharpe,1.716,1.716
+DE (D·C@crossover),moving_average,ppo,123,MaxDD%,-10.49,-10.49
+DE (D·C@crossover),moving_average,ppo,123,Trades,998.0,1008.0
+DE (D·C@crossover),moving_average,ppo,123,Invested fraction (pp),81.1857901878447,80.79587493416987
+DE (D·C@crossover),moving_average,ppo,456,Return%,32.64,32.64
+DE (D·C@crossover),moving_average,ppo,456,Sharpe,1.486,1.486
+DE (D·C@crossover),moving_average,ppo,456,MaxDD%,-18.8,-18.79
+DE (D·C@crossover),moving_average,ppo,456,Trades,654.0,669.0
+DE (D·C@crossover),moving_average,ppo,456,Invested fraction (pp),86.6091914651544,86.22564351537274
+DE (D·C@crossover),moving_average,ppo,789,Return%,24.43,24.43
+DE (D·C@crossover),moving_average,ppo,789,Sharpe,1.324,1.324
+DE (D·C@crossover),moving_average,ppo,789,MaxDD%,-12.93,-12.93
+DE (D·C@crossover),moving_average,ppo,789,Trades,736.0,758.0
+DE (D·C@crossover),moving_average,ppo,789,Invested fraction (pp),86.0541332331267,85.67810958267167
+DE (D·C@crossover),moving_average,ppo,1234,Return%,24.41,24.41
+DE (D·C@crossover),moving_average,ppo,1234,Sharpe,1.439,1.439
+DE (D·C@crossover),moving_average,ppo,1234,MaxDD%,-12.93,-12.93
+DE (D·C@crossover),moving_average,ppo,1234,Trades,880.0,898.0
+DE (D·C@crossover),moving_average,ppo,1234,Invested fraction (pp),85.73301356962966,85.36148285616233
+DE (D·C@crossover),moving_average,sac,42,Return%,7.23,7.23
+DE (D·C@crossover),moving_average,sac,42,Sharpe,0.461,0.461
+DE (D·C@crossover),moving_average,sac,42,MaxDD%,-18.79,-18.81
+DE (D·C@crossover),moving_average,sac,42,Trades,151.0,164.0
+DE (D·C@crossover),moving_average,sac,42,Invested fraction (pp),97.21389372668258,96.98603633633677
+DE (D·C@crossover),moving_average,sac,123,Return%,13.25,13.25
+DE (D·C@crossover),moving_average,sac,123,Sharpe,0.89,0.89
+DE (D·C@crossover),moving_average,sac,123,MaxDD%,-12.23,-12.23
+DE (D·C@crossover),moving_average,sac,123,Trades,211.0,224.0
+DE (D·C@crossover),moving_average,sac,123,Invested fraction (pp),96.11136854081101,95.85163638725463
+DE (D·C@crossover),moving_average,sac,456,Return%,13.28,13.28
+DE (D·C@crossover),moving_average,sac,456,Sharpe,0.808,0.808
+DE (D·C@crossover),moving_average,sac,456,MaxDD%,-15.03,-15.02
+DE (D·C@crossover),moving_average,sac,456,Trades,184.0,198.0
+DE (D·C@crossover),moving_average,sac,456,Invested fraction (pp),96.48505580468408,96.21937743780397
+DE (D·C@crossover),moving_average,sac,789,Return%,19.24,19.24
+DE (D·C@crossover),moving_average,sac,789,Sharpe,1.078,1.078
+DE (D·C@crossover),moving_average,sac,789,MaxDD%,-21.28,-21.28
+DE (D·C@crossover),moving_average,sac,789,Trades,119.0,136.0
+DE (D·C@crossover),moving_average,sac,789,Invested fraction (pp),97.87183826811705,97.65361236620738
+DE (D·C@crossover),moving_average,sac,1234,Return%,9.06,9.06
+DE (D·C@crossover),moving_average,sac,1234,Sharpe,0.605,0.605
+DE (D·C@crossover),moving_average,sac,1234,MaxDD%,-15.29,-15.28
+DE (D·C@crossover),moving_average,sac,1234,Trades,174.0,191.0
+DE (D·C@crossover),moving_average,sac,1234,Invested fraction (pp),98.17654836042094,98.02519049937739
+DE (D·C@crossover),bollinger,a2c,42,Return%,29.64,29.64
+DE (D·C@crossover),bollinger,a2c,42,Sharpe,1.365,1.365
+DE (D·C@crossover),bollinger,a2c,42,MaxDD%,-21.46,-21.46
+DE (D·C@crossover),bollinger,a2c,42,Trades,52.0,63.0
+DE (D·C@crossover),bollinger,a2c,42,Invested fraction (pp),98.78645429145539,98.47538018560374
+DE (D·C@crossover),bollinger,a2c,123,Return%,16.37,16.37
+DE (D·C@crossover),bollinger,a2c,123,Sharpe,0.972,0.972
+DE (D·C@crossover),bollinger,a2c,123,MaxDD%,-16.82,-16.82
+DE (D·C@crossover),bollinger,a2c,123,Trades,24.0,46.0
+DE (D·C@crossover),bollinger,a2c,123,Invested fraction (pp),99.19861825145402,98.99875762807841
+DE (D·C@crossover),bollinger,a2c,456,Return%,-0.67,-0.67
+DE (D·C@crossover),bollinger,a2c,456,Sharpe,0.04,0.04
+DE (D·C@crossover),bollinger,a2c,456,MaxDD%,-16.18,-16.18
+DE (D·C@crossover),bollinger,a2c,456,Trades,63.0,82.0
+DE (D·C@crossover),bollinger,a2c,456,Invested fraction (pp),99.04510041927583,98.77635110233878
+DE (D·C@crossover),bollinger,a2c,789,Return%,-3.82,-3.82
+DE (D·C@crossover),bollinger,a2c,789,Sharpe,-0.111,-0.111
+DE (D·C@crossover),bollinger,a2c,789,MaxDD%,-17.8,-17.8
+DE (D·C@crossover),bollinger,a2c,789,Trades,42.0,53.0
+DE (D·C@crossover),bollinger,a2c,789,Invested fraction (pp),98.73660519740851,98.41892721959763
+DE (D·C@crossover),bollinger,a2c,1234,Return%,23.34,23.34
+DE (D·C@crossover),bollinger,a2c,1234,Sharpe,1.422,1.422
+DE (D·C@crossover),bollinger,a2c,1234,MaxDD%,-12.16,-12.16
+DE (D·C@crossover),bollinger,a2c,1234,Trades,67.0,77.0
+DE (D·C@crossover),bollinger,a2c,1234,Invested fraction (pp),98.21581969269408,97.86859799872953
+DE (D·C@crossover),bollinger,ppo,42,Return%,8.91,8.91
+DE (D·C@crossover),bollinger,ppo,42,Sharpe,0.626,0.626
+DE (D·C@crossover),bollinger,ppo,42,MaxDD%,-10.99,-11.0
+DE (D·C@crossover),bollinger,ppo,42,Trades,1104.0,1120.0
+DE (D·C@crossover),bollinger,ppo,42,Invested fraction (pp),92.43842192386917,92.05661572932898
+DE (D·C@crossover),bollinger,ppo,123,Return%,21.68,21.68
+DE (D·C@crossover),bollinger,ppo,123,Sharpe,1.099,1.099
+DE (D·C@crossover),bollinger,ppo,123,MaxDD%,-21.35,-21.35
+DE (D·C@crossover),bollinger,ppo,123,Trades,621.0,635.0
+DE (D·C@crossover),bollinger,ppo,123,Invested fraction (pp),93.95449109095016,93.57950968178906
+DE (D·C@crossover),bollinger,ppo,456,Return%,23.33,23.33
+DE (D·C@crossover),bollinger,ppo,456,Sharpe,1.097,1.097
+DE (D·C@crossover),bollinger,ppo,456,MaxDD%,-22.05,-22.05
+DE (D·C@crossover),bollinger,ppo,456,Trades,876.0,889.0
+DE (D·C@crossover),bollinger,ppo,456,Invested fraction (pp),92.97214370403711,92.59005290385667
+DE (D·C@crossover),bollinger,ppo,789,Return%,26.84,26.84
+DE (D·C@crossover),bollinger,ppo,789,Sharpe,1.3,1.3
+DE (D·C@crossover),bollinger,ppo,789,MaxDD%,-18.33,-18.33
+DE (D·C@crossover),bollinger,ppo,789,Trades,955.0,973.0
+DE (D·C@crossover),bollinger,ppo,789,Invested fraction (pp),89.1085564893785,88.71402060248718
+DE (D·C@crossover),bollinger,ppo,1234,Return%,3.46,3.46
+DE (D·C@crossover),bollinger,ppo,1234,Sharpe,0.277,0.277
+DE (D·C@crossover),bollinger,ppo,1234,MaxDD%,-18.7,-18.71
+DE (D·C@crossover),bollinger,ppo,1234,Trades,532.0,548.0
+DE (D·C@crossover),bollinger,ppo,1234,Invested fraction (pp),95.3677043652073,94.99728758346623
+DE (D·C@crossover),bollinger,sac,42,Return%,-6.23,-6.23
+DE (D·C@crossover),bollinger,sac,42,Sharpe,-0.273,-0.273
+DE (D·C@crossover),bollinger,sac,42,MaxDD%,-18.63,-18.63
+DE (D·C@crossover),bollinger,sac,42,Trades,123.0,137.0
+DE (D·C@crossover),bollinger,sac,42,Invested fraction (pp),98.9321535576582,98.6370067604805
+DE (D·C@crossover),bollinger,sac,123,Return%,4.09,4.09
+DE (D·C@crossover),bollinger,sac,123,Sharpe,0.313,0.313
+DE (D·C@crossover),bollinger,sac,123,MaxDD%,-18.38,-18.38
+DE (D·C@crossover),bollinger,sac,123,Trades,199.0,218.0
+DE (D·C@crossover),bollinger,sac,123,Invested fraction (pp),98.75032419153612,98.44128291860422
+DE (D·C@crossover),bollinger,sac,456,Return%,11.45,11.45
+DE (D·C@crossover),bollinger,sac,456,Sharpe,0.792,0.792
+DE (D·C@crossover),bollinger,sac,456,MaxDD%,-11.56,-11.56
+DE (D·C@crossover),bollinger,sac,456,Trades,333.0,348.0
+DE (D·C@crossover),bollinger,sac,456,Invested fraction (pp),98.6280501972463,98.3181488176127
+DE (D·C@crossover),bollinger,sac,789,Return%,28.64,28.64
+DE (D·C@crossover),bollinger,sac,789,Sharpe,1.611,1.611
+DE (D·C@crossover),bollinger,sac,789,MaxDD%,-16.7,-16.7
+DE (D·C@crossover),bollinger,sac,789,Trades,256.0,274.0
+DE (D·C@crossover),bollinger,sac,789,Invested fraction (pp),98.93130656269787,98.63097902251195
+DE (D·C@crossover),bollinger,sac,1234,Return%,7.68,7.68
+DE (D·C@crossover),bollinger,sac,1234,Sharpe,0.485,0.485
+DE (D·C@crossover),bollinger,sac,1234,MaxDD%,-18.95,-18.95
+DE (D·C@crossover),bollinger,sac,1234,Trades,282.0,294.0
+DE (D·C@crossover),bollinger,sac,1234,Invested fraction (pp),98.77383965978198,98.46045243809428
+EE (E·C@crossover),moving_average,a2c,42,Return%,23.84,23.84
+EE (E·C@crossover),moving_average,a2c,42,Sharpe,1.375,1.375
+EE (E·C@crossover),moving_average,a2c,42,MaxDD%,-17.12,-17.12
+EE (E·C@crossover),moving_average,a2c,42,Trades,42.0,61.0
+EE (E·C@crossover),moving_average,a2c,42,Invested fraction (pp),98.19082091425516,98.04279590787644
+EE (E·C@crossover),moving_average,a2c,123,Return%,5.61,5.61
+EE (E·C@crossover),moving_average,a2c,123,Sharpe,0.432,0.432
+EE (E·C@crossover),moving_average,a2c,123,MaxDD%,-11.78,-11.78
+EE (E·C@crossover),moving_average,a2c,123,Trades,93.0,114.0
+EE (E·C@crossover),moving_average,a2c,123,Invested fraction (pp),98.18178528245298,98.0334555345116
+EE (E·C@crossover),moving_average,a2c,456,Return%,7.24,7.24
+EE (E·C@crossover),moving_average,a2c,456,Sharpe,0.508,0.508
+EE (E·C@crossover),moving_average,a2c,456,MaxDD%,-17.31,-17.31
+EE (E·C@crossover),moving_average,a2c,456,Trades,55.0,68.0
+EE (E·C@crossover),moving_average,a2c,456,Invested fraction (pp),96.75531833567766,96.51307610573507
+EE (E·C@crossover),moving_average,a2c,789,Return%,14.52,14.52
+EE (E·C@crossover),moving_average,a2c,789,Sharpe,0.798,0.798
+EE (E·C@crossover),moving_average,a2c,789,MaxDD%,-20.4,-20.4
+EE (E·C@crossover),moving_average,a2c,789,Trades,33.0,50.0
+EE (E·C@crossover),moving_average,a2c,789,Invested fraction (pp),98.3438711694877,98.23195823471981
+EE (E·C@crossover),moving_average,a2c,1234,Return%,14.92,14.92
+EE (E·C@crossover),moving_average,a2c,1234,Sharpe,0.857,0.857
+EE (E·C@crossover),moving_average,a2c,1234,MaxDD%,-16.13,-16.13
+EE (E·C@crossover),moving_average,a2c,1234,Trades,33.0,52.0
+EE (E·C@crossover),moving_average,a2c,1234,Invested fraction (pp),98.51341506752128,98.44337044719398
+EE (E·C@crossover),moving_average,ppo,42,Return%,4.0,4.0
+EE (E·C@crossover),moving_average,ppo,42,Sharpe,0.351,0.351
+EE (E·C@crossover),moving_average,ppo,42,MaxDD%,-12.65,-12.65
+EE (E·C@crossover),moving_average,ppo,42,Trades,973.0,988.0
+EE (E·C@crossover),moving_average,ppo,42,Invested fraction (pp),78.37403938288791,77.9898849294236
+EE (E·C@crossover),moving_average,ppo,123,Return%,27.32,27.32
+EE (E·C@crossover),moving_average,ppo,123,Sharpe,1.793,1.793
+EE (E·C@crossover),moving_average,ppo,123,MaxDD%,-9.98,-9.98
+EE (E·C@crossover),moving_average,ppo,123,Trades,972.0,989.0
+EE (E·C@crossover),moving_average,ppo,123,Invested fraction (pp),79.8625245924926,79.4838054669388
+EE (E·C@crossover),moving_average,ppo,456,Return%,26.26,26.26
+EE (E·C@crossover),moving_average,ppo,456,Sharpe,1.73,1.729
+EE (E·C@crossover),moving_average,ppo,456,MaxDD%,-10.2,-10.2
+EE (E·C@crossover),moving_average,ppo,456,Trades,863.0,880.0
+EE (E·C@crossover),moving_average,ppo,456,Invested fraction (pp),85.52476775006897,85.15830315069981
+EE (E·C@crossover),moving_average,ppo,789,Return%,25.68,25.68
+EE (E·C@crossover),moving_average,ppo,789,Sharpe,1.548,1.547
+EE (E·C@crossover),moving_average,ppo,789,MaxDD%,-11.16,-11.15
+EE (E·C@crossover),moving_average,ppo,789,Trades,508.0,519.0
+EE (E·C@crossover),moving_average,ppo,789,Invested fraction (pp),85.3709298368863,84.99445705589575
+EE (E·C@crossover),moving_average,ppo,1234,Return%,1.25,1.25
+EE (E·C@crossover),moving_average,ppo,1234,Sharpe,0.164,0.164
+EE (E·C@crossover),moving_average,ppo,1234,MaxDD%,-19.07,-19.07
+EE (E·C@crossover),moving_average,ppo,1234,Trades,467.0,480.0
+EE (E·C@crossover),moving_average,ppo,1234,Invested fraction (pp),89.82615042744762,89.46403129749558
+EE (E·C@crossover),moving_average,sac,42,Return%,14.08,14.08
+EE (E·C@crossover),moving_average,sac,42,Sharpe,0.949,0.949
+EE (E·C@crossover),moving_average,sac,42,MaxDD%,-15.9,-15.9
+EE (E·C@crossover),moving_average,sac,42,Trades,145.0,160.0
+EE (E·C@crossover),moving_average,sac,42,Invested fraction (pp),97.7513307539525,97.56073318195577
+EE (E·C@crossover),moving_average,sac,123,Return%,12.8,12.8
+EE (E·C@crossover),moving_average,sac,123,Sharpe,0.659,0.659
+EE (E·C@crossover),moving_average,sac,123,MaxDD%,-23.14,-23.15
+EE (E·C@crossover),moving_average,sac,123,Trades,174.0,187.0
+EE (E·C@crossover),moving_average,sac,123,Invested fraction (pp),97.58384402591848,97.40577726217624
+EE (E·C@crossover),moving_average,sac,456,Return%,21.78,21.78
+EE (E·C@crossover),moving_average,sac,456,Sharpe,1.267,1.268
+EE (E·C@crossover),moving_average,sac,456,MaxDD%,-18.19,-18.19
+EE (E·C@crossover),moving_average,sac,456,Trades,107.0,124.0
+EE (E·C@crossover),moving_average,sac,456,Invested fraction (pp),98.05489044492475,97.89085778174602
+EE (E·C@crossover),moving_average,sac,789,Return%,24.04,24.04
+EE (E·C@crossover),moving_average,sac,789,Sharpe,1.192,1.192
+EE (E·C@crossover),moving_average,sac,789,MaxDD%,-19.8,-19.8
+EE (E·C@crossover),moving_average,sac,789,Trades,96.0,111.0
+EE (E·C@crossover),moving_average,sac,789,Invested fraction (pp),97.93378753303402,97.74582631306068
+EE (E·C@crossover),moving_average,sac,1234,Return%,13.83,13.83
+EE (E·C@crossover),moving_average,sac,1234,Sharpe,0.791,0.791
+EE (E·C@crossover),moving_average,sac,1234,MaxDD%,-18.28,-18.28
+EE (E·C@crossover),moving_average,sac,1234,Trades,131.0,149.0
+EE (E·C@crossover),moving_average,sac,1234,Invested fraction (pp),98.49866997283026,98.43357536835941
+EE (E·C@crossover),bollinger,a2c,42,Return%,19.25,19.25
+EE (E·C@crossover),bollinger,a2c,42,Sharpe,1.139,1.139
+EE (E·C@crossover),bollinger,a2c,42,MaxDD%,-15.91,-15.91
+EE (E·C@crossover),bollinger,a2c,42,Trades,56.0,72.0
+EE (E·C@crossover),bollinger,a2c,42,Invested fraction (pp),98.95014501947266,98.66043097453853
+EE (E·C@crossover),bollinger,a2c,123,Return%,16.44,16.44
+EE (E·C@crossover),bollinger,a2c,123,Sharpe,0.939,0.939
+EE (E·C@crossover),bollinger,a2c,123,MaxDD%,-18.4,-18.4
+EE (E·C@crossover),bollinger,a2c,123,Trades,32.0,51.0
+EE (E·C@crossover),bollinger,a2c,123,Invested fraction (pp),99.10732931503452,98.86119384793587
+EE (E·C@crossover),bollinger,a2c,456,Return%,3.91,3.91
+EE (E·C@crossover),bollinger,a2c,456,Sharpe,0.318,0.318
+EE (E·C@crossover),bollinger,a2c,456,MaxDD%,-15.95,-15.95
+EE (E·C@crossover),bollinger,a2c,456,Trades,58.0,77.0
+EE (E·C@crossover),bollinger,a2c,456,Invested fraction (pp),98.99636544401386,98.71508639752166
+EE (E·C@crossover),bollinger,a2c,789,Return%,18.75,18.75
+EE (E·C@crossover),bollinger,a2c,789,Sharpe,1.049,1.049
+EE (E·C@crossover),bollinger,a2c,789,MaxDD%,-18.59,-18.59
+EE (E·C@crossover),bollinger,a2c,789,Trades,95.0,110.0
+EE (E·C@crossover),bollinger,a2c,789,Invested fraction (pp),98.60880126010687,98.28093927727566
+EE (E·C@crossover),bollinger,a2c,1234,Return%,14.77,14.77
+EE (E·C@crossover),bollinger,a2c,1234,Sharpe,0.863,0.863
+EE (E·C@crossover),bollinger,a2c,1234,MaxDD%,-16.68,-16.68
+EE (E·C@crossover),bollinger,a2c,1234,Trades,54.0,71.0
+EE (E·C@crossover),bollinger,a2c,1234,Invested fraction (pp),98.9580991227291,98.6683211775305
+EE (E·C@crossover),bollinger,ppo,42,Return%,23.09,23.09
+EE (E·C@crossover),bollinger,ppo,42,Sharpe,1.367,1.367
+EE (E·C@crossover),bollinger,ppo,42,MaxDD%,-17.52,-17.52
+EE (E·C@crossover),bollinger,ppo,42,Trades,839.0,855.0
+EE (E·C@crossover),bollinger,ppo,42,Invested fraction (pp),93.92524832232694,93.54871271116932
+EE (E·C@crossover),bollinger,ppo,123,Return%,2.54,2.54
+EE (E·C@crossover),bollinger,ppo,123,Sharpe,0.225,0.225
+EE (E·C@crossover),bollinger,ppo,123,MaxDD%,-19.8,-19.8
+EE (E·C@crossover),bollinger,ppo,123,Trades,1323.0,1337.0
+EE (E·C@crossover),bollinger,ppo,123,Invested fraction (pp),89.78619306167377,89.39292571277889
+EE (E·C@crossover),bollinger,ppo,456,Return%,23.82,23.82
+EE (E·C@crossover),bollinger,ppo,456,Sharpe,1.172,1.172
+EE (E·C@crossover),bollinger,ppo,456,MaxDD%,-20.7,-20.7
+EE (E·C@crossover),bollinger,ppo,456,Trades,557.0,569.0
+EE (E·C@crossover),bollinger,ppo,456,Invested fraction (pp),94.69064759866211,94.31640773777923
+EE (E·C@crossover),bollinger,ppo,789,Return%,5.84,5.84
+EE (E·C@crossover),bollinger,ppo,789,Sharpe,0.432,0.432
+EE (E·C@crossover),bollinger,ppo,789,MaxDD%,-13.38,-13.38
+EE (E·C@crossover),bollinger,ppo,789,Trades,1359.0,1369.0
+EE (E·C@crossover),bollinger,ppo,789,Invested fraction (pp),90.93057018514706,90.5450279715862
+EE (E·C@crossover),bollinger,ppo,1234,Return%,-2.9,-2.9
+EE (E·C@crossover),bollinger,ppo,1234,Sharpe,-0.087,-0.087
+EE (E·C@crossover),bollinger,ppo,1234,MaxDD%,-14.58,-14.58
+EE (E·C@crossover),bollinger,ppo,1234,Trades,1128.0,1142.0
+EE (E·C@crossover),bollinger,ppo,1234,Invested fraction (pp),93.62794892673143,93.25055602807805
+EE (E·C@crossover),bollinger,sac,42,Return%,16.15,16.15
+EE (E·C@crossover),bollinger,sac,42,Sharpe,0.984,0.984
+EE (E·C@crossover),bollinger,sac,42,MaxDD%,-15.72,-15.73
+EE (E·C@crossover),bollinger,sac,42,Trades,178.0,194.0
+EE (E·C@crossover),bollinger,sac,42,Invested fraction (pp),99.09019760692664,98.8331979135172
+EE (E·C@crossover),bollinger,sac,123,Return%,30.56,30.56
+EE (E·C@crossover),bollinger,sac,123,Sharpe,1.448,1.448
+EE (E·C@crossover),bollinger,sac,123,MaxDD%,-18.22,-18.22
+EE (E·C@crossover),bollinger,sac,123,Trades,147.0,161.0
+EE (E·C@crossover),bollinger,sac,123,Invested fraction (pp),98.58214522468043,98.24990894664388
+EE (E·C@crossover),bollinger,sac,456,Return%,9.29,9.29
+EE (E·C@crossover),bollinger,sac,456,Sharpe,0.682,0.681
+EE (E·C@crossover),bollinger,sac,456,MaxDD%,-12.79,-12.79
+EE (E·C@crossover),bollinger,sac,456,Trades,143.0,156.0
+EE (E·C@crossover),bollinger,sac,456,Invested fraction (pp),98.90796957143401,98.62302025973621
+EE (E·C@crossover),bollinger,sac,789,Return%,2.09,2.09
+EE (E·C@crossover),bollinger,sac,789,Sharpe,0.208,0.208
+EE (E·C@crossover),bollinger,sac,789,MaxDD%,-26.88,-26.88
+EE (E·C@crossover),bollinger,sac,789,Trades,170.0,185.0
+EE (E·C@crossover),bollinger,sac,789,Invested fraction (pp),98.98043740588795,98.706783138697
+EE (E·C@crossover),bollinger,sac,1234,Return%,25.82,25.82
+EE (E·C@crossover),bollinger,sac,1234,Sharpe,1.373,1.373
+EE (E·C@crossover),bollinger,sac,1234,MaxDD%,-19.08,-19.08
+EE (E·C@crossover),bollinger,sac,1234,Trades,210.0,223.0
+EE (E·C@crossover),bollinger,sac,1234,Invested fraction (pp),98.80581113457367,98.50100481265015
+baseline restricted to random dates (D·I@frozen random),moving_average,a2c,42,Return%,12.98,12.98
+baseline restricted to random dates (D·I@frozen random),moving_average,a2c,42,Sharpe,0.813,0.813
+baseline restricted to random dates (D·I@frozen random),moving_average,a2c,42,MaxDD%,-16.4,-16.4
+baseline restricted to random dates (D·I@frozen random),moving_average,a2c,42,Trades,38.0,50.0
+baseline restricted to random dates (D·I@frozen random),moving_average,a2c,42,Invested fraction (pp),98.29035431160675,98.08902398334655
+baseline restricted to random dates (D·I@frozen random),moving_average,a2c,123,Return%,11.2,11.2
+baseline restricted to random dates (D·I@frozen random),moving_average,a2c,123,Sharpe,0.746,0.746
+baseline restricted to random dates (D·I@frozen random),moving_average,a2c,123,MaxDD%,-14.91,-14.91
+baseline restricted to random dates (D·I@frozen random),moving_average,a2c,123,Trades,27.0,47.0
+baseline restricted to random dates (D·I@frozen random),moving_average,a2c,123,Invested fraction (pp),95.9610427068002,95.92310620040605
+baseline restricted to random dates (D·I@frozen random),moving_average,a2c,456,Return%,9.6,9.6
+baseline restricted to random dates (D·I@frozen random),moving_average,a2c,456,Sharpe,0.62,0.62
+baseline restricted to random dates (D·I@frozen random),moving_average,a2c,456,MaxDD%,-17.09,-17.09
+baseline restricted to random dates (D·I@frozen random),moving_average,a2c,456,Trades,36.0,60.0
+baseline restricted to random dates (D·I@frozen random),moving_average,a2c,456,Invested fraction (pp),99.5149243559715,99.29382739534614
+baseline restricted to random dates (D·I@frozen random),moving_average,a2c,789,Return%,2.73,2.73
+baseline restricted to random dates (D·I@frozen random),moving_average,a2c,789,Sharpe,0.243,0.243
+baseline restricted to random dates (D·I@frozen random),moving_average,a2c,789,MaxDD%,-16.54,-16.54
+baseline restricted to random dates (D·I@frozen random),moving_average,a2c,789,Trades,39.0,54.0
+baseline restricted to random dates (D·I@frozen random),moving_average,a2c,789,Invested fraction (pp),97.22491221029031,97.16366843723729
+baseline restricted to random dates (D·I@frozen random),moving_average,a2c,1234,Return%,4.09,4.09
+baseline restricted to random dates (D·I@frozen random),moving_average,a2c,1234,Sharpe,0.323,0.323
+baseline restricted to random dates (D·I@frozen random),moving_average,a2c,1234,MaxDD%,-11.9,-11.9
+baseline restricted to random dates (D·I@frozen random),moving_average,a2c,1234,Trades,46.0,58.0
+baseline restricted to random dates (D·I@frozen random),moving_average,a2c,1234,Invested fraction (pp),99.07683858233082,98.75935938856774
+baseline restricted to random dates (D·I@frozen random),moving_average,ppo,42,Return%,21.98,21.98
+baseline restricted to random dates (D·I@frozen random),moving_average,ppo,42,Sharpe,1.397,1.397
+baseline restricted to random dates (D·I@frozen random),moving_average,ppo,42,MaxDD%,-12.98,-12.98
+baseline restricted to random dates (D·I@frozen random),moving_average,ppo,42,Trades,524.0,537.0
+baseline restricted to random dates (D·I@frozen random),moving_average,ppo,42,Invested fraction (pp),86.03220089541412,85.64674084939892
+baseline restricted to random dates (D·I@frozen random),moving_average,ppo,123,Return%,27.22,27.22
+baseline restricted to random dates (D·I@frozen random),moving_average,ppo,123,Sharpe,1.827,1.827
+baseline restricted to random dates (D·I@frozen random),moving_average,ppo,123,MaxDD%,-9.36,-9.36
+baseline restricted to random dates (D·I@frozen random),moving_average,ppo,123,Trades,501.0,516.0
+baseline restricted to random dates (D·I@frozen random),moving_average,ppo,123,Invested fraction (pp),79.199507581321,78.81996437238695
+baseline restricted to random dates (D·I@frozen random),moving_average,ppo,456,Return%,29.1,29.1
+baseline restricted to random dates (D·I@frozen random),moving_average,ppo,456,Sharpe,1.512,1.512
+baseline restricted to random dates (D·I@frozen random),moving_average,ppo,456,MaxDD%,-16.36,-16.35
+baseline restricted to random dates (D·I@frozen random),moving_average,ppo,456,Trades,379.0,392.0
+baseline restricted to random dates (D·I@frozen random),moving_average,ppo,456,Invested fraction (pp),86.57229968455682,86.17781478147559
+baseline restricted to random dates (D·I@frozen random),moving_average,ppo,789,Return%,19.42,19.42
+baseline restricted to random dates (D·I@frozen random),moving_average,ppo,789,Sharpe,1.538,1.538
+baseline restricted to random dates (D·I@frozen random),moving_average,ppo,789,MaxDD%,-7.95,-7.95
+baseline restricted to random dates (D·I@frozen random),moving_average,ppo,789,Trades,718.0,730.0
+baseline restricted to random dates (D·I@frozen random),moving_average,ppo,789,Invested fraction (pp),74.28170591363956,73.90838251221597
+baseline restricted to random dates (D·I@frozen random),moving_average,ppo,1234,Return%,16.24,16.24
+baseline restricted to random dates (D·I@frozen random),moving_average,ppo,1234,Sharpe,1.173,1.173
+baseline restricted to random dates (D·I@frozen random),moving_average,ppo,1234,MaxDD%,-10.63,-10.63
+baseline restricted to random dates (D·I@frozen random),moving_average,ppo,1234,Trades,658.0,675.0
+baseline restricted to random dates (D·I@frozen random),moving_average,ppo,1234,Invested fraction (pp),83.64043107651385,83.24627381444162
+baseline restricted to random dates (D·I@frozen random),moving_average,sac,42,Return%,-4.88,-4.88
+baseline restricted to random dates (D·I@frozen random),moving_average,sac,42,Sharpe,-0.172,-0.172
+baseline restricted to random dates (D·I@frozen random),moving_average,sac,42,MaxDD%,-19.32,-19.32
+baseline restricted to random dates (D·I@frozen random),moving_average,sac,42,Trades,119.0,131.0
+baseline restricted to random dates (D·I@frozen random),moving_average,sac,42,Invested fraction (pp),98.10251469059813,97.8776384840874
+baseline restricted to random dates (D·I@frozen random),moving_average,sac,123,Return%,2.45,2.45
+baseline restricted to random dates (D·I@frozen random),moving_average,sac,123,Sharpe,0.233,0.233
+baseline restricted to random dates (D·I@frozen random),moving_average,sac,123,MaxDD%,-14.55,-14.55
+baseline restricted to random dates (D·I@frozen random),moving_average,sac,123,Trades,138.0,153.0
+baseline restricted to random dates (D·I@frozen random),moving_average,sac,123,Invested fraction (pp),95.38002489055431,95.14585299967952
+baseline restricted to random dates (D·I@frozen random),moving_average,sac,456,Return%,21.56,21.56
+baseline restricted to random dates (D·I@frozen random),moving_average,sac,456,Sharpe,1.216,1.216
+baseline restricted to random dates (D·I@frozen random),moving_average,sac,456,MaxDD%,-14.58,-14.58
+baseline restricted to random dates (D·I@frozen random),moving_average,sac,456,Trades,141.0,157.0
+baseline restricted to random dates (D·I@frozen random),moving_average,sac,456,Invested fraction (pp),99.16290880119793,98.87176592995351
+baseline restricted to random dates (D·I@frozen random),moving_average,sac,789,Return%,23.65,23.65
+baseline restricted to random dates (D·I@frozen random),moving_average,sac,789,Sharpe,1.183,1.183
+baseline restricted to random dates (D·I@frozen random),moving_average,sac,789,MaxDD%,-20.85,-20.85
+baseline restricted to random dates (D·I@frozen random),moving_average,sac,789,Trades,125.0,141.0
+baseline restricted to random dates (D·I@frozen random),moving_average,sac,789,Invested fraction (pp),97.22779563952709,97.15959897228043
+baseline restricted to random dates (D·I@frozen random),moving_average,sac,1234,Return%,14.36,14.36
+baseline restricted to random dates (D·I@frozen random),moving_average,sac,1234,Sharpe,0.857,0.858
+baseline restricted to random dates (D·I@frozen random),moving_average,sac,1234,MaxDD%,-16.54,-16.54
+baseline restricted to random dates (D·I@frozen random),moving_average,sac,1234,Trades,96.0,107.0
+baseline restricted to random dates (D·I@frozen random),moving_average,sac,1234,Invested fraction (pp),99.07215420368102,98.75442022984856
+baseline restricted to random dates (D·I@frozen random),bollinger,a2c,42,Return%,18.22,18.22
+baseline restricted to random dates (D·I@frozen random),bollinger,a2c,42,Sharpe,1.115,1.114
+baseline restricted to random dates (D·I@frozen random),bollinger,a2c,42,MaxDD%,-16.0,-16.0
+baseline restricted to random dates (D·I@frozen random),bollinger,a2c,42,Trades,32.0,49.0
+baseline restricted to random dates (D·I@frozen random),bollinger,a2c,42,Invested fraction (pp),99.48148238172001,99.22215063572881
+baseline restricted to random dates (D·I@frozen random),bollinger,a2c,123,Return%,15.33,15.33
+baseline restricted to random dates (D·I@frozen random),bollinger,a2c,123,Sharpe,0.935,0.935
+baseline restricted to random dates (D·I@frozen random),bollinger,a2c,123,MaxDD%,-16.83,-16.83
+baseline restricted to random dates (D·I@frozen random),bollinger,a2c,123,Trades,22.0,43.0
+baseline restricted to random dates (D·I@frozen random),bollinger,a2c,123,Invested fraction (pp),99.59910703610365,99.40062166826954
+baseline restricted to random dates (D·I@frozen random),bollinger,a2c,456,Return%,10.88,10.88
+baseline restricted to random dates (D·I@frozen random),bollinger,a2c,456,Sharpe,0.665,0.665
+baseline restricted to random dates (D·I@frozen random),bollinger,a2c,456,MaxDD%,-19.13,-19.13
+baseline restricted to random dates (D·I@frozen random),bollinger,a2c,456,Trades,28.0,50.0
+baseline restricted to random dates (D·I@frozen random),bollinger,a2c,456,Invested fraction (pp),99.53082011897821,99.31354269392513
+baseline restricted to random dates (D·I@frozen random),bollinger,a2c,789,Return%,10.85,10.85
+baseline restricted to random dates (D·I@frozen random),bollinger,a2c,789,Sharpe,0.689,0.689
+baseline restricted to random dates (D·I@frozen random),bollinger,a2c,789,MaxDD%,-15.52,-15.52
+baseline restricted to random dates (D·I@frozen random),bollinger,a2c,789,Trades,37.0,52.0
+baseline restricted to random dates (D·I@frozen random),bollinger,a2c,789,Invested fraction (pp),98.26050296632086,98.0970723060863
+baseline restricted to random dates (D·I@frozen random),bollinger,a2c,1234,Return%,1.25,1.25
+baseline restricted to random dates (D·I@frozen random),bollinger,a2c,1234,Sharpe,0.159,0.159
+baseline restricted to random dates (D·I@frozen random),bollinger,a2c,1234,MaxDD%,-15.22,-15.22
+baseline restricted to random dates (D·I@frozen random),bollinger,a2c,1234,Trades,56.0,69.0
+baseline restricted to random dates (D·I@frozen random),bollinger,a2c,1234,Invested fraction (pp),97.77071932201083,97.52346218702091
+baseline restricted to random dates (D·I@frozen random),bollinger,ppo,42,Return%,10.45,10.45
+baseline restricted to random dates (D·I@frozen random),bollinger,ppo,42,Sharpe,0.681,0.681
+baseline restricted to random dates (D·I@frozen random),bollinger,ppo,42,MaxDD%,-16.63,-16.63
+baseline restricted to random dates (D·I@frozen random),bollinger,ppo,42,Trades,344.0,356.0
+baseline restricted to random dates (D·I@frozen random),bollinger,ppo,42,Invested fraction (pp),92.71089249194716,92.32449450960915
+baseline restricted to random dates (D·I@frozen random),bollinger,ppo,123,Return%,16.79,16.79
+baseline restricted to random dates (D·I@frozen random),bollinger,ppo,123,Sharpe,0.978,0.977
+baseline restricted to random dates (D·I@frozen random),bollinger,ppo,123,MaxDD%,-15.9,-15.9
+baseline restricted to random dates (D·I@frozen random),bollinger,ppo,123,Trades,364.0,382.0
+baseline restricted to random dates (D·I@frozen random),bollinger,ppo,123,Invested fraction (pp),93.20164359280787,92.822255277096
+baseline restricted to random dates (D·I@frozen random),bollinger,ppo,456,Return%,23.77,23.77
+baseline restricted to random dates (D·I@frozen random),bollinger,ppo,456,Sharpe,1.173,1.173
+baseline restricted to random dates (D·I@frozen random),bollinger,ppo,456,MaxDD%,-22.3,-22.3
+baseline restricted to random dates (D·I@frozen random),bollinger,ppo,456,Trades,506.0,524.0
+baseline restricted to random dates (D·I@frozen random),bollinger,ppo,456,Invested fraction (pp),92.8962841552126,92.51513646094622
+baseline restricted to random dates (D·I@frozen random),bollinger,ppo,789,Return%,17.23,17.23
+baseline restricted to random dates (D·I@frozen random),bollinger,ppo,789,Sharpe,1.026,1.026
+baseline restricted to random dates (D·I@frozen random),bollinger,ppo,789,MaxDD%,-12.26,-12.26
+baseline restricted to random dates (D·I@frozen random),bollinger,ppo,789,Trades,646.0,658.0
+baseline restricted to random dates (D·I@frozen random),bollinger,ppo,789,Invested fraction (pp),84.53461145073155,84.1430616011089
+baseline restricted to random dates (D·I@frozen random),bollinger,ppo,1234,Return%,3.01,3.01
+baseline restricted to random dates (D·I@frozen random),bollinger,ppo,1234,Sharpe,0.27,0.27
+baseline restricted to random dates (D·I@frozen random),bollinger,ppo,1234,MaxDD%,-13.79,-13.8
+baseline restricted to random dates (D·I@frozen random),bollinger,ppo,1234,Trades,540.0,558.0
+baseline restricted to random dates (D·I@frozen random),bollinger,ppo,1234,Invested fraction (pp),91.1002563517433,90.72648428579797
+baseline restricted to random dates (D·I@frozen random),bollinger,sac,42,Return%,10.36,10.36
+baseline restricted to random dates (D·I@frozen random),bollinger,sac,42,Sharpe,0.651,0.651
+baseline restricted to random dates (D·I@frozen random),bollinger,sac,42,MaxDD%,-19.25,-19.25
+baseline restricted to random dates (D·I@frozen random),bollinger,sac,42,Trades,262.0,276.0
+baseline restricted to random dates (D·I@frozen random),bollinger,sac,42,Invested fraction (pp),99.17090658226336,98.85948882169944
+baseline restricted to random dates (D·I@frozen random),bollinger,sac,123,Return%,5.04,5.04
+baseline restricted to random dates (D·I@frozen random),bollinger,sac,123,Sharpe,0.418,0.418
+baseline restricted to random dates (D·I@frozen random),bollinger,sac,123,MaxDD%,-10.17,-10.16
+baseline restricted to random dates (D·I@frozen random),bollinger,sac,123,Trades,149.0,164.0
+baseline restricted to random dates (D·I@frozen random),bollinger,sac,123,Invested fraction (pp),97.87238547507748,97.56109974048385
+baseline restricted to random dates (D·I@frozen random),bollinger,sac,456,Return%,6.38,6.38
+baseline restricted to random dates (D·I@frozen random),bollinger,sac,456,Sharpe,0.457,0.458
+baseline restricted to random dates (D·I@frozen random),bollinger,sac,456,MaxDD%,-14.47,-14.46
+baseline restricted to random dates (D·I@frozen random),bollinger,sac,456,Trades,192.0,203.0
+baseline restricted to random dates (D·I@frozen random),bollinger,sac,456,Invested fraction (pp),98.91532107989795,98.60986795135331
+baseline restricted to random dates (D·I@frozen random),bollinger,sac,789,Return%,16.09,16.09
+baseline restricted to random dates (D·I@frozen random),bollinger,sac,789,Sharpe,0.935,0.935
+baseline restricted to random dates (D·I@frozen random),bollinger,sac,789,MaxDD%,-20.21,-20.21
+baseline restricted to random dates (D·I@frozen random),bollinger,sac,789,Trades,118.0,137.0
+baseline restricted to random dates (D·I@frozen random),bollinger,sac,789,Invested fraction (pp),98.48194467622864,98.37531462034777
+baseline restricted to random dates (D·I@frozen random),bollinger,sac,1234,Return%,13.85,13.85
+baseline restricted to random dates (D·I@frozen random),bollinger,sac,1234,Sharpe,0.855,0.855
+baseline restricted to random dates (D·I@frozen random),bollinger,sac,1234,MaxDD%,-17.62,-17.62
+baseline restricted to random dates (D·I@frozen random),bollinger,sac,1234,Trades,200.0,218.0
+baseline restricted to random dates (D·I@frozen random),bollinger,sac,1234,Invested fraction (pp),98.14850935963901,97.95654422764945
+DR (D·C@frozen random),moving_average,a2c,42,Return%,13.21,13.21
+DR (D·C@frozen random),moving_average,a2c,42,Sharpe,0.843,0.843
+DR (D·C@frozen random),moving_average,a2c,42,MaxDD%,-14.26,-14.26
+DR (D·C@frozen random),moving_average,a2c,42,Trades,28.0,42.0
+DR (D·C@frozen random),moving_average,a2c,42,Invested fraction (pp),98.67222150531194,98.54081653504127
+DR (D·C@frozen random),moving_average,a2c,123,Return%,11.89,11.89
+DR (D·C@frozen random),moving_average,a2c,123,Sharpe,0.768,0.768
+DR (D·C@frozen random),moving_average,a2c,123,MaxDD%,-15.45,-15.45
+DR (D·C@frozen random),moving_average,a2c,123,Trades,24.0,44.0
+DR (D·C@frozen random),moving_average,a2c,123,Invested fraction (pp),95.98299390853542,95.96696222323226
+DR (D·C@frozen random),moving_average,a2c,456,Return%,6.12,6.12
+DR (D·C@frozen random),moving_average,a2c,456,Sharpe,0.435,0.435
+DR (D·C@frozen random),moving_average,a2c,456,MaxDD%,-17.2,-17.2
+DR (D·C@frozen random),moving_average,a2c,456,Trades,39.0,62.0
+DR (D·C@frozen random),moving_average,a2c,456,Invested fraction (pp),99.42683491566083,99.1837958350456
+DR (D·C@frozen random),moving_average,a2c,789,Return%,3.25,3.25
+DR (D·C@frozen random),moving_average,a2c,789,Sharpe,0.274,0.274
+DR (D·C@frozen random),moving_average,a2c,789,MaxDD%,-15.71,-15.71
+DR (D·C@frozen random),moving_average,a2c,789,Trades,41.0,55.0
+DR (D·C@frozen random),moving_average,a2c,789,Invested fraction (pp),97.05016328326583,96.95929979703988
+DR (D·C@frozen random),moving_average,a2c,1234,Return%,14.87,14.87
+DR (D·C@frozen random),moving_average,a2c,1234,Sharpe,0.85,0.85
+DR (D·C@frozen random),moving_average,a2c,1234,MaxDD%,-16.18,-16.18
+DR (D·C@frozen random),moving_average,a2c,1234,Trades,53.0,66.0
+DR (D·C@frozen random),moving_average,a2c,1234,Invested fraction (pp),99.09876339490653,98.78315016520888
+DR (D·C@frozen random),moving_average,ppo,42,Return%,17.73,17.73
+DR (D·C@frozen random),moving_average,ppo,42,Sharpe,1.167,1.167
+DR (D·C@frozen random),moving_average,ppo,42,MaxDD%,-12.67,-12.67
+DR (D·C@frozen random),moving_average,ppo,42,Trades,706.0,717.0
+DR (D·C@frozen random),moving_average,ppo,42,Invested fraction (pp),83.95418918364606,83.56787554186712
+DR (D·C@frozen random),moving_average,ppo,123,Return%,26.79,26.79
+DR (D·C@frozen random),moving_average,ppo,123,Sharpe,1.575,1.575
+DR (D·C@frozen random),moving_average,ppo,123,MaxDD%,-11.03,-11.03
+DR (D·C@frozen random),moving_average,ppo,123,Trades,732.0,747.0
+DR (D·C@frozen random),moving_average,ppo,123,Invested fraction (pp),81.24175460497439,80.858714528505
+DR (D·C@frozen random),moving_average,ppo,456,Return%,28.91,28.91
+DR (D·C@frozen random),moving_average,ppo,456,Sharpe,1.335,1.335
+DR (D·C@frozen random),moving_average,ppo,456,MaxDD%,-20.24,-20.24
+DR (D·C@frozen random),moving_average,ppo,456,Trades,471.0,485.0
+DR (D·C@frozen random),moving_average,ppo,456,Invested fraction (pp),87.80835369828061,87.41964583510943
+DR (D·C@frozen random),moving_average,ppo,789,Return%,26.04,26.04
+DR (D·C@frozen random),moving_average,ppo,789,Sharpe,1.366,1.366
+DR (D·C@frozen random),moving_average,ppo,789,MaxDD%,-12.7,-12.7
+DR (D·C@frozen random),moving_average,ppo,789,Trades,610.0,628.0
+DR (D·C@frozen random),moving_average,ppo,789,Invested fraction (pp),84.83863198688454,84.47863811671293
+DR (D·C@frozen random),moving_average,ppo,1234,Return%,24.12,24.12
+DR (D·C@frozen random),moving_average,ppo,1234,Sharpe,1.333,1.333
+DR (D·C@frozen random),moving_average,ppo,1234,MaxDD%,-15.92,-15.92
+DR (D·C@frozen random),moving_average,ppo,1234,Trades,636.0,655.0
+DR (D·C@frozen random),moving_average,ppo,1234,Invested fraction (pp),89.2994325336947,88.9183370971896
+DR (D·C@frozen random),moving_average,sac,42,Return%,10.87,10.87
+DR (D·C@frozen random),moving_average,sac,42,Sharpe,0.635,0.635
+DR (D·C@frozen random),moving_average,sac,42,MaxDD%,-18.34,-18.34
+DR (D·C@frozen random),moving_average,sac,42,Trades,128.0,140.0
+DR (D·C@frozen random),moving_average,sac,42,Invested fraction (pp),98.20345568691171,97.98772586753485
+DR (D·C@frozen random),moving_average,sac,123,Return%,14.07,14.07
+DR (D·C@frozen random),moving_average,sac,123,Sharpe,0.907,0.907
+DR (D·C@frozen random),moving_average,sac,123,MaxDD%,-14.51,-14.51
+DR (D·C@frozen random),moving_average,sac,123,Trades,148.0,161.0
+DR (D·C@frozen random),moving_average,sac,123,Invested fraction (pp),95.1132943652448,94.85960999425542
+DR (D·C@frozen random),moving_average,sac,456,Return%,15.94,15.94
+DR (D·C@frozen random),moving_average,sac,456,Sharpe,0.938,0.938
+DR (D·C@frozen random),moving_average,sac,456,MaxDD%,-15.23,-15.23
+DR (D·C@frozen random),moving_average,sac,456,Trades,179.0,192.0
+DR (D·C@frozen random),moving_average,sac,456,Invested fraction (pp),98.74707398707716,98.42363980142348
+DR (D·C@frozen random),moving_average,sac,789,Return%,17.28,17.28
+DR (D·C@frozen random),moving_average,sac,789,Sharpe,0.981,0.981
+DR (D·C@frozen random),moving_average,sac,789,MaxDD%,-21.23,-21.23
+DR (D·C@frozen random),moving_average,sac,789,Trades,94.0,110.0
+DR (D·C@frozen random),moving_average,sac,789,Invested fraction (pp),96.97015996851071,96.8447706729072
+DR (D·C@frozen random),moving_average,sac,1234,Return%,14.15,14.15
+DR (D·C@frozen random),moving_average,sac,1234,Sharpe,0.86,0.86
+DR (D·C@frozen random),moving_average,sac,1234,MaxDD%,-16.26,-16.25
+DR (D·C@frozen random),moving_average,sac,1234,Trades,186.0,205.0
+DR (D·C@frozen random),moving_average,sac,1234,Invested fraction (pp),99.45380923146331,99.185280102588
+DR (D·C@frozen random),bollinger,a2c,42,Return%,29.15,29.15
+DR (D·C@frozen random),bollinger,a2c,42,Sharpe,1.348,1.348
+DR (D·C@frozen random),bollinger,a2c,42,MaxDD%,-21.4,-21.4
+DR (D·C@frozen random),bollinger,a2c,42,Trades,46.0,57.0
+DR (D·C@frozen random),bollinger,a2c,42,Invested fraction (pp),99.18846638448431,98.87546868905297
+DR (D·C@frozen random),bollinger,a2c,123,Return%,16.98,16.98
+DR (D·C@frozen random),bollinger,a2c,123,Sharpe,1.004,1.004
+DR (D·C@frozen random),bollinger,a2c,123,MaxDD%,-16.8,-16.8
+DR (D·C@frozen random),bollinger,a2c,123,Trades,24.0,46.0
+DR (D·C@frozen random),bollinger,a2c,123,Invested fraction (pp),99.58923442163837,99.38842721819053
+DR (D·C@frozen random),bollinger,a2c,456,Return%,-0.36,-0.36
+DR (D·C@frozen random),bollinger,a2c,456,Sharpe,0.058,0.058
+DR (D·C@frozen random),bollinger,a2c,456,MaxDD%,-16.16,-16.16
+DR (D·C@frozen random),bollinger,a2c,456,Trades,47.0,66.0
+DR (D·C@frozen random),bollinger,a2c,456,Invested fraction (pp),99.30317964857312,99.03073066556092
+DR (D·C@frozen random),bollinger,a2c,789,Return%,-4.65,-4.65
+DR (D·C@frozen random),bollinger,a2c,789,Sharpe,-0.157,-0.157
+DR (D·C@frozen random),bollinger,a2c,789,MaxDD%,-17.94,-17.94
+DR (D·C@frozen random),bollinger,a2c,789,Trades,43.0,54.0
+DR (D·C@frozen random),bollinger,a2c,789,Invested fraction (pp),97.86633588653034,97.63237510534977
+DR (D·C@frozen random),bollinger,a2c,1234,Return%,22.15,22.15
+DR (D·C@frozen random),bollinger,a2c,1234,Sharpe,1.358,1.358
+DR (D·C@frozen random),bollinger,a2c,1234,MaxDD%,-12.24,-12.24
+DR (D·C@frozen random),bollinger,a2c,1234,Trades,70.0,80.0
+DR (D·C@frozen random),bollinger,a2c,1234,Invested fraction (pp),97.23564740023164,96.94284275120863
+DR (D·C@frozen random),bollinger,ppo,42,Return%,9.42,9.42
+DR (D·C@frozen random),bollinger,ppo,42,Sharpe,0.66,0.66
+DR (D·C@frozen random),bollinger,ppo,42,MaxDD%,-10.9,-10.9
+DR (D·C@frozen random),bollinger,ppo,42,Trades,1073.0,1089.0
+DR (D·C@frozen random),bollinger,ppo,42,Invested fraction (pp),90.82271687672812,90.43878528923209
+DR (D·C@frozen random),bollinger,ppo,123,Return%,19.37,19.37
+DR (D·C@frozen random),bollinger,ppo,123,Sharpe,1.013,1.012
+DR (D·C@frozen random),bollinger,ppo,123,MaxDD%,-20.63,-20.63
+DR (D·C@frozen random),bollinger,ppo,123,Trades,555.0,569.0
+DR (D·C@frozen random),bollinger,ppo,123,Invested fraction (pp),91.7635996017775,91.38199273833311
+DR (D·C@frozen random),bollinger,ppo,456,Return%,23.66,23.66
+DR (D·C@frozen random),bollinger,ppo,456,Sharpe,1.128,1.128
+DR (D·C@frozen random),bollinger,ppo,456,MaxDD%,-21.35,-21.36
+DR (D·C@frozen random),bollinger,ppo,456,Trades,828.0,841.0
+DR (D·C@frozen random),bollinger,ppo,456,Invested fraction (pp),91.81666278888406,91.43250279654042
+DR (D·C@frozen random),bollinger,ppo,789,Return%,29.03,29.03
+DR (D·C@frozen random),bollinger,ppo,789,Sharpe,1.5,1.499
+DR (D·C@frozen random),bollinger,ppo,789,MaxDD%,-15.05,-15.04
+DR (D·C@frozen random),bollinger,ppo,789,Trades,925.0,942.0
+DR (D·C@frozen random),bollinger,ppo,789,Invested fraction (pp),85.77948377375142,85.39186573468633
+DR (D·C@frozen random),bollinger,ppo,1234,Return%,3.01,3.01
+DR (D·C@frozen random),bollinger,ppo,1234,Sharpe,0.253,0.253
+DR (D·C@frozen random),bollinger,ppo,1234,MaxDD%,-18.64,-18.64
+DR (D·C@frozen random),bollinger,ppo,1234,Trades,440.0,456.0
+DR (D·C@frozen random),bollinger,ppo,1234,Invested fraction (pp),94.0513371914527,93.70414300431888
+DR (D·C@frozen random),bollinger,sac,42,Return%,-7.4,-7.4
+DR (D·C@frozen random),bollinger,sac,42,Sharpe,-0.337,-0.337
+DR (D·C@frozen random),bollinger,sac,42,MaxDD%,-20.11,-20.11
+DR (D·C@frozen random),bollinger,sac,42,Trades,132.0,146.0
+DR (D·C@frozen random),bollinger,sac,42,Invested fraction (pp),99.32786707896814,99.03429804662059
+DR (D·C@frozen random),bollinger,sac,123,Return%,4.55,4.55
+DR (D·C@frozen random),bollinger,sac,123,Sharpe,0.343,0.343
+DR (D·C@frozen random),bollinger,sac,123,MaxDD%,-17.13,-17.13
+DR (D·C@frozen random),bollinger,sac,123,Trades,167.0,185.0
+DR (D·C@frozen random),bollinger,sac,123,Invested fraction (pp),97.77375379897765,97.46162428556867
+DR (D·C@frozen random),bollinger,sac,456,Return%,13.39,13.39
+DR (D·C@frozen random),bollinger,sac,456,Sharpe,0.902,0.902
+DR (D·C@frozen random),bollinger,sac,456,MaxDD%,-11.58,-11.58
+DR (D·C@frozen random),bollinger,sac,456,Trades,289.0,305.0
+DR (D·C@frozen random),bollinger,sac,456,Invested fraction (pp),98.49420661334977,98.17863252856657
+DR (D·C@frozen random),bollinger,sac,789,Return%,28.12,28.12
+DR (D·C@frozen random),bollinger,sac,789,Sharpe,1.584,1.584
+DR (D·C@frozen random),bollinger,sac,789,MaxDD%,-16.9,-16.9
+DR (D·C@frozen random),bollinger,sac,789,Trades,297.0,314.0
+DR (D·C@frozen random),bollinger,sac,789,Invested fraction (pp),98.18863191504789,97.98806265276727
+DR (D·C@frozen random),bollinger,sac,1234,Return%,4.97,4.97
+DR (D·C@frozen random),bollinger,sac,1234,Sharpe,0.353,0.353
+DR (D·C@frozen random),bollinger,sac,1234,MaxDD%,-18.14,-18.14
+DR (D·C@frozen random),bollinger,sac,1234,Trades,243.0,255.0
+DR (D·C@frozen random),bollinger,sac,1234,Invested fraction (pp),97.81495314487162,97.5905631904084
+RR (R·C@frozen random),moving_average,a2c,42,Return%,19.71,19.71
+RR (R·C@frozen random),moving_average,a2c,42,Sharpe,1.003,1.003
+RR (R·C@frozen random),moving_average,a2c,42,MaxDD%,-18.84,-18.84
+RR (R·C@frozen random),moving_average,a2c,42,Trades,35.0,51.0
+RR (R·C@frozen random),moving_average,a2c,42,Invested fraction (pp),98.65159659558958,98.51618390016486
+RR (R·C@frozen random),moving_average,a2c,123,Return%,13.59,13.59
+RR (R·C@frozen random),moving_average,a2c,123,Sharpe,0.726,0.726
+RR (R·C@frozen random),moving_average,a2c,123,MaxDD%,-21.75,-21.75
+RR (R·C@frozen random),moving_average,a2c,123,Trades,59.0,73.0
+RR (R·C@frozen random),moving_average,a2c,123,Invested fraction (pp),95.34746063601979,95.10829137642853
+RR (R·C@frozen random),moving_average,a2c,456,Return%,14.24,14.24
+RR (R·C@frozen random),moving_average,a2c,456,Sharpe,0.867,0.867
+RR (R·C@frozen random),moving_average,a2c,456,MaxDD%,-15.66,-15.66
+RR (R·C@frozen random),moving_average,a2c,456,Trades,36.0,49.0
+RR (R·C@frozen random),moving_average,a2c,456,Invested fraction (pp),99.15423174946154,98.86233113618982
+RR (R·C@frozen random),moving_average,a2c,789,Return%,23.08,23.08
+RR (R·C@frozen random),moving_average,a2c,789,Sharpe,1.327,1.327
+RR (R·C@frozen random),moving_average,a2c,789,MaxDD%,-16.8,-16.8
+RR (R·C@frozen random),moving_average,a2c,789,Trades,38.0,53.0
+RR (R·C@frozen random),moving_average,a2c,789,Invested fraction (pp),97.16216143888093,97.08868731227322
+RR (R·C@frozen random),moving_average,a2c,1234,Return%,19.4,19.4
+RR (R·C@frozen random),moving_average,a2c,1234,Sharpe,1.099,1.099
+RR (R·C@frozen random),moving_average,a2c,1234,MaxDD%,-16.58,-16.58
+RR (R·C@frozen random),moving_average,a2c,1234,Trades,77.0,90.0
+RR (R·C@frozen random),moving_average,a2c,1234,Invested fraction (pp),99.11705052084274,98.80130653693864
+RR (R·C@frozen random),moving_average,ppo,42,Return%,16.37,16.37
+RR (R·C@frozen random),moving_average,ppo,42,Sharpe,0.966,0.966
+RR (R·C@frozen random),moving_average,ppo,42,MaxDD%,-18.37,-18.37
+RR (R·C@frozen random),moving_average,ppo,42,Trades,603.0,620.0
+RR (R·C@frozen random),moving_average,ppo,42,Invested fraction (pp),91.02851892870348,90.66170713245003
+RR (R·C@frozen random),moving_average,ppo,123,Return%,36.33,36.33
+RR (R·C@frozen random),moving_average,ppo,123,Sharpe,1.63,1.63
+RR (R·C@frozen random),moving_average,ppo,123,MaxDD%,-18.09,-18.09
+RR (R·C@frozen random),moving_average,ppo,123,Trades,476.0,486.0
+RR (R·C@frozen random),moving_average,ppo,123,Invested fraction (pp),86.057968808885,85.6827812101427
+RR (R·C@frozen random),moving_average,ppo,456,Return%,11.48,11.48
+RR (R·C@frozen random),moving_average,ppo,456,Sharpe,0.957,0.957
+RR (R·C@frozen random),moving_average,ppo,456,MaxDD%,-7.06,-7.06
+RR (R·C@frozen random),moving_average,ppo,456,Trades,756.0,768.0
+RR (R·C@frozen random),moving_average,ppo,456,Invested fraction (pp),80.77225064762229,80.38236919468771
+RR (R·C@frozen random),moving_average,ppo,789,Return%,27.13,27.13
+RR (R·C@frozen random),moving_average,ppo,789,Sharpe,1.443,1.443
+RR (R·C@frozen random),moving_average,ppo,789,MaxDD%,-13.51,-13.51
+RR (R·C@frozen random),moving_average,ppo,789,Trades,642.0,655.0
+RR (R·C@frozen random),moving_average,ppo,789,Invested fraction (pp),82.48819987834094,82.10271169189218
+RR (R·C@frozen random),moving_average,ppo,1234,Return%,26.58,26.58
+RR (R·C@frozen random),moving_average,ppo,1234,Sharpe,1.48,1.48
+RR (R·C@frozen random),moving_average,ppo,1234,MaxDD%,-14.69,-14.68
+RR (R·C@frozen random),moving_average,ppo,1234,Trades,724.0,742.0
+RR (R·C@frozen random),moving_average,ppo,1234,Invested fraction (pp),86.0650402182641,85.67104472824238
+RR (R·C@frozen random),moving_average,sac,42,Return%,18.58,18.58
+RR (R·C@frozen random),moving_average,sac,42,Sharpe,1.048,1.048
+RR (R·C@frozen random),moving_average,sac,42,MaxDD%,-14.99,-14.99
+RR (R·C@frozen random),moving_average,sac,42,Trades,115.0,133.0
+RR (R·C@frozen random),moving_average,sac,42,Invested fraction (pp),98.644995850664,98.50383272913494
+RR (R·C@frozen random),moving_average,sac,123,Return%,14.6,14.6
+RR (R·C@frozen random),moving_average,sac,123,Sharpe,0.74,0.74
+RR (R·C@frozen random),moving_average,sac,123,MaxDD%,-23.47,-23.47
+RR (R·C@frozen random),moving_average,sac,123,Trades,197.0,210.0
+RR (R·C@frozen random),moving_average,sac,123,Invested fraction (pp),95.37048179210983,95.16597863037181
+RR (R·C@frozen random),moving_average,sac,456,Return%,28.78,28.78
+RR (R·C@frozen random),moving_average,sac,456,Sharpe,1.367,1.367
+RR (R·C@frozen random),moving_average,sac,456,MaxDD%,-18.04,-18.04
+RR (R·C@frozen random),moving_average,sac,456,Trades,165.0,178.0
+RR (R·C@frozen random),moving_average,sac,456,Invested fraction (pp),98.6384171710049,98.31623393338322
+RR (R·C@frozen random),moving_average,sac,789,Return%,1.27,1.27
+RR (R·C@frozen random),moving_average,sac,789,Sharpe,0.161,0.161
+RR (R·C@frozen random),moving_average,sac,789,MaxDD%,-17.85,-17.85
+RR (R·C@frozen random),moving_average,sac,789,Trades,131.0,146.0
+RR (R·C@frozen random),moving_average,sac,789,Invested fraction (pp),97.07094773417896,96.97293644620002
+RR (R·C@frozen random),moving_average,sac,1234,Return%,17.0,17.0
+RR (R·C@frozen random),moving_average,sac,1234,Sharpe,0.954,0.954
+RR (R·C@frozen random),moving_average,sac,1234,MaxDD%,-18.01,-18.0
+RR (R·C@frozen random),moving_average,sac,1234,Trades,102.0,115.0
+RR (R·C@frozen random),moving_average,sac,1234,Invested fraction (pp),99.19933116289681,98.88637684150922
+RR (R·C@frozen random),bollinger,a2c,42,Return%,9.66,9.66
+RR (R·C@frozen random),bollinger,a2c,42,Sharpe,0.638,0.638
+RR (R·C@frozen random),bollinger,a2c,42,MaxDD%,-17.13,-17.13
+RR (R·C@frozen random),bollinger,a2c,42,Trades,51.0,68.0
+RR (R·C@frozen random),bollinger,a2c,42,Invested fraction (pp),99.36545388069757,99.07820136376226
+RR (R·C@frozen random),bollinger,a2c,123,Return%,11.04,11.04
+RR (R·C@frozen random),bollinger,a2c,123,Sharpe,0.655,0.655
+RR (R·C@frozen random),bollinger,a2c,123,MaxDD%,-22.5,-22.5
+RR (R·C@frozen random),bollinger,a2c,123,Trades,59.0,71.0
+RR (R·C@frozen random),bollinger,a2c,123,Invested fraction (pp),98.04576864728578,97.74533793260926
+RR (R·C@frozen random),bollinger,a2c,456,Return%,18.88,18.88
+RR (R·C@frozen random),bollinger,a2c,456,Sharpe,1.055,1.055
+RR (R·C@frozen random),bollinger,a2c,456,MaxDD%,-16.92,-16.92
+RR (R·C@frozen random),bollinger,a2c,456,Trades,69.0,87.0
+RR (R·C@frozen random),bollinger,a2c,456,Invested fraction (pp),99.02759429201035,98.72919038506245
+RR (R·C@frozen random),bollinger,a2c,789,Return%,25.42,25.42
+RR (R·C@frozen random),bollinger,a2c,789,Sharpe,1.296,1.296
+RR (R·C@frozen random),bollinger,a2c,789,MaxDD%,-19.22,-19.22
+RR (R·C@frozen random),bollinger,a2c,789,Trades,32.0,49.0
+RR (R·C@frozen random),bollinger,a2c,789,Invested fraction (pp),98.41671785782225,98.28906549270472
+RR (R·C@frozen random),bollinger,a2c,1234,Return%,8.91,8.91
+RR (R·C@frozen random),bollinger,a2c,1234,Sharpe,0.578,0.578
+RR (R·C@frozen random),bollinger,a2c,1234,MaxDD%,-17.45,-17.45
+RR (R·C@frozen random),bollinger,a2c,1234,Trades,48.0,59.0
+RR (R·C@frozen random),bollinger,a2c,1234,Invested fraction (pp),97.86125641779431,97.62470339938773
+RR (R·C@frozen random),bollinger,ppo,42,Return%,13.05,13.05
+RR (R·C@frozen random),bollinger,ppo,42,Sharpe,0.909,0.909
+RR (R·C@frozen random),bollinger,ppo,42,MaxDD%,-12.36,-12.36
+RR (R·C@frozen random),bollinger,ppo,42,Trades,1223.0,1236.0
+RR (R·C@frozen random),bollinger,ppo,42,Invested fraction (pp),88.83560247847821,88.44864502179361
+RR (R·C@frozen random),bollinger,ppo,123,Return%,11.38,11.38
+RR (R·C@frozen random),bollinger,ppo,123,Sharpe,0.719,0.719
+RR (R·C@frozen random),bollinger,ppo,123,MaxDD%,-15.87,-15.87
+RR (R·C@frozen random),bollinger,ppo,123,Trades,1042.0,1058.0
+RR (R·C@frozen random),bollinger,ppo,123,Invested fraction (pp),90.48389779135742,90.09556438959596
+RR (R·C@frozen random),bollinger,ppo,456,Return%,13.31,13.31
+RR (R·C@frozen random),bollinger,ppo,456,Sharpe,0.85,0.85
+RR (R·C@frozen random),bollinger,ppo,456,MaxDD%,-15.68,-15.69
+RR (R·C@frozen random),bollinger,ppo,456,Trades,706.0,723.0
+RR (R·C@frozen random),bollinger,ppo,456,Invested fraction (pp),93.04156488605858,92.66174501550417
+RR (R·C@frozen random),bollinger,ppo,789,Return%,27.13,27.13
+RR (R·C@frozen random),bollinger,ppo,789,Sharpe,1.799,1.799
+RR (R·C@frozen random),bollinger,ppo,789,MaxDD%,-11.28,-11.28
+RR (R·C@frozen random),bollinger,ppo,789,Trades,1239.0,1252.0
+RR (R·C@frozen random),bollinger,ppo,789,Invested fraction (pp),81.58554052535872,81.19076101857638
+RR (R·C@frozen random),bollinger,ppo,1234,Return%,10.15,10.15
+RR (R·C@frozen random),bollinger,ppo,1234,Sharpe,0.613,0.613
+RR (R·C@frozen random),bollinger,ppo,1234,MaxDD%,-14.74,-14.75
+RR (R·C@frozen random),bollinger,ppo,1234,Trades,689.0,703.0
+RR (R·C@frozen random),bollinger,ppo,1234,Invested fraction (pp),90.49148903854856,90.11970694117049
+RR (R·C@frozen random),bollinger,sac,42,Return%,17.5,17.5
+RR (R·C@frozen random),bollinger,sac,42,Sharpe,0.845,0.845
+RR (R·C@frozen random),bollinger,sac,42,MaxDD%,-20.69,-20.69
+RR (R·C@frozen random),bollinger,sac,42,Trades,96.0,110.0
+RR (R·C@frozen random),bollinger,sac,42,Invested fraction (pp),99.29582291826104,99.00250287681001
+RR (R·C@frozen random),bollinger,sac,123,Return%,7.5,7.5
+RR (R·C@frozen random),bollinger,sac,123,Sharpe,0.542,0.542
+RR (R·C@frozen random),bollinger,sac,123,MaxDD%,-14.22,-14.21
+RR (R·C@frozen random),bollinger,sac,123,Trades,207.0,224.0
+RR (R·C@frozen random),bollinger,sac,123,Invested fraction (pp),98.3490189213585,98.06193390842861
+RR (R·C@frozen random),bollinger,sac,456,Return%,13.86,13.86
+RR (R·C@frozen random),bollinger,sac,456,Sharpe,0.944,0.943
+RR (R·C@frozen random),bollinger,sac,456,MaxDD%,-12.6,-12.6
+RR (R·C@frozen random),bollinger,sac,456,Trades,143.0,160.0
+RR (R·C@frozen random),bollinger,sac,456,Invested fraction (pp),99.3893121404673,99.13243365382603
+RR (R·C@frozen random),bollinger,sac,789,Return%,26.5,26.5
+RR (R·C@frozen random),bollinger,sac,789,Sharpe,1.449,1.449
+RR (R·C@frozen random),bollinger,sac,789,MaxDD%,-14.41,-14.42
+RR (R·C@frozen random),bollinger,sac,789,Trades,261.0,273.0
+RR (R·C@frozen random),bollinger,sac,789,Invested fraction (pp),97.87557433853479,97.6444102394426
+RR (R·C@frozen random),bollinger,sac,1234,Return%,32.81,32.81
+RR (R·C@frozen random),bollinger,sac,1234,Sharpe,1.781,1.781
+RR (R·C@frozen random),bollinger,sac,1234,MaxDD%,-16.97,-16.97
+RR (R·C@frozen random),bollinger,sac,1234,Trades,342.0,356.0
+RR (R·C@frozen random),bollinger,sac,1234,Invested fraction (pp),98.18517104545838,98.01334808453429
+"RD (R·C@daily, sparse path)",moving_average,a2c,42,Return%,19.66,19.66
+"RD (R·C@daily, sparse path)",moving_average,a2c,42,Sharpe,0.997,0.997
+"RD (R·C@daily, sparse path)",moving_average,a2c,42,MaxDD%,-18.84,-18.84
+"RD (R·C@daily, sparse path)",moving_average,a2c,42,Trades,37.0,53.0
+"RD (R·C@daily, sparse path)",moving_average,a2c,42,Invested fraction (pp),99.46023524064157,99.19253524756456
+"RD (R·C@daily, sparse path)",moving_average,a2c,123,Return%,17.48,17.48
+"RD (R·C@daily, sparse path)",moving_average,a2c,123,Sharpe,0.887,0.887
+"RD (R·C@daily, sparse path)",moving_average,a2c,123,MaxDD%,-21.72,-21.72
+"RD (R·C@daily, sparse path)",moving_average,a2c,123,Trades,68.0,82.0
+"RD (R·C@daily, sparse path)",moving_average,a2c,123,Invested fraction (pp),99.03378137852937,98.70714081106874
+"RD (R·C@daily, sparse path)",moving_average,a2c,456,Return%,14.39,14.39
+"RD (R·C@daily, sparse path)",moving_average,a2c,456,Sharpe,0.874,0.874
+"RD (R·C@daily, sparse path)",moving_average,a2c,456,MaxDD%,-15.67,-15.67
+"RD (R·C@daily, sparse path)",moving_average,a2c,456,Trades,36.0,49.0
+"RD (R·C@daily, sparse path)",moving_average,a2c,456,Invested fraction (pp),99.33859218959519,99.04651532721294
+"RD (R·C@daily, sparse path)",moving_average,a2c,789,Return%,25.39,25.39
+"RD (R·C@daily, sparse path)",moving_average,a2c,789,Sharpe,1.422,1.422
+"RD (R·C@daily, sparse path)",moving_average,a2c,789,MaxDD%,-16.81,-16.81
+"RD (R·C@daily, sparse path)",moving_average,a2c,789,Trades,38.0,53.0
+"RD (R·C@daily, sparse path)",moving_average,a2c,789,Invested fraction (pp),99.34218831698975,99.05083610420633
+"RD (R·C@daily, sparse path)",moving_average,a2c,1234,Return%,19.09,19.09
+"RD (R·C@daily, sparse path)",moving_average,a2c,1234,Sharpe,1.084,1.083
+"RD (R·C@daily, sparse path)",moving_average,a2c,1234,MaxDD%,-16.57,-16.57
+"RD (R·C@daily, sparse path)",moving_average,a2c,1234,Trades,87.0,100.0
+"RD (R·C@daily, sparse path)",moving_average,a2c,1234,Invested fraction (pp),99.1727842493997,98.85786050437183
+"RD (R·C@daily, sparse path)",moving_average,ppo,42,Return%,12.42,12.42
+"RD (R·C@daily, sparse path)",moving_average,ppo,42,Sharpe,0.764,0.764
+"RD (R·C@daily, sparse path)",moving_average,ppo,42,MaxDD%,-19.86,-19.86
+"RD (R·C@daily, sparse path)",moving_average,ppo,42,Trades,807.0,825.0
+"RD (R·C@daily, sparse path)",moving_average,ppo,42,Invested fraction (pp),95.62281547113997,95.24538124075112
+"RD (R·C@daily, sparse path)",moving_average,ppo,123,Return%,35.26,35.26
+"RD (R·C@daily, sparse path)",moving_average,ppo,123,Sharpe,1.526,1.526
+"RD (R·C@daily, sparse path)",moving_average,ppo,123,MaxDD%,-22.2,-22.2
+"RD (R·C@daily, sparse path)",moving_average,ppo,123,Trades,576.0,590.0
+"RD (R·C@daily, sparse path)",moving_average,ppo,123,Invested fraction (pp),95.5684328228828,95.19332157308338
+"RD (R·C@daily, sparse path)",moving_average,ppo,456,Return%,14.77,14.77
+"RD (R·C@daily, sparse path)",moving_average,ppo,456,Sharpe,0.91,0.91
+"RD (R·C@daily, sparse path)",moving_average,ppo,456,MaxDD%,-14.55,-14.55
+"RD (R·C@daily, sparse path)",moving_average,ppo,456,Trades,943.0,955.0
+"RD (R·C@daily, sparse path)",moving_average,ppo,456,Invested fraction (pp),92.82120685075223,92.43532222465389
+"RD (R·C@daily, sparse path)",moving_average,ppo,789,Return%,22.51,22.51
+"RD (R·C@daily, sparse path)",moving_average,ppo,789,Sharpe,1.051,1.051
+"RD (R·C@daily, sparse path)",moving_average,ppo,789,MaxDD%,-22.3,-22.3
+"RD (R·C@daily, sparse path)",moving_average,ppo,789,Trades,821.0,832.0
+"RD (R·C@daily, sparse path)",moving_average,ppo,789,Invested fraction (pp),94.27607422758506,93.89628500069044
+"RD (R·C@daily, sparse path)",moving_average,ppo,1234,Return%,19.98,19.98
+"RD (R·C@daily, sparse path)",moving_average,ppo,1234,Sharpe,1.081,1.081
+"RD (R·C@daily, sparse path)",moving_average,ppo,1234,MaxDD%,-18.06,-18.06
+"RD (R·C@daily, sparse path)",moving_average,ppo,1234,Trades,987.0,1005.0
+"RD (R·C@daily, sparse path)",moving_average,ppo,1234,Invested fraction (pp),93.91909856729022,93.5360272176736
+"RD (R·C@daily, sparse path)",moving_average,sac,42,Return%,18.44,18.44
+"RD (R·C@daily, sparse path)",moving_average,sac,42,Sharpe,1.026,1.025
+"RD (R·C@daily, sparse path)",moving_average,sac,42,MaxDD%,-14.83,-14.82
+"RD (R·C@daily, sparse path)",moving_average,sac,42,Trades,148.0,167.0
+"RD (R·C@daily, sparse path)",moving_average,sac,42,Invested fraction (pp),99.44938509508052,99.17906914662703
+"RD (R·C@daily, sparse path)",moving_average,sac,123,Return%,8.46,8.46
+"RD (R·C@daily, sparse path)",moving_average,sac,123,Sharpe,0.465,0.465
+"RD (R·C@daily, sparse path)",moving_average,sac,123,MaxDD%,-26.44,-26.44
+"RD (R·C@daily, sparse path)",moving_average,sac,123,Trades,454.0,470.0
+"RD (R·C@daily, sparse path)",moving_average,sac,123,Invested fraction (pp),99.0134260796275,98.69603148941727
+"RD (R·C@daily, sparse path)",moving_average,sac,456,Return%,33.23,33.23
+"RD (R·C@daily, sparse path)",moving_average,sac,456,Sharpe,1.473,1.473
+"RD (R·C@daily, sparse path)",moving_average,sac,456,MaxDD%,-18.78,-18.78
+"RD (R·C@daily, sparse path)",moving_average,sac,456,Trades,248.0,261.0
+"RD (R·C@daily, sparse path)",moving_average,sac,456,Invested fraction (pp),99.02677121189522,98.70496191483628
+"RD (R·C@daily, sparse path)",moving_average,sac,789,Return%,5.04,5.04
+"RD (R·C@daily, sparse path)",moving_average,sac,789,Sharpe,0.356,0.356
+"RD (R·C@daily, sparse path)",moving_average,sac,789,MaxDD%,-18.0,-18.0
+"RD (R·C@daily, sparse path)",moving_average,sac,789,Trades,235.0,251.0
+"RD (R·C@daily, sparse path)",moving_average,sac,789,Invested fraction (pp),99.31973950938236,99.02315160254545
+"RD (R·C@daily, sparse path)",moving_average,sac,1234,Return%,15.97,15.97
+"RD (R·C@daily, sparse path)",moving_average,sac,1234,Sharpe,0.898,0.898
+"RD (R·C@daily, sparse path)",moving_average,sac,1234,MaxDD%,-17.88,-17.88
+"RD (R·C@daily, sparse path)",moving_average,sac,1234,Trades,157.0,170.0
+"RD (R·C@daily, sparse path)",moving_average,sac,1234,Invested fraction (pp),99.23611174322025,98.92374860386052
+"RD (R·C@daily, sparse path)",bollinger,a2c,42,Return%,9.66,9.66
+"RD (R·C@daily, sparse path)",bollinger,a2c,42,Sharpe,0.638,0.638
+"RD (R·C@daily, sparse path)",bollinger,a2c,42,MaxDD%,-17.13,-17.13
+"RD (R·C@daily, sparse path)",bollinger,a2c,42,Trades,51.0,68.0
+"RD (R·C@daily, sparse path)",bollinger,a2c,42,Invested fraction (pp),99.36545388069757,99.07820136376226
+"RD (R·C@daily, sparse path)",bollinger,a2c,123,Return%,11.74,11.74
+"RD (R·C@daily, sparse path)",bollinger,a2c,123,Sharpe,0.688,0.688
+"RD (R·C@daily, sparse path)",bollinger,a2c,123,MaxDD%,-22.38,-22.38
+"RD (R·C@daily, sparse path)",bollinger,a2c,123,Trades,62.0,74.0
+"RD (R·C@daily, sparse path)",bollinger,a2c,123,Invested fraction (pp),99.27676716357348,98.97438006548819
+"RD (R·C@daily, sparse path)",bollinger,a2c,456,Return%,18.28,18.28
+"RD (R·C@daily, sparse path)",bollinger,a2c,456,Sharpe,1.024,1.024
+"RD (R·C@daily, sparse path)",bollinger,a2c,456,MaxDD%,-16.91,-16.91
+"RD (R·C@daily, sparse path)",bollinger,a2c,456,Trades,66.0,84.0
+"RD (R·C@daily, sparse path)",bollinger,a2c,456,Invested fraction (pp),99.31336031915002,99.01607198382438
+"RD (R·C@daily, sparse path)",bollinger,a2c,789,Return%,24.35,24.35
+"RD (R·C@daily, sparse path)",bollinger,a2c,789,Sharpe,1.249,1.248
+"RD (R·C@daily, sparse path)",bollinger,a2c,789,MaxDD%,-19.16,-19.16
+"RD (R·C@daily, sparse path)",bollinger,a2c,789,Trades,32.0,49.0
+"RD (R·C@daily, sparse path)",bollinger,a2c,789,Invested fraction (pp),99.47208310162833,99.20878076687991
+"RD (R·C@daily, sparse path)",bollinger,a2c,1234,Return%,7.71,7.71
+"RD (R·C@daily, sparse path)",bollinger,a2c,1234,Sharpe,0.514,0.514
+"RD (R·C@daily, sparse path)",bollinger,a2c,1234,MaxDD%,-17.43,-17.43
+"RD (R·C@daily, sparse path)",bollinger,a2c,1234,Trades,44.0,55.0
+"RD (R·C@daily, sparse path)",bollinger,a2c,1234,Invested fraction (pp),99.13871263579699,98.81989530017046
+"RD (R·C@daily, sparse path)",bollinger,ppo,42,Return%,12.04,12.04
+"RD (R·C@daily, sparse path)",bollinger,ppo,42,Sharpe,0.837,0.837
+"RD (R·C@daily, sparse path)",bollinger,ppo,42,MaxDD%,-12.91,-12.92
+"RD (R·C@daily, sparse path)",bollinger,ppo,42,Trades,1506.0,1519.0
+"RD (R·C@daily, sparse path)",bollinger,ppo,42,Invested fraction (pp),91.52765246787091,91.14263786949063
+"RD (R·C@daily, sparse path)",bollinger,ppo,123,Return%,9.78,9.78
+"RD (R·C@daily, sparse path)",bollinger,ppo,123,Sharpe,0.617,0.617
+"RD (R·C@daily, sparse path)",bollinger,ppo,123,MaxDD%,-17.96,-17.97
+"RD (R·C@daily, sparse path)",bollinger,ppo,123,Trades,1135.0,1151.0
+"RD (R·C@daily, sparse path)",bollinger,ppo,123,Invested fraction (pp),93.97920483964964,93.59892727349553
+"RD (R·C@daily, sparse path)",bollinger,ppo,456,Return%,11.01,11.01
+"RD (R·C@daily, sparse path)",bollinger,ppo,456,Sharpe,0.733,0.732
+"RD (R·C@daily, sparse path)",bollinger,ppo,456,MaxDD%,-15.64,-15.64
+"RD (R·C@daily, sparse path)",bollinger,ppo,456,Trades,846.0,863.0
+"RD (R·C@daily, sparse path)",bollinger,ppo,456,Invested fraction (pp),94.92619427459012,94.54736417910188
+"RD (R·C@daily, sparse path)",bollinger,ppo,789,Return%,22.2,22.2
+"RD (R·C@daily, sparse path)",bollinger,ppo,789,Sharpe,1.258,1.258
+"RD (R·C@daily, sparse path)",bollinger,ppo,789,MaxDD%,-17.16,-17.17
+"RD (R·C@daily, sparse path)",bollinger,ppo,789,Trades,1304.0,1317.0
+"RD (R·C@daily, sparse path)",bollinger,ppo,789,Invested fraction (pp),88.01677992482477,87.624100114162
+"RD (R·C@daily, sparse path)",bollinger,ppo,1234,Return%,8.55,8.55
+"RD (R·C@daily, sparse path)",bollinger,ppo,1234,Sharpe,0.527,0.527
+"RD (R·C@daily, sparse path)",bollinger,ppo,1234,MaxDD%,-16.32,-16.32
+"RD (R·C@daily, sparse path)",bollinger,ppo,1234,Trades,808.0,822.0
+"RD (R·C@daily, sparse path)",bollinger,ppo,1234,Invested fraction (pp),93.80816204328565,93.42780960077633
+"RD (R·C@daily, sparse path)",bollinger,sac,42,Return%,17.9,17.9
+"RD (R·C@daily, sparse path)",bollinger,sac,42,Sharpe,0.855,0.855
+"RD (R·C@daily, sparse path)",bollinger,sac,42,MaxDD%,-20.75,-20.75
+"RD (R·C@daily, sparse path)",bollinger,sac,42,Trades,89.0,103.0
+"RD (R·C@daily, sparse path)",bollinger,sac,42,Invested fraction (pp),99.2953192404386,99.00199680434379
+"RD (R·C@daily, sparse path)",bollinger,sac,123,Return%,9.42,9.42
+"RD (R·C@daily, sparse path)",bollinger,sac,123,Sharpe,0.661,0.661
+"RD (R·C@daily, sparse path)",bollinger,sac,123,MaxDD%,-13.05,-13.04
+"RD (R·C@daily, sparse path)",bollinger,sac,123,Trades,217.0,234.0
+"RD (R·C@daily, sparse path)",bollinger,sac,123,Invested fraction (pp),99.39135648999923,99.10345822062622
+"RD (R·C@daily, sparse path)",bollinger,sac,456,Return%,10.28,10.28
+"RD (R·C@daily, sparse path)",bollinger,sac,456,Sharpe,0.722,0.722
+"RD (R·C@daily, sparse path)",bollinger,sac,456,MaxDD%,-11.66,-11.66
+"RD (R·C@daily, sparse path)",bollinger,sac,456,Trades,169.0,186.0
+"RD (R·C@daily, sparse path)",bollinger,sac,456,Invested fraction (pp),99.49422576454945,99.23751890371737
+"RD (R·C@daily, sparse path)",bollinger,sac,789,Return%,28.19,28.19
+"RD (R·C@daily, sparse path)",bollinger,sac,789,Sharpe,1.467,1.466
+"RD (R·C@daily, sparse path)",bollinger,sac,789,MaxDD%,-15.28,-15.29
+"RD (R·C@daily, sparse path)",bollinger,sac,789,Trades,292.0,304.0
+"RD (R·C@daily, sparse path)",bollinger,sac,789,Invested fraction (pp),99.17422173817658,98.85977257796839
+"RD (R·C@daily, sparse path)",bollinger,sac,1234,Return%,33.34,33.34
+"RD (R·C@daily, sparse path)",bollinger,sac,1234,Sharpe,1.845,1.843
+"RD (R·C@daily, sparse path)",bollinger,sac,1234,MaxDD%,-15.6,-15.6
+"RD (R·C@daily, sparse path)",bollinger,sac,1234,Trades,399.0,413.0
+"RD (R·C@daily, sparse path)",bollinger,sac,1234,Invested fraction (pp),99.36030082631355,99.07839639459613

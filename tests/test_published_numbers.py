@@ -1,7 +1,7 @@
 """Recompute the published numbers from the saved result tables and compare them with the saved values.
 
-The seed-level and run-level result tables are not stored in Git (see README). Each test is skipped
-when its input files are missing.
+The result tables are stored in Git (see "Result tables" in the README). A test is skipped when its
+input files are missing.
 """
 import sys
 from pathlib import Path

@@ -88,8 +88,8 @@ training cells. Evaluation and figures do not need a GPU.
 - `dow_1_data.ipynb` … `dow_7_trading_date_fraction.ipynb`: the experiments, in order
 - `utils/`: data preparation, training, evaluation, statistics and figures
 - `tests/`: tests, including a check that recomputes the published numbers
-- `data/dow/dow_chovtd_2009-01-01_to_2026-01-01.csv`: the daily prices used in the paper (30 stocks, 2 January 2009 to 31 December 2025, from Yahoo Finance). `dow_1_data.ipynb` builds the 11 datasets from this file
-- `tables_mv2boll/trading_date_fraction/v1/`: results of the trading-date fraction experiment
+- `data/dow/dow_chovtd_2009-01-01_to_2026-01-01.csv`: the daily prices used in the paper (30 stocks, January 2, 2009, to December 31, 2025, from Yahoo Finance). `dow_1_data.ipynb` builds the 11 datasets from this file
+- `tables_mv2boll/`, `imgs/`: result tables by run and by seed, and the values shown in the figures (see [Result tables](#result-tables))
 - `supplementary/`: Supplementary Tables S1 and S2 of the paper
 - `tdf_explorer/`: browser view of the trading-date fraction results (`uv run --frozen python -m tdf_explorer.server`)
 
@@ -107,15 +107,24 @@ The date in a file name is the end of the training period: `2020-02-01` for W1, 
 
 `results/dow/experiment_smrsc_trg_v1/schedules/` holds the random dates: the test-period files and `schedule_manifest.csv`, which lists every selected date. `results/dow/experiment_tdf_v1/schedules/` holds the dates of the trading-date fraction experiment.
 
+### Result tables
+
+These tables hold the results in the paper. `tests/test_published_numbers.py` recomputes the published numbers from them.
+
+| File or folder | Content |
+|---|---|
+| `tables_mv2boll/valuation_reconcile/v1/2x2/`, `ladder/` | Return, Sharpe ratio, drawdown and trades by seed for the training and trading schedules |
+| `tables_mv2boll/valuation_reconcile/v1/metrics_table.csv` | Average results by dataset, including the daily benchmark |
+| `tables_mv2boll/valuation_reconcile/v1/valuation_runs.csv` | Every rerun model with the original (`legacy`) and the `corrected` daily valuation. The paper uses `corrected` |
+| `tables_mv2boll/valuation_reconcile/v1/exposure_*.csv` | Invested share, trading cost and market beta by seed. `tables_mv2boll/exposure_dd_ee_rr_dr_seedlevel.csv` is the same table before the valuation correction |
+| `tables_mv2boll/trading_date_fraction/v1/` | Trading-date fraction experiment: all runs (`tdf_runs.csv`, `tdf_runs_benchmark.csv`), averages and tests |
+| `tables_mv2boll/w1/`, `w3/`, `w4/` | Retained dates and state size, used for input retention |
+| `imgs/mv2boll/descriptive/corrected_valuation/` | Values shown in the figures |
+
 ### Not in the repository
 
-Results by run and by seed are not stored in Git. The notebooks and commands below create them in `$FINRL_PATH`, `tables_mv2boll/` and `imgs/`. Three inputs are neither in Git nor created by this code:
-
-| File | Needed by |
-|---|---|
-| Training-period files of the random dates | training new random-date models in `dow_5` |
-| `tables_mv2boll/exposure_dd_ee_rr_dr_seedlevel.csv` | `valuation_reconcile exposure` |
-| `tables_mv2boll/trading_date_fraction/v1/tdf_valuation_changes_w3.csv` | the last table in `dow_7` |
+- **Other output.** Logs, plots and intermediate tables are not in Git. The notebooks and commands below write them to `$FINRL_PATH`, `tables_mv2boll/` and `imgs/`.
+- **Training-period files of the random dates** (166 MB). You need them only to train new random-date models on `Triggers` in `dow_5`. Their dates and seeds are in `schedule_manifest.csv`, and `build_placebo_split` in `dow_5` rebuilds the files from them.
 
 ## Names in the code and in the paper
 

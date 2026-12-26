@@ -1,0 +1,25 @@
+policy,family,window,dataset,checkpoint_dir,run_name_pattern,n_indicator_cols,indicator_cols,state_size,n_checkpoints_ok
+D·I,moving_average,w1 (2020),mv2,experiment_1,dow_chlovtd_mv2_2009-01-01_to_2020-02-01_{algo}_s{seed},2,close_60_sma;close_30_sma,121,15
+D·I,moving_average,w4 (2022),mv2,experiment_1,dow_chlovtd_mv2_2009-01-01_to_2021-12-01_{algo}_s{seed},2,close_60_sma;close_30_sma,121,15
+D·I,moving_average,w3 (2025),mv2,experiment_1,dow_chlovtd_mv2_2009-01-01_to_2024-12-01_{algo}_s{seed},2,close_60_sma;close_30_sma,121,15
+D·C,moving_average,w1 (2020),mvx2,experiment_1,dow_chlovtd_mvx2_2009-01-01_to_2020-02-01_{algo}_s{seed},4,close_60_sma;close_30_sma;close_30_sma_xu_close_60_sma;close_30_sma_xd_close_60_sma,181,15
+D·C,moving_average,w4 (2022),mvx2,experiment_1,dow_chlovtd_mvx2_2009-01-01_to_2021-12-01_{algo}_s{seed},4,close_60_sma;close_30_sma;close_30_sma_xu_close_60_sma;close_30_sma_xd_close_60_sma,181,15
+D·C,moving_average,w3 (2025),mvx2,experiment_1,dow_chlovtd_mvx2_2009-01-01_to_2024-12-01_{algo}_s{seed},4,close_60_sma;close_30_sma;close_30_sma_xu_close_60_sma;close_30_sma_xd_close_60_sma,181,15
+E·C,moving_average,w1 (2020),flt_mvx2,experiment_1,dow_chlovtd_flt_mvx2_2009-01-01_to_2020-02-01_{algo}_s{seed},4,close_60_sma;close_30_sma;close_30_sma_xu_close_60_sma;close_30_sma_xd_close_60_sma,181,15
+E·C,moving_average,w4 (2022),flt_mvx2,experiment_1,dow_chlovtd_flt_mvx2_2009-01-01_to_2021-12-01_{algo}_s{seed},4,close_60_sma;close_30_sma;close_30_sma_xu_close_60_sma;close_30_sma_xd_close_60_sma,181,15
+E·C,moving_average,w3 (2025),flt_mvx2,experiment_1,dow_chlovtd_flt_mvx2_2009-01-01_to_2024-12-01_{algo}_s{seed},4,close_60_sma;close_30_sma;close_30_sma_xu_close_60_sma;close_30_sma_xd_close_60_sma,181,15
+R·C,moving_average,w1 (2020),flt_mvx2,experiment_smrsc_hybrid_v1,dow_chlovtd_placebo_hybrid_moving_average_2009-01-01_to_2020-02-01_{algo}_s{seed},4,close_60_sma;close_30_sma;close_30_sma_xu_close_60_sma;close_30_sma_xd_close_60_sma,181,15
+R·C,moving_average,w4 (2022),flt_mvx2,experiment_smrsc_hybrid_v1,dow_chlovtd_placebo_hybrid_moving_average_2009-01-01_to_2021-12-01_{algo}_s{seed},4,close_60_sma;close_30_sma;close_30_sma_xu_close_60_sma;close_30_sma_xd_close_60_sma,181,15
+R·C,moving_average,w3 (2025),flt_mvx2,experiment_smrsc_hybrid_v1,dow_chlovtd_placebo_hybrid_moving_average_2009-01-01_to_2024-12-01_{algo}_s{seed},4,close_60_sma;close_30_sma;close_30_sma_xu_close_60_sma;close_30_sma_xd_close_60_sma,181,15
+D·I,bollinger,w1 (2020),boll,experiment_1,dow_chlovtd_boll_2009-01-01_to_2020-02-01_{algo}_s{seed},2,boll_ub;boll_lb,121,15
+D·I,bollinger,w4 (2022),boll,experiment_1,dow_chlovtd_boll_2009-01-01_to_2021-12-01_{algo}_s{seed},2,boll_ub;boll_lb,121,15
+D·I,bollinger,w3 (2025),boll,experiment_1,dow_chlovtd_boll_2009-01-01_to_2024-12-01_{algo}_s{seed},2,boll_ub;boll_lb,121,15
+D·C,bollinger,w1 (2020),bollx,experiment_1,dow_chlovtd_bollx_2009-01-01_to_2020-02-01_{algo}_s{seed},4,boll_ub;boll_lb;close_xu_boll_lb;close_xu_boll_ub,181,15
+D·C,bollinger,w4 (2022),bollx,experiment_1,dow_chlovtd_bollx_2009-01-01_to_2021-12-01_{algo}_s{seed},4,boll_ub;boll_lb;close_xu_boll_lb;close_xu_boll_ub,181,15
+D·C,bollinger,w3 (2025),bollx,experiment_1,dow_chlovtd_bollx_2009-01-01_to_2024-12-01_{algo}_s{seed},4,boll_ub;boll_lb;close_xu_boll_lb;close_xu_boll_ub,181,15
+E·C,bollinger,w1 (2020),flt_bollx,experiment_1,dow_chlovtd_flt_bollx_2009-01-01_to_2020-02-01_{algo}_s{seed},4,boll_ub;boll_lb;close_xu_boll_lb;close_xu_boll_ub,181,15
+E·C,bollinger,w4 (2022),flt_bollx,experiment_1,dow_chlovtd_flt_bollx_2009-01-01_to_2021-12-01_{algo}_s{seed},4,boll_ub;boll_lb;close_xu_boll_lb;close_xu_boll_ub,181,15
+E·C,bollinger,w3 (2025),flt_bollx,experiment_1,dow_chlovtd_flt_bollx_2009-01-01_to_2024-12-01_{algo}_s{seed},4,boll_ub;boll_lb;close_xu_boll_lb;close_xu_boll_ub,181,15
+R·C,bollinger,w1 (2020),flt_bollx,experiment_smrsc_hybrid_v1,dow_chlovtd_placebo_hybrid_bollinger_2009-01-01_to_2020-02-01_{algo}_s{seed},4,boll_ub;boll_lb;close_xu_boll_lb;close_xu_boll_ub,181,15
+R·C,bollinger,w4 (2022),flt_bollx,experiment_smrsc_hybrid_v1,dow_chlovtd_placebo_hybrid_bollinger_2009-01-01_to_2021-12-01_{algo}_s{seed},4,boll_ub;boll_lb;close_xu_boll_lb;close_xu_boll_ub,181,15
+R·C,bollinger,w3 (2025),flt_bollx,experiment_smrsc_hybrid_v1,dow_chlovtd_placebo_hybrid_bollinger_2009-01-01_to_2024-12-01_{algo}_s{seed},4,boll_ub;boll_lb;close_xu_boll_lb;close_xu_boll_ub,181,15
