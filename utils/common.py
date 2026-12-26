@@ -109,7 +109,7 @@ def build_full_price_wide(df):
     """
     Pivot a full daily FinRL-format dataframe (date, tic, close, ...) into a
     (date x ticker) close-price matrix, DatetimeIndex-sorted -- the calendar/price
-    source reconstruct_daily_curve() marks sparse curves to market against.
+    source that reconstruct_daily_curve() uses to value a portfolio between trading dates.
     """
     tickers = sorted(df["tic"].unique())
     wide = df.pivot(index="date", columns="tic", values="close")[tickers]
@@ -120,18 +120,18 @@ def build_full_price_wide(df):
 def reconstruct_daily_curve(date_memory, state_memory, stock_dim, initial_amount,
                              full_price_wide, full_dates):
     """
-    Rebuild a full daily-calendar equity curve from a sparse (filtered/trigger-only)
-    rollout. Between two consecutive decision dates the agent's position is flat (no
-    trades happen on the skipped days -- the filtered environment never presents them),
+    Rebuild the daily value curve of a run that trades on selected dates only (crossover or
+    random dates). Between two consecutive decision dates the agent's position is flat (no
+    trades happen on the skipped days -- the environment never presents them),
     so the true mark-to-market value on those skipped days is exactly reconstructable:
     carry the holdings forward from state_memory and reprice against the real daily
     close. This is exact, not an approximation -- it fixes a real bug where computing
-    metrics directly off the sparse curve treats every row as one consecutive trading
+    metrics directly from the values on selected dates treats every row as one consecutive trading
     day, inflating annualized Sharpe/CAGR/Volatility by roughly sqrt(gap) and truncating
-    the measured period wherever the sparse schedule ends early.
+    the measured period wherever the schedule ends early.
 
     Reconstructs across the ENTIRE full_dates calendar, not just from the schedule's own
-    first date -- a sparse schedule commonly starts a few days after the true calendar
+    first date -- a crossover or random schedule commonly starts a few days after the true calendar
     start, and curves being compared must span the identical calendar to be comparable.
     Cash-only before the first selected decision date; holdings held between selected
     dates; holdings marked to market every trading day; holdings carried to the common
@@ -308,8 +308,8 @@ def legacy_invested_fraction_series(date_memory, state_memory, stock_dim, initia
 def run_prediction_vecnorm_reconstructed(model_path, vecnorm_path, algo_cls, sparse_df, indicators,
                                           full_price_wide, full_dates, device="cpu"):
     """
-    Like run_prediction_vecnorm, but for a FILTERED/sparse eval_df: evaluates the model
-    on its own sparse schedule only (never the full daily calendar as the action
+    Like run_prediction_vecnorm, but for selected trading dates: evaluates the model
+    on these dates only (never the full daily calendar as the action
     environment), then reconstructs a full daily equity curve via reconstruct_daily_curve
     for a fair, gap-aware metric comparison against full-daily curves. Also returns a
     (date x ticker) holdings-levels frame for trade-stats -- NOT the same shape as
@@ -395,7 +395,7 @@ def compute_exposure_and_cost(positions_df, full_price_wide, full_dates, total_v
                                cost_pct=0.001):
     """
     Reconstruct mean daily invested fraction and total transaction cost from a
-    holdings-levels frame (as cached in actions_store / produced by
+    holdings-levels frame (as produced by
     run_prediction_vecnorm_reconstructed or actions_to_positions). Works for both
     sparse (filtered-schedule) and dense (daily) positions_df: both carry a synthetic
     all-zero opening row one step before the first real trade date, which anchors
@@ -455,13 +455,6 @@ def compute_exposure_and_cost(positions_df, full_price_wide, full_dates, total_v
     return float(invested_fraction.mean()), total_cost
 
 
-def read_csv(path):
-    """Load CSV and set index correctly"""
-    df = pd.read_csv(path)
-    df = df.set_index(df.columns[0])
-    df.index.names = ['']
-    return df
-
 def make_env_kwargs(df, indicators):
     """Create environment kwargs from df and indicator list"""
     stock_dimension = len(df.tic.unique())
@@ -485,39 +478,33 @@ def make_env_kwargs(df, indicators):
     }
     
 
-def filter_x(df):
-    df_cp = df.copy()
-    bool_cols = df.select_dtypes(include=["bool", "boolean"]).columns
-    df_cp[bool_cols] = df[bool_cols].astype(int)  # transforming not transformed df booleans 
-    filtered_df = df_cp[df_cp[bool_cols].any(axis=1)]
-    return filtered_df
 
 def filter_x_keep_all_companies(df):
     """
-    Filter to keep dates where ANY company has a trigger,
+    Keep the crossover dates: dates on which ANY company has a crossover,
     but keep ALL companies for those dates.
 
     Parameters:
     -----------
     df : pd.DataFrame
-        DataFrame with date, tic (ticker), OHLCV data, and boolean trigger columns
+        DataFrame with date, tic (ticker), OHLCV data, and boolean crossover columns
 
     Returns:
     --------
     pd.DataFrame
-        Filtered DataFrame containing ALL companies on dates where any trigger occurred
+        Filtered DataFrame containing ALL companies on dates with at least one crossover
         Boolean columns preserve their original True/False values per company
     """
-    # Identify boolean columns (trigger indicators)
+    # Crossover columns
     bool_cols = df.select_dtypes(include=["bool", "boolean"]).columns
 
-    # For each date, check if ANY company has ANY trigger
+    # For each date, check if ANY company has ANY crossover
     # Group by date and check if any boolean column is True for any company on that date
     dates_with_triggers = df.groupby('date')[bool_cols].apply(
         lambda x: x.any().any()  # First .any() checks across columns, second across rows
     )
 
-    # Get the dates where at least one trigger occurred
+    # Dates with at least one crossover
     trigger_dates = dates_with_triggers[dates_with_triggers].index.tolist()
 
     # Filter to keep ALL companies on those dates
@@ -567,14 +554,14 @@ def make_window_data(
     """
     Slice pre-generated datasets into walk-forward train/test windows.
 
-    Imports WINDOWS from dow_1_train (single source of truth for window dates).
+    The window dates come from WINDOWS in utils/config.py.
 
     Parameters
     ----------
     dataset_names : list[str]
         Names of datasets to load, e.g. ['mvx', 'bollx', 'flt_bollx'].
     windows : list[str], optional
-        Which windows to produce. Default: all windows defined in dow_1_train.WINDOWS.
+        Which windows to produce. Default: all windows in utils/config.py.
     splits : list[str], optional
         Which splits to produce: 'train', 'test', or both. Default: ['train', 'test'].
     cvtd : bool
@@ -660,7 +647,7 @@ def filter_date_range(df, start_date='2020-01-01', end_date='2021-02-01', tic='a
 
 
 # ============================================================================
-# Baseline Benchmark Functions (for down_3_backtest.ipynb Section 8)
+# Financial benchmarks (dow_3_backtest.ipynb)
 # ============================================================================
 
 def get_etf_baseline(ticker, test_start, test_end, initial_amount=1_000_000):
@@ -796,302 +783,9 @@ def compute_ew_bh(test_df, initial_amount=1_000_000):
     return equity.rename("EW_DJ30_BH"), ret_pct, missing
 
 
-def compute_solo_mvx(test_df, initial_amount=1_000_000, cost_bps=0.001):
-    """
-    Rule-based (non-RL) strategy: Buy on EMA-5 > SMA-20 golden cross,
-    sell on death cross. Equal-weight among 'long' stocks.
-
-    Parameters
-    ----------
-    test_df : pd.DataFrame
-        Test period with mvx trigger signals (close_5_ema_xu_close_20_sma, close_5_ema_xd_close_20_sma)
-    initial_amount : float
-        Initial capital
-    cost_bps : float
-        Transaction cost (default 0.001 = 10bps)
-
-    Returns
-    -------
-    pd.Series
-        Date-indexed equity curve
-    """
-    prices   = test_df.pivot(index="date", columns="tic", values="close")
-    buy_sig  = test_df.pivot(index="date", columns="tic",
-                              values="close_5_ema_xu_close_20_sma").fillna(False)
-    sell_sig = test_df.pivot(index="date", columns="tic",
-                              values="close_5_ema_xd_close_20_sma").fillna(False)
-
-    # Cumulative position: 1=long, 0=out
-    state = pd.Series(0, index=prices.columns)
-    positions = []
-    for date in prices.index:
-        state[buy_sig.loc[date].astype(bool)]  = 1
-        state[sell_sig.loc[date].astype(bool)] = 0
-        positions.append(state.copy())
-
-    position = pd.DataFrame(positions, index=prices.index)
-    active   = position.sum(axis=1).replace(0, np.nan)
-    weights  = position.div(active, axis=0).fillna(0)
-    daily_ret = prices.pct_change().fillna(0)
-    turnover  = position.diff().abs().sum(axis=1) / position.shape[1]
-    port_ret  = (weights * daily_ret).sum(axis=1) - turnover * cost_bps
-
-    return ((1 + port_ret).cumprod() * initial_amount).rename("Solo_MVX")
-
-
-def compute_solo_bollx(test_df, initial_amount=1_000_000, cost_bps=0.001):
-    """
-    Rule-based (non-RL) strategy: Buy on price break above lower Bollinger Band,
-    sell on price break above upper Band. Equal-weight among 'long' stocks.
-
-    Parameters
-    ----------
-    test_df : pd.DataFrame
-        Test period with bollx trigger signals (close_xu_boll_lb, close_xu_boll_ub)
-    initial_amount : float
-        Initial capital
-    cost_bps : float
-        Transaction cost (default 0.001 = 10bps)
-
-    Returns
-    -------
-    pd.Series
-        Date-indexed equity curve
-    """
-    prices   = test_df.pivot(index="date", columns="tic", values="close")
-    buy_sig  = test_df.pivot(index="date", columns="tic",
-                              values="close_xu_boll_lb").fillna(False)
-    sell_sig = test_df.pivot(index="date", columns="tic",
-                              values="close_xu_boll_ub").fillna(False)
-
-    state = pd.Series(0, index=prices.columns)
-    positions = []
-    for date in prices.index:
-        state[buy_sig.loc[date].astype(bool)]  = 1
-        state[sell_sig.loc[date].astype(bool)] = 0
-        positions.append(state.copy())
-
-    position = pd.DataFrame(positions, index=prices.index)
-    active   = position.sum(axis=1).replace(0, np.nan)
-    weights  = position.div(active, axis=0).fillna(0)
-    daily_ret = prices.pct_change().fillna(0)
-    turnover  = position.diff().abs().sum(axis=1) / position.shape[1]
-    port_ret  = (weights * daily_ret).sum(axis=1) - turnover * cost_bps
-
-    return ((1 + port_ret).cumprod() * initial_amount).rename("Solo_BOLLX")
-
-
-def compute_momentum_baseline(train_df, test_df, initial_amount=1_000_000, cost_bps=0.001):
-    """
-    12-month lookback momentum strategy: monthly rebalance, long top 10 stocks
-    (top tercile) by 12-month return (skip last month).
-
-    Parameters
-    ----------
-    train_df : pd.DataFrame
-        Training data (for lookback history)
-    test_df : pd.DataFrame
-        Test period data
-    initial_amount : float
-        Initial capital
-    cost_bps : float
-        Transaction cost (default 0.001 = 10bps)
-
-    Returns
-    -------
-    pd.Series
-        Date-indexed equity curve
-    """
-    # Use last 14 months of train + all test for history
-    cutoff = pd.Timestamp(test_df["date"].min()) - pd.DateOffset(months=14)
-    hist = train_df[train_df["date"] >= cutoff.strftime("%Y-%m-%d")]
-    full_df = pd.concat([hist, test_df]).drop_duplicates(subset=["date", "tic"])
-
-    prices = full_df.pivot(index="date", columns="tic", values="close").sort_index()
-    test_dates = pd.DatetimeIndex(sorted(test_df["date"].unique()))
-
-    portfolio_val = pd.Series(dtype=float, index=test_dates)
-    shares = None
-    current_month = None
-
-    for date in test_dates:
-        if date.month != current_month:
-            # 12-1 momentum: return from 13 months ago to 1 month ago
-            t_minus_1  = date - pd.DateOffset(months=1)
-            t_minus_13 = date - pd.DateOffset(months=13)
-            hist_slice = prices.loc[:t_minus_1]
-
-            if len(hist_slice) < 20:
-                current_month = date.month
-                continue
-
-            p_start = hist_slice.loc[:t_minus_13].iloc[-1]
-            p_end   = hist_slice.iloc[-1]
-            mom     = (p_end - p_start) / p_start
-            top10   = mom.nlargest(10).index
-
-            if shares is not None:
-                cur_val = (shares * prices.loc[date]).sum()
-            else:
-                cur_val = initial_amount
-
-            cost = cur_val * cost_bps
-            cur_val -= cost
-            shares = pd.Series(0.0, index=prices.columns)
-            shares[top10] = (cur_val / 10) / prices.loc[date, top10]
-            current_month = date.month
-
-        if shares is not None:
-            portfolio_val[date] = (shares * prices.loc[date]).sum()
-
-    return portfolio_val.rename("Momentum_12_1")
-
-
-def bootstrap_ci(equity_curve, n_boot=1000, ci=0.95, seed=42):
-    """
-    Compute block bootstrap confidence intervals for Return%, Sharpe, MaxDD%.
-
-    Parameters
-    ----------
-    equity_curve : pd.Series
-        Date-indexed daily account values
-    n_boot : int
-        Number of bootstrap resamples (default 1000)
-    ci : float
-        Confidence level (default 0.95 = 95% CI)
-    seed : int
-        Random seed for reproducibility
-
-    Returns
-    -------
-    dict
-        Keys: Return%_mean, Return%_std, Return%_lo95, Return%_hi95, etc.
-    """
-    from utils.tables import compute_metrics
-
-    rng = np.random.default_rng(seed)
-    rets = equity_curve.pct_change().dropna().values
-    n = len(rets)
-    block = max(1, int(np.sqrt(n)))
-
-    boot_metrics = []
-    for _ in range(n_boot):
-        indices = np.concatenate([
-            np.arange(s, min(s + block, n))
-            for s in rng.integers(0, n - block + 1, size=(n // block) + 1)
-        ])[:n]
-        boot_ec = (1 + rets[indices]).cumprod() * equity_curve.iloc[0]
-        boot_ec = pd.Series(boot_ec, index=equity_curve.index[:n])
-        m = compute_metrics(boot_ec)
-        boot_metrics.append(m)
-
-    lo = (1 - ci) / 2
-    hi = 1 - lo
-    results = {}
-
-    for key in ["Return%", "Sharpe", "MaxDD%"]:
-        vals = [m[key] for m in boot_metrics if m[key] is not None and not np.isnan(m[key])]
-        if len(vals) == 0:
-            continue
-        results[f"{key}_mean"] = np.mean(vals)
-        results[f"{key}_std"]  = np.std(vals)
-        results[f"{key}_lo95"] = np.quantile(vals, lo)
-        results[f"{key}_hi95"] = np.quantile(vals, hi)
-
-    return results
-
-
-
-
-def compare_placebo(
-    base_curves: list,
-    null_curves: list,
-    algo_name: str,
-    test_label: str,
-    compute_metrics_fn,
-    alpha: float = 0.05,
-) -> dict:
-    """
-    Compare a baseline distribution (N seeds) against a null distribution (N shuffles).
-
-    Uses Mann-Whitney U (one-sided, greater) — no normality assumption.
-    Reports z-score relative to null std, % null samples beaten, and p-value.
-
-    Parameters
-    ----------
-    base_curves : list of pd.Series
-        Per-seed equity curves for the real model (typically N=5).
-    null_curves : list of pd.Series
-        Shuffle/permutation equity curves (typically N=20).
-    algo_name : str
-        Used for printing.
-    test_label : str
-        Description of what null_curves represent, e.g. 'random dates' or 'shuffled triggers'.
-    compute_metrics_fn : callable
-        Function that takes an equity curve Series and returns a dict with 'Return%' and 'Sharpe'.
-    alpha : float
-        Significance threshold. Default 0.05.
-
-    Returns
-    -------
-    dict with keys: b_ret_mu, b_ret_sd, r_ret_mu, r_ret_sd, z_ret, pct_ret, p_ret,
-                    b_shr_mu, b_shr_sd, r_shr_mu, r_shr_sd, z_shr, pct_shr, p_shr,
-                    sig_ret, sig_shr, verdict
-    """
-    from scipy import stats as scipy_stats
-
-    base_ret = [compute_metrics_fn(c).get('Return%', 0) for c in base_curves]
-    base_shr = [compute_metrics_fn(c).get('Sharpe',   0) for c in base_curves]
-    null_ret = [compute_metrics_fn(c).get('Return%', 0) for c in null_curves]
-    null_shr = [compute_metrics_fn(c).get('Sharpe',   0) for c in null_curves]
-
-    b_ret_mu, b_ret_sd = np.mean(base_ret), np.std(base_ret, ddof=1)
-    r_ret_mu, r_ret_sd = np.mean(null_ret), np.std(null_ret,  ddof=1)
-    z_ret  = (b_ret_mu - r_ret_mu) / (r_ret_sd + 1e-9)
-    pct_ret = np.mean([b_ret_mu > r for r in null_ret]) * 100
-    _, p_ret = scipy_stats.mannwhitneyu(base_ret, null_ret, alternative='greater')
-
-    b_shr_mu, b_shr_sd = np.mean(base_shr), np.std(base_shr, ddof=1)
-    r_shr_mu, r_shr_sd = np.mean(null_shr), np.std(null_shr,  ddof=1)
-    z_shr  = (b_shr_mu - r_shr_mu) / (r_shr_sd + 1e-9)
-    pct_shr = np.mean([b_shr_mu > r for r in null_shr]) * 100
-    _, p_shr = scipy_stats.mannwhitneyu(base_shr, null_shr, alternative='greater')
-
-    sig_ret = p_ret < alpha
-    sig_shr = p_shr < alpha
-    if sig_ret and sig_shr:
-        verdict = "SIGNAL  (both Return & Sharpe significant)"
-    elif sig_ret or sig_shr:
-        verdict = "PARTIAL (one metric significant)"
-    else:
-        verdict = "NOISE   (not better than null)"
-
-    print(f'\n    {algo_name.upper()}  '
-          f'(baseline N={len(base_ret)} seeds | {test_label} N={len(null_ret)})')
-    print(f'      Return%  baseline: {b_ret_mu:+6.2f}% ± {b_ret_sd:.2f}')
-    print(f'               null:     {r_ret_mu:+6.2f}% ± {r_ret_sd:.2f}'
-          f'   beats {pct_ret:.0f}%   z={z_ret:+.2f}  p={p_ret:.3f}')
-    print(f'      Sharpe   baseline: {b_shr_mu:+6.2f}  ± {b_shr_sd:.2f}')
-    print(f'               null:     {r_shr_mu:+6.2f}  ± {r_shr_sd:.2f}'
-          f'   beats {pct_shr:.0f}%   z={z_shr:+.2f}  p={p_shr:.3f}')
-    symbol = '✓' if sig_ret and sig_shr else ('~' if sig_ret or sig_shr else '✗')
-    print(f'      → {symbol} {verdict}')
-
-    return dict(
-        b_ret_mu=b_ret_mu, b_ret_sd=b_ret_sd,
-        r_ret_mu=r_ret_mu, r_ret_sd=r_ret_sd,
-        z_ret=z_ret, pct_ret=pct_ret, p_ret=p_ret,
-        b_shr_mu=b_shr_mu, b_shr_sd=b_shr_sd,
-        r_shr_mu=r_shr_mu, r_shr_sd=r_shr_sd,
-        z_shr=z_shr, pct_shr=pct_shr, p_shr=p_shr,
-        sig_ret=sig_ret, sig_shr=sig_shr, verdict=verdict,
-    )
-
-
 # ---------------------------------------------------------------------------
-# Frozen random/circular-shift schedule manifests (dow_5_smrsc's control-group
-# panels) -- shared so dow_4_advtest 2x2.ipynb can evaluate its own daily-trained
-# models on the identical frozen dates, without re-deriving dow_5's schedule format.
+# Saved random dates, shared by dow_4_ablations.ipynb and dow_5_controls.ipynb. "circshift" is an
+# earlier control that is not in the paper.
 # ---------------------------------------------------------------------------
 
 def manifest_row_lookup(manifest, family, window, split, seed):
@@ -1136,13 +830,9 @@ def load_frozen_target_dates(prefix, path, manifest_row):
 
 def control_model_run_name(treatment_tag, dataset_name, tag_infix, family, algorithm, seed):
     """
-    Run name for a control model (e.g. dow_5_smrsc's random-date-trained placebo
-    model), derived from its matching treatment run's tag by swapping in the control
-    label. Pure string logic -- callers resolve treatment_tag/dataset_name/MODELS_DIR
+    Name of a model trained on random dates (dow_5_controls.ipynb), built from the name of the
+    matching run on crossover dates. Pure string logic -- callers resolve treatment_tag/dataset_name/MODELS_DIR
     themselves, this only builds the name.
     """
     control_tag = treatment_tag.replace(dataset_name, f"{tag_infix}_{family}")
     return f"{control_tag}_{algorithm}_s{seed}"
-
-
-

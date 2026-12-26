@@ -1,42 +1,23 @@
-"""
-tables.py — Table generation and reporting utilities for dow_3_backtest.ipynb
+"""Metrics and result tables, used by the notebooks, the valuation correction and the trading-date fraction.
 
-Functions:
-    compute_metrics           - Portfolio metrics from equity curve
-    make_metrics_table        - Full metrics table (window × dataset × algo)
-    make_interaction_heatmap  - Wide-format metric heatmap (dataset × algo)
-    make_filter_effect_table  - Filtering effect comparison table
-    make_hypothesis_table     - Hypothesis evidence table
-    make_ranking_table        - Top-N ranking by metric
-
-    compute_trade_stats              - Trade counts (buys/sells/longs) from position deltas
-    make_trade_stats_table           - Aggregated trade stats + FIFO win rates
-    make_data_reduction_table        - Actual row/col counts and data-size reduction vs baseline
-    make_state_space_table           - State space sizes and reduction vs baseline
-    generate_results_md              - Write reports/results.md
-
-Note: Plotting functions (plot_trade_heatmap, plot_ticker_buysell_aggregated,
-plot_portfolio_comparison, plot_top_configs_equity) have been moved to plots.py.
+    compute_metrics            return, Sharpe ratio, drawdown and other metrics of one value curve
+    make_metrics_table         means and 95% intervals per window, dataset and algorithm
+    compute_trade_stats        trades, counted from the changes in the holdings
+    make_data_reduction_table  dates and input values of each dataset
+    make_state_space_table     input size of each dataset
 """
 from __future__ import annotations
 
 import os
-import re
-from pathlib import Path
 from typing import Optional
 
 import numpy as np
 import pandas as pd
-import matplotlib.pyplot as plt
-import matplotlib.cm as cm
 
 try:
     import quantstats as qs
 except ImportError:
     qs = None
-
-# Plotting functions have been moved to plots.py for better organization.
-# Import them directly from plots.py as needed.
 
 
 # ---------------------------------------------------------------------------
@@ -254,7 +235,7 @@ def trades_ci_stats(seed_trades: list) -> dict:
     _seed_ci_stats, just applied to trade counts directly instead of deriving a
     metric from an equity curve first. Trade counts are never NaN (compute_trade_stats
     always returns an int), so Trades_n is simply len(seed_trades). Shared by
-    dow_3_backtest.ipynb (5-seed trades sweep) and dow_4_advtest 2x2.ipynb
+    dow_3_backtest.ipynb (5-seed trades sweep) and dow_4_ablations.ipynb
     (scheduler-ladder / 2x2 / random-2x2 trades sweeps).
     """
     if not seed_trades:
@@ -285,7 +266,7 @@ def _nan_ci_cols(metrics: list = _CI_METRICS) -> dict:
 
 
 # ---------------------------------------------------------------------------
-# Table 1 — Full Metrics Table
+# Metrics table
 # ---------------------------------------------------------------------------
 
 def make_metrics_table(
@@ -293,11 +274,11 @@ def make_metrics_table(
     windows: list,
     datasets: list,
     algos: list,
+    results: dict,
     baselines: Optional[dict] = None,
     initial_amount: float = 1_000_000,
     save: bool = False,
     save_dir: str = "tables",
-    results: Optional[dict] = None,
 ) -> pd.DataFrame:
     """
     Full metrics table across windows × datasets × algorithms.
@@ -306,6 +287,8 @@ def make_metrics_table(
     ----------
     agg : dict
         agg[window][dataset][algo] = {'mean': Series, 'std': Series, 'n': int}
+    results : dict
+        results[window][dataset][algo] = list of seed value curves
     baselines : dict
         baselines[window] = {'DJIA': Series, 'MVO': pd.DataFrame or Series}
 
@@ -313,7 +296,6 @@ def make_metrics_table(
     -------
     pd.DataFrame with MultiIndex (window, dataset, algo).
     """
-    os.makedirs(save_dir, exist_ok=True)
     rows = []
     index = []
 
@@ -349,11 +331,8 @@ def make_metrics_table(
                 metrics["Seeds"] = n_seeds
 
                 # Per-seed CI columns
-                if results is not None:
-                    seed_list = results.get(w, {}).get(ds, {}).get(algo, [])
-                    metrics.update(_seed_ci_stats(seed_list, initial_amount=initial_amount))
-                else:
-                    metrics.update(_nan_ci_cols())
+                seed_list = results.get(w, {}).get(ds, {}).get(algo, [])
+                metrics.update(_seed_ci_stats(seed_list, initial_amount=initial_amount))
 
                 rows.append(metrics)
                 index.append((w, ds, algo))
@@ -378,6 +357,7 @@ def make_metrics_table(
                       index=pd.MultiIndex.from_tuples(index,
                                                       names=["window", "dataset", "algo"]))
     if save:
+        os.makedirs(save_dir, exist_ok=True)
         path = os.path.join(save_dir, "metrics_table.csv")
         df.to_csv(path)
         print(f"Saved: {path}")
@@ -386,270 +366,8 @@ def make_metrics_table(
 
 
 # ---------------------------------------------------------------------------
-# Table 2 — Interaction Heatmap
-# ---------------------------------------------------------------------------
-
-def make_interaction_heatmap(
-    agg: dict,
-    window: str,
-    datasets: list,
-    algos: list,
-    metric: str = "sharpe",
-    metrics_df: Optional[pd.DataFrame] = None,
-    save: bool = False,
-    save_dir: str = "tables",
-) -> pd.DataFrame:
-    """Wide-format dataset × algo heatmap for a given metric."""
-    os.makedirs(save_dir, exist_ok=True)
-    col_name = _metric_col(metric)
-    result = pd.DataFrame(np.nan, index=datasets, columns=algos, dtype=float)
-
-    if metrics_df is not None:
-        for ds in datasets:
-            for algo in algos:
-                try:
-                    val = metrics_df.loc[(window, ds, algo), col_name]
-                    result.loc[ds, algo] = val
-                except KeyError:
-                    pass
-    else:
-        if window not in agg:
-            return result
-        for ds in datasets:
-            if ds not in agg[window]:
-                continue
-            for algo in algos:
-                if algo not in agg[window][ds]:
-                    continue
-                ec = agg[window][ds][algo]["mean"]
-                m = compute_metrics(ec)
-                result.loc[ds, algo] = m.get(col_name, np.nan)
-
-    result.index.name = "dataset"
-    result.columns.name = "algo"
-
-    if save:
-        path = os.path.join(save_dir, f"heatmap_{window}_{metric}.csv")
-        result.to_csv(path)
-        print(f"Saved: {path}")
-
-    return result
-
-
-# ---------------------------------------------------------------------------
-# Table 3 — Filter Effect Table
-# ---------------------------------------------------------------------------
-
-def make_filter_effect_table(
-    agg: dict,
-    windows: list,
-    pairs: list,
-    algos: list,
-    metric: str = "sharpe",
-    metrics_df: Optional[pd.DataFrame] = None,
-    save: bool = False,
-    save_dir: str = "tables",
-) -> pd.DataFrame:
-    """
-    Compare base vs filtered dataset performance.
-    pairs: list of (base_ds, flt_ds).
-    """
-    os.makedirs(save_dir, exist_ok=True)
-    col_name = _metric_col(metric)
-    rows = []
-
-    for w in windows:
-        for base_ds, flt_ds in pairs:
-            for algo in algos:
-                base_val = _lookup(metrics_df, agg, w, base_ds, algo, col_name)
-                flt_val  = _lookup(metrics_df, agg, w, flt_ds,  algo, col_name)
-
-                if not (np.isnan(base_val) or np.isnan(flt_val)):
-                    diff = flt_val - base_val
-                    direction = "↑" if diff > 0 else "↓"
-                else:
-                    diff = np.nan
-                    direction = "—"
-
-                rows.append({
-                    "window":            w,
-                    "algo":              algo.upper(),
-                    "base":              base_ds,
-                    "filtered":          flt_ds,
-                    f"{col_name}_base":  _fmt(base_val),
-                    f"{col_name}_flt":   _fmt(flt_val),
-                    "Δ":                 _fmt(diff),
-                    "direction":         direction,
-                })
-
-    df = pd.DataFrame(rows)
-    if save:
-        path = os.path.join(save_dir, f"filter_effect_{metric}.csv")
-        df.to_csv(path, index=False)
-        print(f"Saved: {path}")
-
-    return df
-
-
-# ---------------------------------------------------------------------------
-# Table 4 — Hypothesis Evidence
-# ---------------------------------------------------------------------------
-
-def make_hypothesis_table(
-    metrics_df: pd.DataFrame,
-    windows: list,
-    save: bool = False,
-    save_dir: str = "tables",
-) -> pd.DataFrame:
-    """Compute evidence for each research hypothesis."""
-    os.makedirs(save_dir, exist_ok=True)
-
-    def _get(w, ds, algo):
-        # Prefers Sharpe_mean (per-seed metric, then averaged) over the plain Sharpe
-        # column (metric on the seed-averaged curve) -- see _preferred_col's docstring.
-        try:
-            col = _preferred_col(metrics_df, "Sharpe")
-            return float(metrics_df.loc[(w, ds, algo), col])
-        except KeyError:
-            return np.nan
-
-    def _best_rl(w):
-        try:
-            sub = metrics_df.loc[w]
-            mask = sub.index.get_level_values("algo") != "—"
-            col = _preferred_col(sub.loc[mask], "Sharpe")
-            return float(sub.loc[mask, col].max())
-        except Exception:
-            return np.nan
-
-    rows = []
-
-    for w in windows:
-        djia_s  = _get(w, "[DJIA]", "—")
-        best_rl = _best_rl(w)
-        delta   = _safe_diff(best_rl, djia_s)
-        rows.append(_row("H1", "Best RL config beats DJIA (Sharpe)", w,
-                         "best_RL vs [DJIA]", delta,
-                         "Supported" if _pos(delta) else "Rejected" if _known(delta) else "Inconclusive"))
-
-        for algo in ["a2c", "ppo", "sac"]:
-            bsln = _get(w, "all", algo)
-            for ds in ["mvx", "bollx"]:
-                val   = _get(w, ds, algo)
-                delta = _safe_diff(val, bsln)
-                rows.append(_row("RQ1a", "Hybrid state > continuous baseline (Sharpe)", w,
-                                 f"{algo.upper()}+{ds} vs {algo.upper()}+all", delta,
-                                 "Supported" if _pos(delta) else "Rejected" if _known(delta) else "Inconclusive"))
-
-        for algo in ["a2c", "ppo", "sac"]:
-            combined = _get(w, "bollmvx", algo)
-            for ds in ["mvx", "bollx"]:
-                val   = _get(w, ds, algo)
-                delta = _safe_diff(val, combined)
-                rows.append(_row("RQ1b", "Single-indicator > combined (Sharpe)", w,
-                                 f"{algo.upper()}+{ds} vs {algo.upper()}+bollmvx", delta,
-                                 "Supported" if _pos(delta) else "Rejected" if _known(delta) else "Inconclusive"))
-
-        for algo, expected_up in [("a2c", True), ("ppo", False), ("sac", True)]:
-            base  = _get(w, "mvx", algo)
-            flt   = _get(w, "flt_mvx", algo)
-            delta = _safe_diff(flt, base)
-            actual_up = _pos(delta)
-            direction_label = "expected ↑" if expected_up else "expected ↓"
-            verdict = ("Supported" if _known(delta) and actual_up == expected_up
-                       else "Rejected"      if _known(delta)
-                       else "Inconclusive")
-            rows.append(_row("RQ2", f"Filter effect {algo.upper()} ({direction_label})", w,
-                             f"{algo.upper()}+flt_mvx vs {algo.upper()}+mvx", delta, verdict))
-
-        for algo in ["a2c", "ppo"]:
-            full  = _get(w, "mvx", algo)
-            trg   = _get(w, "mvx_trg", algo)
-            delta = _safe_diff(trg, full)
-            within = _known(delta) and abs(delta) <= 0.1
-            rows.append(_row("Trg-Only",
-                             "Trigger-only vs full hybrid (|Δ Sharpe| ≤ 0.1?)", w,
-                             f"{algo.upper()}+mvx_trg vs {algo.upper()}+mvx", delta,
-                             "Within range" if within
-                             else "Outside range" if _known(delta)
-                             else "Inconclusive"))
-
-    df = pd.DataFrame(rows)
-    if save:
-        path = os.path.join(save_dir, "hypothesis_evidence.csv")
-        df.to_csv(path, index=False)
-        print(f"Saved: {path}")
-
-    return df
-
-
-# ---------------------------------------------------------------------------
-# Table 5 — Ranking Table
-# ---------------------------------------------------------------------------
-
-def make_ranking_table(
-    metrics_df: pd.DataFrame,
-    window: str,
-    metric: str = "sharpe",
-    n: int = 15,
-    save: bool = False,
-    save_dir: str = "tables",
-) -> pd.DataFrame:
-    """Top-N RL configurations for one window, ranked by metric."""
-    os.makedirs(save_dir, exist_ok=True)
-    col_name = _metric_col(metric)
-
-    w_vals = metrics_df.index.get_level_values("window")
-    if window not in w_vals:
-        return pd.DataFrame()
-
-    sub = metrics_df.loc[window].copy()
-    sub = sub[sub.index.get_level_values("algo") != "—"]
-    sub = sub.reset_index()
-    sub = sub.rename(columns={"dataset": "Dataset", "algo": "Algo"})
-
-    # Ranks by {col_name}_mean (per-seed metric, then averaged) when available --
-    # see _preferred_col's docstring -- but still displays the plain col_name column
-    # alongside it, since priority_cols is unchanged. Sort happens before the column
-    # slice below so sort_col is available even when it isn't one of priority_cols.
-    sort_col = _preferred_col(sub, col_name)
-    sub = sub.sort_values(sort_col, ascending=False)
-
-    priority_cols = ["Dataset", "Algo", col_name, "CAGR", "Return%", "MaxDD%",
-                     "Volatility%", "Corr_DJIA", "Corr_all", "Seeds"]
-    show_cols = list(dict.fromkeys(c for c in priority_cols if c in sub.columns))
-    sub = (sub[show_cols]
-           .head(n)
-           .reset_index(drop=True))
-    sub.index = sub.index + 1
-    sub.index.name = "Rank"
-
-    if save:
-        path = os.path.join(save_dir, f"ranking_{window}_{metric}.csv")
-        sub.to_csv(path)
-        print(f"Saved: {path}")
-
-    return sub
-
-
-# ---------------------------------------------------------------------------
 # Trade Statistics
 # ---------------------------------------------------------------------------
-
-def _build_price_lookup(price_df: pd.DataFrame) -> dict:
-    """
-    Build (date_str, tic) → close price O(1) lookup from a FinRL-format DataFrame.
-
-    Parameters
-    ----------
-    price_df : pd.DataFrame
-        Must have columns: 'date', 'tic', 'close'.
-    """
-    lkp = {}
-    for _, row in price_df.iterrows():
-        key = (str(row["date"])[:10], str(row["tic"]))
-        lkp[key] = float(row["close"])
-    return lkp
 
 
 def compute_trade_stats(actions_df: pd.DataFrame) -> dict:
@@ -689,147 +407,6 @@ def compute_trade_stats(actions_df: pd.DataFrame) -> dict:
     }
 
 
-def _compute_win_rate_fifo(
-    actions_df: pd.DataFrame,
-    price_lookup: dict,
-) -> tuple:
-    """
-    FIFO-matched trade win rates.
-
-    Buy win rate: fraction of open positions whose unrealised P&L at period end is > 0.
-    Sell win rate: fraction of closed sell trades whose realised P&L is > 0.
-
-    Returns
-    -------
-    (buy_win_rate%, sell_win_rate%)
-    """
-    buy_results:  list[bool] = []
-    sell_results: list[bool] = []
-
-    dates  = actions_df.index
-    delta  = actions_df.diff().fillna(0)
-    thresh = 0.5
-
-    for tic in actions_df.columns:
-        fifo: list[dict] = []
-
-        for date in dates:
-            trade = float(delta.loc[date, tic])
-            if abs(trade) < thresh:
-                continue
-
-            date_str = str(date)[:10]
-            price = price_lookup.get((date_str, str(tic)))
-            if price is None:
-                continue
-
-            if trade > 0:  # buy — push to FIFO
-                fifo.append({"qty": trade, "price": price})
-            else:          # sell — match FIFO
-                remaining = abs(trade)
-                pnl = 0.0
-                while remaining > thresh and fifo:
-                    oldest    = fifo[0]
-                    close_qty = min(remaining, oldest["qty"])
-                    pnl      += close_qty * (price - oldest["price"])
-                    oldest["qty"] -= close_qty
-                    remaining     -= close_qty
-                    if oldest["qty"] < thresh:
-                        fifo.pop(0)
-                sell_results.append(pnl > 0)
-
-        # Close remaining open positions at final date
-        last_price = price_lookup.get((str(dates[-1])[:10], str(tic)))
-        for op in fifo:
-            if last_price is not None:
-                buy_results.append(op["qty"] * (last_price - op["price"]) > 0)
-
-    bwr = sum(buy_results)  / len(buy_results)  * 100 if buy_results  else float("nan")
-    swr = sum(sell_results) / len(sell_results) * 100 if sell_results else float("nan")
-    return round(bwr, 2), round(swr, 2)
-
-
-def make_trade_stats_table(
-    actions_store: dict,
-    price_store: dict,
-    windows: list,
-    datasets: list,
-    algos: list,
-    save: bool = False,
-    save_dir: str = "tables",
-) -> pd.DataFrame:
-    """
-    Aggregated trade statistics table: counts + FIFO win rates per (window, dataset, algo).
-
-    Parameters
-    ----------
-    actions_store : dict
-        actions_store[window][dataset][algo] = pd.DataFrame
-        (position DataFrame, seed=42 representative run)
-    price_store : dict
-        price_store[window][dataset] = pd.DataFrame
-        (FinRL-format test data with 'date', 'tic', 'close' columns)
-
-    Returns
-    -------
-    pd.DataFrame with MultiIndex (window, dataset, algo).
-    Columns: Total Trades, Buys, Sells, Long Days, Short Days, Buy Win%, Sell Win%
-    """
-    os.makedirs(save_dir, exist_ok=True)
-    rows, index = [], []
-
-    for w in windows:
-        if w not in actions_store:
-            continue
-        for ds in datasets:
-            if ds not in actions_store[w]:
-                continue
-
-            # Price lookup — prefer dataset-specific; fall back to first available
-            raw_df = None
-            if price_store and w in price_store:
-                raw_df = price_store[w].get(ds)
-                if raw_df is None:
-                    fallback = next(iter(price_store[w].values()), None)
-                    raw_df = fallback
-            price_lookup = _build_price_lookup(raw_df) if raw_df is not None else {}
-
-            for algo in algos:
-                if algo not in actions_store[w][ds]:
-                    continue
-                adf   = actions_store[w][ds][algo]
-                stats = compute_trade_stats(adf)
-
-                if price_lookup:
-                    bwr, swr = _compute_win_rate_fifo(adf, price_lookup)
-                else:
-                    bwr = swr = float("nan")
-
-                rows.append({
-                    "Total Trades": stats["total_trades"],
-                    "Buys":         stats["total_buys"],
-                    "Sells":        stats["total_sells"],
-                    "Long Days":    stats["n_long_days"],
-                    "Short Days":   stats["n_short_days"],
-                    "Buy Win%":     bwr,
-                    "Sell Win%":    swr,
-                })
-                index.append((w, ds, algo))
-
-    if not rows:
-        return pd.DataFrame()
-
-    df = pd.DataFrame(rows,
-                      index=pd.MultiIndex.from_tuples(index,
-                                                      names=["window", "dataset", "algo"]))
-    if save:
-        path = os.path.join(save_dir, "trade_stats.csv")
-        df.to_csv(path)
-        print(f"Saved: {path}")
-
-    return df
-
-
 # ---------------------------------------------------------------------------
 # Data Reduction Table
 # ---------------------------------------------------------------------------
@@ -839,8 +416,6 @@ _BASE_COLS = {"date", "open", "high", "low", "close", "volume", "tic", "day"}
 
 def make_data_reduction_table(
     datasets: list,
-    data: Optional[dict] = None,
-    windows: Optional[list] = None,
     data_dir: Optional[str] = None,
     stock_dim: int = 30,
     save: bool = False,
@@ -850,14 +425,10 @@ def make_data_reduction_table(
     Data reduction table: actual row counts and indicator columns per dataset.
 
     Quantifies how much less data (timesteps × indicator columns) is needed
-    when using trigger-based or filtered state representations vs the `all`
-    continuous baseline.
+    with crossover inputs or crossover dates than with the daily benchmark (`all`).
 
-    Two modes (tried in order):
-    1. ``data`` dict — data[window][ds]['train']['df'] + ['test']['df'] shapes.
-       If ``windows`` is provided, aggregates train+test rows across all windows.
-    2. CSV fallback — reads header + row count from
-       ``{data_dir}/dow_chlovtd_{ds}_*.csv`` (largest file for each dataset).
+    Reads the header and the row count of ``{data_dir}/dow_chlovtd_{ds}_*.csv``
+    (largest file for each dataset), so the counts cover the whole dataset.
 
     Columns
     -------
@@ -868,24 +439,6 @@ def make_data_reduction_table(
     if data_dir is None:
         _fpath = os.environ.get("FINRL_PATH", "")
         data_dir = os.path.join(_fpath, "data", "dow") if _fpath else None
-
-    def _shape_from_data(ds: str) -> Optional[tuple[int, int]]:
-        """Returns (total_rows, n_ind_cols) by summing train+test across windows."""
-        if data is None:
-            return None
-        wins = windows or list(data.keys())
-        total_rows = 0
-        n_ind: Optional[int] = None
-        for w in wins:
-            for split in ("train", "test"):
-                entry = data.get(w, {}).get(ds, {}).get(split, {})
-                df = entry.get("df") if isinstance(entry, dict) else None
-                if df is None:
-                    continue
-                total_rows += len(df)
-                if n_ind is None:
-                    n_ind = len([c for c in df.columns if c not in _BASE_COLS])
-        return (total_rows, n_ind) if n_ind is not None else None
 
     def _shape_from_csv(ds: str) -> Optional[tuple[int, int]]:
         """Reads largest matching CSV for this dataset."""
@@ -906,7 +459,7 @@ def make_data_reduction_table(
     # Build raw shapes dict
     shapes: dict[str, tuple[int, int]] = {}
     for ds in datasets:
-        shape = _shape_from_data(ds) or _shape_from_csv(ds)
+        shape = _shape_from_csv(ds)
         if shape is not None:
             shapes[ds] = shape
 
@@ -954,22 +507,11 @@ def make_data_reduction_table(
 # ---------------------------------------------------------------------------
 
 _DS_FAMILY: dict[str, str] = {
-    "all":        "Baseline",
-    "mv":         "MA-continuous",
-    "mvx":        "MA-hybrid",   "mvx2":      "MA-hybrid",   "dbmvx":     "MA-hybrid",
-    "3mvx1":      "MA-triple",   "3mvx2":     "MA-triple",
-    "mvx_trg":    "MA-trigger",  "mvx2_trg":  "MA-trigger",
-    "mvxall":     "MA-all-cont", "mvx2all":   "MA-all-cont",
-    "boll":       "Boll-continuous",
-    "bollx":      "Boll-hybrid", "bollrsix1": "Boll-hybrid", "bollrsix2": "Boll-hybrid",
-    "bollx_trg":  "Boll-trigger",
-    "bollxall":   "Boll-all-cont",
-    "bollmvx":    "Combined",    "bollmvx2":  "Combined",
+    "all":   "Baseline",
+    "mvx2":  "MA-hybrid",
+    "boll":  "Boll-continuous",
+    "bollx": "Boll-hybrid",
 }
-
-_TRIG_COL_PAT = re.compile(
-    r'(_xu_|_xd_|bb_xrsi|bb_rsi_short|bb_breakout|ema_xu|ema_xd)', re.IGNORECASE
-)
 
 
 def _ds_family(ds: str) -> str:
@@ -981,8 +523,8 @@ def _ds_family(ds: str) -> str:
 
 def make_state_space_table(
     datasets: list,
-    data: Optional[dict] = None,
-    window: Optional[str] = None,
+    data: dict,
+    window: str,
     stock_dim: int = 30,
     save: bool = False,
     save_dir: str = "tables",
@@ -996,8 +538,8 @@ def make_state_space_table(
     Parameters
     ----------
     datasets : list of dataset names to include
-    data     : optional data dict — data[window][ds]['test']['df']
-               Required only for _trg variants to count boolean columns exactly.
+    data     : data[window][ds]['test']['df'], used to count the crossover columns
+               of the _trg datasets
     window   : window key (e.g. 'w1') used to look up in `data`
     stock_dim: number of tickers (default 30)
     """
@@ -1006,19 +548,9 @@ def make_state_space_table(
     def _n_ind(ds: str) -> int:
         base = ds.removeprefix("flt_")
         if base.endswith("_trg"):
-            # Try exact boolean column count from loaded data
-            if data is not None and window is not None:
-                w_data = data.get(window, {})
-                for key in (ds, base[:-4]):  # try filtered then base
-                    entry = w_data.get(key)
-                    if entry is not None:
-                        df = entry.get("test", {}).get("df")
-                        if df is not None:
-                            return len(df.select_dtypes(include=["bool", "boolean"]).columns)
-            # Fallback: count trigger-type cols in the base indicator list
-            base2 = base[:-4]
-            return sum(1 for c in INDICATORS_BASE.get(base2, [])
-                       if _TRIG_COL_PAT.search(c))
+            # Crossovers only: count the boolean columns of the loaded data
+            df = data[window][ds]["test"]["df"]
+            return len(df.select_dtypes(include=["bool", "boolean"]).columns)
         return len(INDICATORS_BASE.get(base, []))
 
     n_all = len(INDICATORS_BASE.get("all", []))
@@ -1048,489 +580,3 @@ def make_state_space_table(
         print(f"Saved: {path}")
 
     return df
-
-
-# ---------------------------------------------------------------------------
-# Markdown report generator
-# ---------------------------------------------------------------------------
-
-def generate_results_md(
-    metrics_df: pd.DataFrame,
-    hypothesis_df: pd.DataFrame,
-    ranking_df: pd.DataFrame,
-    windows: list,
-    trade_stats_df: Optional[pd.DataFrame] = None,
-    baselines: Optional[dict] = None,
-    state_space_df: Optional[pd.DataFrame] = None,
-    data_reduc_df: Optional[pd.DataFrame] = None,
-    excluded_datasets: Optional[set] = None,
-    output_path: str = "../../reports/results.md",
-    img_base: str = "../FinRLCode/myresearch/imgs/dow",
-) -> None:
-    """
-    Write reports/results.md from computed tables.
-    All claims are direct numeric observations — no mechanism interpretation.
-
-    Parameters
-    ----------
-    state_space_df   : Output of make_state_space_table() — optional.
-    data_reduc_df    : Output of make_data_reduction_table() — optional.
-    excluded_datasets: Dataset names to suppress from all tables/sections.
-                       Defaults to the 8 datasets that need retraining after
-                       the compound-flag bug fix.
-    """
-    _DEFAULT_EXCLUDED = {
-        "flt_3mvx1", "flt_3mvx1_trg",
-        "flt_3mvx2", "flt_3mvx2_trg",
-        "flt_bollrsix1", "flt_bollrsix1_trg",
-        "flt_bollrsix2", "flt_bollrsix2_trg",
-    }
-    excl = set(excluded_datasets) if excluded_datasets is not None else _DEFAULT_EXCLUDED
-    # Prefer Sharpe_mean (per-seed metric, then averaged) over the plain Sharpe column
-    # (metric on the seed-averaged curve) wherever this function reads metrics_df
-    # directly -- see _preferred_col's docstring.
-    sharpe_col = _preferred_col(metrics_df, "Sharpe")
-
-    w = windows[0]
-    algos = ["a2c", "ppo", "sac"]
-
-    all_ds_raw = set(metrics_df.index.get_level_values("dataset"))
-    all_ds = all_ds_raw - excl
-
-    MA_DATASETS = [d for d in
-                   ["mv", "mvx", "mvx2", "dbmvx", "3mvx1", "3mvx2",
-                    "flt_mvx", "flt_mvx2",
-                    "mvx_trg", "mvx2_trg", "flt_dbmvx", "mvxall"]
-                   if d in all_ds]
-
-    BOLL_DATASETS = [d for d in
-                     ["boll", "bollx", "bollrsix1", "bollrsix2",
-                      "flt_bollx", "flt_bollmvx2", "bollx_trg", "bollxall",
-                      "bollmvx", "bollmvx2"]
-                     if d in all_ds]
-
-    def _hm_to_md(datasets):
-        data = {}
-        for ds in datasets:
-            if ds in excl:
-                continue
-            row = {}
-            for algo in algos:
-                try:
-                    row[algo.upper()] = metrics_df.loc[(w, ds, algo), sharpe_col]
-                except KeyError:
-                    row[algo.upper()] = None
-            data[ds] = row
-        if not data:
-            return "*(no data)*"
-        hm_df = pd.DataFrame(data).T
-        hm_df.index.name = "Dataset"
-        return hm_df.to_markdown(floatfmt=".3f")
-
-    # Filtered ranking_df and optional tables
-    filtered_ranking = ranking_df[~ranking_df["Dataset"].isin(excl)] if not ranking_df.empty else ranking_df
-
-    def _filter_ds_df(df, col="Dataset"):
-        """Filter a DataFrame by excluding rows whose `col` is in excl."""
-        if df is None or df.empty:
-            return df
-        # Try exact column, or first column as fallback
-        c = col if col in df.columns else df.columns[0]
-        return df[~df[c].isin(excl)].reset_index(drop=True)
-
-    state_space_df = _filter_ds_df(state_space_df, "Dataset")
-    data_reduc_df  = _filter_ds_df(data_reduc_df,  "Dataset")
-
-    # Baseline return info
-    bl_line = ""
-    if baselines and w in baselines:
-        bl = baselines[w]
-        parts = []
-        for bname, bec in bl.items():
-            bec_s = bec.iloc[:, 0] if isinstance(bec, pd.DataFrame) else bec
-            ret = (bec_s.iloc[-1] / bec_s.iloc[0] - 1) * 100
-            parts.append(f"{bname}: {ret:.1f}% total return")
-        bl_line = "  ".join(parts)
-
-    # Summary bullet points
-    summary_lines = []
-    try:
-        best = filtered_ranking.iloc[0]
-        cagr_val = best.get("CAGR", float("nan"))
-        cagr_str = f", CAGR = {cagr_val:.1f}%" if not (cagr_val != cagr_val) else ""
-        summary_lines.append(
-            f"1. **Best configuration (W1)**: {best.get('Algo','?').upper()} + "
-            f"{best.get('Dataset','?')}  —  Sharpe = {best.get('Sharpe', float('nan')):.2f}"
-            f"{cagr_str}, Return = {best.get('Return%', float('nan')):.1f}%"
-        )
-    except Exception:
-        summary_lines.append("1. *(see ranking table)*")
-
-    for ds, label in [("3mvx1", "Triple-EMA crossover (3mvx1)"),
-                      ("mvx_trg", "Trigger-only state (mvx_trg)"),
-                      ("mvxall", "All-continuous ablation (mvxall)")]:
-        try:
-            v_ds  = metrics_df.loc[(w, ds,    "a2c"), sharpe_col]
-            v_mvx = metrics_df.loc[(w, "mvx",  "a2c"), sharpe_col]
-            summary_lines.append(
-                f"{len(summary_lines) + 1}. {label} vs mvx — A2C Δ Sharpe = {v_ds - v_mvx:+.3f}"
-            )
-        except KeyError:
-            pass
-
-    filter_lines = []
-    for algo in ["a2c", "ppo", "sac"]:
-        try:
-            base = metrics_df.loc[(w, "mvx",     algo), sharpe_col]
-            flt  = metrics_df.loc[(w, "flt_mvx", algo), sharpe_col]
-            d    = flt - base
-            filter_lines.append(f"  - {algo.upper()}: {d:+.3f} ({'↑' if d > 0 else '↓'})")
-        except KeyError:
-            pass
-
-    filter_vals = {}
-    for algo in ["a2c", "ppo", "sac"]:
-        try:
-            base = metrics_df.loc[(w, "mvx",     algo), sharpe_col]
-            flt  = metrics_df.loc[(w, "flt_mvx", algo), sharpe_col]
-            filter_vals[algo] = flt - base
-        except KeyError:
-            filter_vals[algo] = float("nan")
-
-    a2c_d = filter_vals.get("a2c", float("nan"))
-    ppo_d = filter_vals.get("ppo", float("nan"))
-    sac_d = filter_vals.get("sac", float("nan"))
-    filter_summary = (
-        f"A2C {a2c_d:+.3f}, PPO {ppo_d:+.3f}, SAC {sac_d:+.3f}"
-        if not any(v != v for v in [a2c_d, ppo_d, sac_d])
-        else "A2C, PPO, SAC — see filter_effect table"
-    )
-    summary_lines.append(
-        f"{len(summary_lines) + 1}. Trigger-date filtering effect on MVX — {filter_summary}."
-    )
-
-    # Trade stats section
-    trade_md_lines = []
-    if trade_stats_df is not None and not trade_stats_df.empty:
-        try:
-            sub = trade_stats_df.loc[w].reset_index()
-            sub = sub[~sub["dataset"].isin(excl)] if "dataset" in sub.columns else sub
-            sub.columns = [c.title() if c in ["dataset", "algo"] else c for c in sub.columns]
-            trade_md_lines = [
-                "## 7. Trade Statistics (Seed=42 Representative Run)",
-                "",
-                sub.to_markdown(index=False, floatfmt=".1f"),
-                "",
-                "> Trade counts and FIFO win rates for one representative seed per configuration.",
-                "",
-                f"![Trade heatmap W1]({img_base}/trade_heatmap_{w}_total.png)",
-                f"![Ticker buy/sell aggregate W1]({img_base}/ticker_buysell_agg_{w}.png)",
-                "",
-                "---",
-                "",
-            ]
-        except Exception:
-            pass
-
-    # Section numbering
-    # 1. MA heatmap
-    # 2. Boll heatmap
-    # 3. State Space & Data Reduction (new)
-    # 4. Full Ranking
-    # 5. Algo x Indicator Interaction
-    # 6. Filter Effect
-    # 7. Trade Stats (if present)
-    # 8. Hypothesis Verdicts
-    # 9. Interpretability (PPO + flt_mvx2)
-    # 10. Interpretation (new)
-    # 11. Summary
-    # 12. Limitations
-    hyp_sec     = 8 if trade_md_lines else 7
-    interp_sec  = hyp_sec + 1
-    interprt_sec = interp_sec + 1   # written Interpretation section
-    summary_sec = interprt_sec + 1
-    limit_sec   = summary_sec + 1
-
-    # State Space & Data Reduction section
-    ss_dr_lines = []
-    if state_space_df is not None or data_reduc_df is not None:
-        ss_dr_lines += [
-            "## 3. State Space & Data Reduction",
-            "",
-        ]
-        if state_space_df is not None:
-            ss_dr_lines += [
-                "### 3a. State Space Reduction vs `all` Baseline",
-                "",
-                state_space_df.to_markdown(floatfmt=".1f") if not state_space_df.empty else "*(no data)*",
-                "",
-            ]
-        if data_reduc_df is not None:
-            ss_dr_lines += [
-                "### 3b. Training Data Reduction (Timesteps × Indicator Columns)",
-                "",
-                data_reduc_df.to_markdown(floatfmt=".1f") if not data_reduc_df.empty else "*(no data)*",
-                "",
-                "> Trigger-only (_trg) variants reduce data cells by up to 84% vs the `all` baseline",
-                "> by combining both fewer indicator columns (boolean-only) and fewer timesteps (filtered dates).",
-                "",
-            ]
-        ss_dr_lines += ["---", ""]
-
-    # Dynamic interpretation bullets
-    def _try_sharpe(ds, algo):
-        try:
-            return float(metrics_df.loc[(w, ds, algo), sharpe_col])
-        except Exception:
-            return float("nan")
-
-    flt_mvx2_ppo   = _try_sharpe("flt_mvx2", "ppo")
-    mvx2_ppo       = _try_sharpe("mvx2", "ppo")
-    flt_mvx2_trg_ppo = _try_sharpe("flt_mvx2_trg", "ppo")
-    flt_bollx_trg_a2c = _try_sharpe("flt_bollx_trg", "a2c")
-
-    def _corr_str(ds, algo):
-        try:
-            return f"{float(metrics_df.loc[(w, ds, algo), 'Corr_DJIA']):.2f}"
-        except Exception:
-            return "n/a"
-
-    # Top-15 dataset check (used in Interpretation)
-    top15_ds = set(filtered_ranking["Dataset"].iloc[:15].tolist()) if not filtered_ranking.empty else set()
-    flt_dominates = all(d.startswith("flt_") for d in top15_ds if not d.startswith("["))
-
-    interp_bullets = [
-        "- **Filter dominates**: "
-        + (
-            "All top-15 configurations use trigger-date filtering (`flt_*`). "
-            "Unfiltered hybrid configurations (mvx, bollx) do not appear in the top 15, "
-            "suggesting that training on trigger-relevant days alone is more beneficial than "
-            "training on all days with a trigger-augmented state."
-            if flt_dominates
-            else
-            "Most top-15 configurations use trigger-date filtering (`flt_*`). "
-            "See ranking table for details."
-        ),
-    ]
-
-    if not (flt_mvx2_ppo != flt_mvx2_ppo) and not (mvx2_ppo != mvx2_ppo):
-        delta_ppo = flt_mvx2_ppo - mvx2_ppo
-        interp_bullets.append(
-            f"- **PPO most responsive to filtering**: PPO achieves Sharpe {flt_mvx2_ppo:.2f} "
-            f"on flt_mvx2, vs {mvx2_ppo:.2f} unfiltered (Δ = {delta_ppo:+.2f})."
-        )
-
-    if not (flt_mvx2_trg_ppo != flt_mvx2_trg_ppo) and not (flt_mvx2_ppo != flt_mvx2_ppo):
-        interp_bullets.append(
-            f"- **State space compression**: Trigger-only (_trg) variants use 60–84% less data "
-            f"(timesteps × columns) than the `all` baseline while maintaining competitive Sharpe ratios "
-            f"(flt_mvx2_trg PPO Sharpe = {flt_mvx2_trg_ppo:.2f} vs flt_mvx2 PPO Sharpe = {flt_mvx2_ppo:.2f})."
-        )
-
-    interp_bullets += [
-        "- **Algorithm–indicator interaction**: SAC shows consistent advantages with Bollinger hybrid "
-        "states; PPO is strongest with MA-based filtered states; A2C performance is more variable "
-        "across indicator types. All differences are W1-only and untested statistically.",
-        f"- **Correlation with DJIA**: flt_bollx_trg A2C Corr_DJIA = {_corr_str('flt_bollx_trg','a2c')} "
-        f"vs flt_mvx2 PPO Corr_DJIA = {_corr_str('flt_mvx2','ppo')}. "
-        "The Bollinger trigger-only configs track the market less closely than the MA filtered configs.",
-    ]
-
-    # --- Write file ---
-    lines = [
-        "# Empirical Results: Event-Driven State Representations",
-        "",
-        f"> **Window W1** — Test period: 2020-03-01 to 2021-01-01  ",
-        f"> All Sharpe / CAGR values are means across 5 seeds.  ",
-        f"> {bl_line}",
-        "> **Scope**: Single window. W2 and W3 pending. No statistical tests applied yet.",
-        "",
-        "---",
-        "",
-        "## 1. Moving Average Strategies — Sharpe Heatmap",
-        "",
-        "Configurations: mv, mvx, mvx2, dbmvx, 3mvx1, 3mvx2 and their "
-        "filtered / trigger-only / all-continuous variants.",
-        "Bollinger-based and combined configurations are excluded from this section.",
-        "",
-        _hm_to_md(MA_DATASETS) if MA_DATASETS else "*(no MA datasets in results)*",
-        "",
-        f"![A2C equity W1]({img_base}/equity_A2C_-_W1_(2020-03-01_to_2021-01-01).png)",
-        f"![PPO equity W1]({img_base}/equity_PPO_-_W1_(2020-03-01_to_2021-01-01).png)",
-        f"![SAC equity W1]({img_base}/equity_SAC_-_W1_(2020-03-01_to_2021-01-01).png)",
-        "",
-        "---",
-        "",
-        "## 2. Bollinger Band Strategies — Sharpe Heatmap",
-        "",
-        "Configurations: boll, bollx, bollrsix1, bollrsix2 and their "
-        "filtered / trigger-only variants.",
-        "Moving-average-only configurations are excluded from this section.",
-        "",
-        _hm_to_md(BOLL_DATASETS) if BOLL_DATASETS else "*(no Bollinger datasets in results)*",
-        "",
-        "---",
-        "",
-    ] + ss_dr_lines + [
-        "## 4. Full Ranking — Top 15 Configurations by Sharpe",
-        "",
-        filtered_ranking.head(15).to_markdown(floatfmt=".3f") if not filtered_ranking.empty else "*(no data)*",
-        "",
-        "---",
-        "",
-        "## 5. Algorithm × Indicator Interaction (All Datasets)",
-        "",
-        _hm_to_md(sorted(all_ds - {"[DJIA]", "[MVO]"})),
-        "",
-        "---",
-        "",
-        "## 6. Filter Effect — Trigger-Date Subsampling",
-        "",
-        "Δ Sharpe (filtered minus unfiltered) for A2C, PPO, SAC on MVX:",
-        "",
-    ] + filter_lines + [
-        "",
-        "Full table: `tables/filter_effect_sharpe.csv`",
-        "",
-        "---",
-        "",
-    ] + trade_md_lines + [
-        f"## {hyp_sec}. Hypothesis Verdicts",
-        "",
-        hypothesis_df.to_markdown(index=False, floatfmt=".3f") if not hypothesis_df.empty else "*(no data)*",
-        "",
-        "---",
-        "",
-        f"## {interp_sec}. Interpretability: PPO + flt_mvx2 (Best Configuration)",
-        "",
-        "Green triangles = agent increases position. Red triangles = agent decreases position.",
-        "Numbers above/below triangles = shares traded. Dashed lines = EMA values.",
-        "Vertical lines = MA crossover trigger events.",
-        "",
-        f"![PPO FLT_MVX2 AAPL]({img_base}/PPO_+_FLT_MVX2_—_AAPL_Trades_(W1_test_period).png)",
-        f"![PPO FLT_MVX2 MSFT]({img_base}/PPO_+_FLT_MVX2_—_MSFT_Trades_(W1_test_period).png)",
-        f"![PPO FLT_MVX2 JPM]({img_base}/PPO_+_FLT_MVX2_—_JPM_Trades_(W1_test_period).png)",
-        f"![PPO FLT_MVX2 GS]({img_base}/PPO_+_FLT_MVX2_—_GS_Trades_(W1_test_period).png)",
-        "",
-        "---",
-        "",
-        f"## {interprt_sec}. Interpretation",
-        "",
-    ] + interp_bullets + [
-        "",
-        "---",
-        "",
-        f"## {summary_sec}. Summary",
-        "",
-    ] + summary_lines + [
-        "",
-        "---",
-        "",
-        f"## {limit_sec}. Limitations",
-        "",
-        "- Single window (W1). Results may not generalise across market regimes.",
-        "- No statistical significance tests applied (required before any publication claim).",
-        "- The following datasets were excluded from this report because they require retraining "
-        "after a compound-indicator bug fix (missing flags in config.py): "
-        + ", ".join(sorted(excl)) + ".",
-        "- Transaction costs not yet integrated.",
-        "- Trade stats and win rates are from one representative seed (seed=42); "
-        "  may not reflect mean-seed behaviour.",
-        "",
-        "---",
-        "",
-        "*Generated automatically from `dow_3_backtest.ipynb` — Section 6.*",
-    ]
-
-    out = Path(output_path)
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text("\n".join(lines), encoding="utf-8")
-    print(f"results.md written → {out.resolve()}")
-
-
-# ---------------------------------------------------------------------------
-# Internal helpers
-# ---------------------------------------------------------------------------
-
-def _metric_col(metric: str) -> str:
-    return {
-        "sharpe": "Sharpe", "cagr": "CAGR", "return": "Return%",
-        "sortino": "Sortino", "calmar": "Calmar",
-        "maxdd": "MaxDD%", "volatility": "Volatility%",
-    }.get(metric.lower(), metric)
-
-
-def _preferred_col(df, col_name):
-    """
-    `{col_name}_mean` when it exists in `df` and carries data, else `col_name`.
-
-    The plain column (e.g. "Sharpe") comes from compute_metrics() on a curve that
-    was itself averaged across the 5 seeds first (aggregate_seeds' "mean" curve) --
-    averaging curves before computing the metric mechanically cancels cross-seed
-    volatility the way averaging independent portfolios does, so it runs Sharpe
-    optimistic and MaxDD shallow. `{col_name}_mean` (from _seed_ci_stats, populated
-    whenever make_metrics_table was called with results=) computes the metric on each
-    seed curve separately and averages those instead -- unbiased. Falls back to the
-    plain column when _mean was never computed (results= not passed), so this is a
-    no-op wherever the caller didn't opt in to per-seed stats.
-    """
-    mean_col = f"{col_name}_mean"
-    if mean_col in df.columns and df[mean_col].notna().any():
-        return mean_col
-    return col_name
-
-
-def _lookup(metrics_df, agg, w, ds, algo, col_name):
-    if metrics_df is not None:
-        try:
-            col = _preferred_col(metrics_df, col_name)
-            return float(metrics_df.loc[(w, ds, algo), col])
-        except KeyError:
-            pass
-    if agg and w in agg and ds in agg[w] and algo in agg[w][ds]:
-        ec = agg[w][ds][algo]["mean"]
-        return compute_metrics(ec).get(col_name, np.nan)
-    return np.nan
-
-
-def _fmt(v):
-    try:
-        f = float(v)
-        return round(f, 3) if not np.isnan(f) else np.nan
-    except (TypeError, ValueError):
-        return np.nan
-
-
-def _safe_diff(a, b):
-    try:
-        fa, fb = float(a), float(b)
-        if np.isnan(fa) or np.isnan(fb):
-            return np.nan
-        return fa - fb
-    except (TypeError, ValueError):
-        return np.nan
-
-
-def _pos(v):
-    try:
-        return not np.isnan(float(v)) and float(v) > 0
-    except (TypeError, ValueError):
-        return False
-
-
-def _known(v):
-    try:
-        return not np.isnan(float(v))
-    except (TypeError, ValueError):
-        return False
-
-
-def _row(id_, hyp, w, comp, delta, verdict):
-    return {
-        "id":         id_,
-        "hypothesis": hyp,
-        "window":     w,
-        "comparison": comp,
-        "Δ_Sharpe":   _fmt(delta) if delta is not None else np.nan,
-        "verdict":    verdict,
-    }

@@ -3,3 +3,11 @@ legacy/
 tables_mv2boll/
 tests/
 __pycache__/
+# Files the notebooks create when FINRL_PATH is this repository
+/data/dow/dow_chlovtd_*
+/results/dow/*
+!/results/dow/experiment_smrsc_trg_v1/
+!/results/dow/experiment_tdf_v1/
+/results/dow/experiment_tdf_v1/*
+!/results/dow/experiment_tdf_v1/schedules/
+/logs/

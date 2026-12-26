@@ -36,24 +36,27 @@ uv sync
 
 `uv sync` downloads the pinned Python 3.12.12 interpreter if it isn't
 already on your machine and installs every dependency from `uv.lock` into a
-local `.venv/`, including `finrl` pinned to the exact git commit this
-project was built against (it predates FinRL's own PyPI releases).
+local `.venv/`, including `finrl` at the exact Git commit used here.
 
 ### Set `FINRL_PATH`
 
-The notebooks read and write all *generated* data, trained models, and
-training logs under `$FINRL_PATH`, not inside this repository — only the
-small raw OHLCV panel in `data/` is committed here. Point it at wherever you
-want that (potentially large) storage to live:
+The notebooks keep the datasets, trained models, training logs and saved
+runs under `$FINRL_PATH`. Result tables and figures go to `tables_mv2boll/`
+and `imgs/` in this repository.
+
+**To reproduce the results from the trained models,** use the repository
+itself. The prices, the models and the random dates are already in the
+right folders:
 
 ```bash
-export FINRL_PATH=/path/to/your/storage/
+export FINRL_PATH=$PWD
 ```
 
-Add this to your shell profile so it's set for every session. Running
-`dow_1_data.ipynb` creates `$FINRL_PATH/data/dow/`; running
-`dow_2_train.ipynb` creates `$FINRL_PATH/models/dow/` and
-`$FINRL_PATH/logs/dow/`.
+**To train new models,** use another folder and copy `data/` and `results/`
+into it. Otherwise training replaces the models of the paper.
+
+Set the variable in every session, or add it to your shell profile with the
+full path.
 
 ### Run Jupyter
 
@@ -78,75 +81,96 @@ uv run python -c "import torch; print(torch.cuda.is_available())"
 ```
 
 Without a GPU, lower `N_WORKERS` and change `device` to `"cpu"` in the
-training cells. Backtesting and figure generation (`dow_3`, `dow_6`) don't
-need a GPU.
+training cells. Evaluation and figures do not need a GPU.
 
 ## Repository layout
 
-A fresh clone contains:
+- `dow_1_data.ipynb` … `dow_7_trading_date_fraction.ipynb`: the experiments, in order
+- `utils/`: data preparation, training, evaluation, statistics and figures
+- `tests/`: tests, including a check that recomputes the published numbers
+- `data/dow/dow_chovtd_2009-01-01_to_2026-01-01.csv`: the daily prices used in the paper (30 stocks, 2 January 2009 to 31 December 2025, from Yahoo Finance). `dow_1_data.ipynb` builds the 11 datasets from this file
+- `tables_mv2boll/trading_date_fraction/v1/`: results of the trading-date fraction experiment
+- `supplementary/`: Supplementary Tables S1 and S2 of the paper
+- `tdf_explorer/`: browser view of the trading-date fraction results (`uv run --frozen python -m tdf_explorer.server`)
 
-- `dow_1_data.ipynb` … `dow_6_figures.ipynb` — the numbered pipeline, described below
-- `utils/` — the shared pipeline code the notebooks import: config, data/env helpers, training workers, figure and statistics generation
-- `data/` — the raw OHLCV panel; every derived dataset is generated locally under `$FINRL_PATH`, not committed
-- `supplementary/` — result tables referenced from the paper's supplementary material
+### Trained models
 
-Running the notebooks creates further local, untracked directories:
-`imgs/` and `tables_mv2boll/` for generated figures and result tables. A
-`legacy/` folder (superseded notebooks and scripts, kept only for
-provenance) and a `tests/` folder also exist in development but are not
-part of the published repository.
+`models/dow/` holds the 675 models of the paper (1.3 GB), saved with Stable-Baselines3: 15 combinations of dataset and training dates, 3 windows, 3 algorithms and 5 seeds. Each model has a second file, `*_vecnorm.pkl`, with its input normalization.
+
+| Folder | Models |
+|---|---|
+| `experiment_1/` | Trained daily and on trigger dates (495) |
+| `experiment_smrsc_hybrid_v1/` | Indicators & triggers, trained on random dates (90) |
+| `experiment_smrsc_trg_v1/` | Triggers, trained on random dates (90) |
+
+The date in a file name is the end of the training period: `2020-02-01` for W1, `2021-12-01` for W2 and `2024-12-01` for W3.
+
+`results/dow/experiment_smrsc_trg_v1/schedules/` holds the random dates: the test-period files and `schedule_manifest.csv`, which lists every selected date. `results/dow/experiment_tdf_v1/schedules/` holds the dates of the trading-date fraction experiment.
+
+### Not in the repository
+
+Results by run and by seed are not stored in Git. The notebooks and commands below create them in `$FINRL_PATH`, `tables_mv2boll/` and `imgs/`. Three inputs are neither in Git nor created by this code:
+
+| File | Needed by |
+|---|---|
+| Training-period files of the random dates | training new random-date models in `dow_5` |
+| `tables_mv2boll/exposure_dd_ee_rr_dr_seedlevel.csv` | `valuation_reconcile exposure` |
+| `tables_mv2boll/trading_date_fraction/v1/tdf_valuation_changes_w3.csv` | the last table in `dow_7` |
+
+## Names in the code and in the paper
+
+File names of models and results contain short codes, so the codes are kept in the code.
+
+| Code | Paper |
+|---|---|
+| `all` | Daily benchmark |
+| `mv2`, `boll` | Indicators (Indicator Baseline), moving-average and Bollinger rule |
+| `mvx2`, `bollx`; `hybrid`, `full` | Indicators & triggers |
+| `mvx2_trg`, `bollx_trg`; `binary` | Triggers |
+| prefix `flt_`; `treatment`; `selected dates`, `trigger`, `crossover` | Trigger dates |
+| `placebo`, `smrsc`; `control` | Random dates |
+| `w1`, `w4`, `w3` | W1 (2020), W2 (2022), W3 (2025) |
+| `DD`, `DE`, `ED`, `EE`, `DR`, `RD`, `RR` | Training schedule, then trading schedule: D daily, E trigger, R random |
+| `daily hybrid`, `scheduler hybrid`, `scheduler binary state` | Indicators & triggers DD; Indicators & triggers EE; Triggers EE |
+| `D·I`; `D·C`, `E·C`, `R·C` (`dow_7`) | Indicators trained daily; Indicators & triggers trained daily, on trigger dates and on random dates |
+
+`w2`, `circshift` and the other datasets in `utils/config.py` belong to earlier experiments that are not in the paper.
 
 ## Notebooks
 
-### `dow_1_data.ipynb` — Dataset Creation
-Downloads Dow Jones 30 daily OHLCV data (`YahooDownloader`), computes
-technical indicators and encoded triggers (`FeatureEngineer`),
-and exports every representation and trading-date variant used downstream:
-the full indicator set, the trigger-only columns (code suffix `_trg`),
-and date-filtered (`flt_`) versions restricted to trigger dates.
+Run them in this order. Notebook 4 reads the results of notebooks 3 and 5. To use the trained models, skip `dow_2_train` and follow the instructions at the top of `dow_5_controls`.
 
-### `dow_2_train.ipynb` — Training
-Loads the walk-forward window data, builds the Stable-Baselines3
-A2C/PPO/SAC training jobs for every dataset × window × seed combination,
-and dispatches them across parallel GPU workers with resume-on-restart
-(jobs whose model file already exists are skipped).
+| Notebook | Content | Writes |
+|---|---|---|
+| `dow_1_data` | Reads the prices and builds the 11 datasets | `$FINRL_PATH/data/dow/` |
+| `dow_2_train` | Trains on daily and on trigger dates. Select the datasets and windows first (see the notebook) | `$FINRL_PATH/models/dow/experiment_1/` |
+| `dow_3_backtest` | Evaluates DD and EE, the financial benchmarks and input retention | `metrics_seeds_table.csv`, `metrics_table.csv`, `w1/`, `w4/`, `w3/` |
+| `dow_5_controls` | Trains and evaluates on random dates (RR). Run once per representation | `experiment_smrsc_*_runs/` |
+| `dow_4_ablations` | Evaluates DE, ED, DR and RD, and the daily-trained baselines on trigger and random dates | `2x2/`, `ladder/` |
+| Valuation correction | See below | `valuation_reconcile/v1/` |
+| `dow_6_figures` | Draws the figures on input retention and schedules from the corrected results, with historical labels. The paper repository draws the submission figures with `docs/analysis/kbs_figures.py` | `imgs/mv2boll/descriptive/corrected_valuation/` |
+| `dow_7_trading_date_fraction` | Shows the results for 10–80% of the trading dates. Run the two sweeps below first | |
 
-### `dow_3_backtest.ipynb` — Walk-Forward Backtest
-Loads the trained models and their saved `VecNormalize` statistics, runs
-inference across all seeds, aggregates to mean ± std equity curves, and
-builds the financial benchmarks (DJIA, mean-variance optimization, S&P 500,
-equal-weight Dow 30 buy-and-hold). Produces the metrics tables, comparison
-plots, and a per-trade interpretability view of where an agent actually
-trades.
+### Valuation correction
 
-### `dow_4_ablations.ipynb` — Schedule-Component Ablations and Daily-Baseline Schedule Tests
-Separates the two things a trigger schedule changes — which dates are used
-for *training* versus which dates the agent may *trade* on — into a 2×2
-grid (daily/trigger training × daily/trigger trading), repeats the same
-grid against the random-date control, and runs a daily-trained-vs-schedule-trained
-ladder. Also includes a cross-distribution generalization check: evaluating
-each model on the trading dates it was *not* trained for.
+Notebooks 3 to 5 merge the first two trading steps when they value trading on trigger or random dates, and in RD. Returns are not affected. Trades, Sharpe ratio and drawdown are. The following commands run the saved models again with the corrected valuation. The paper reports the corrected results.
 
-### `dow_5_controls.ipynb` — Date Controls
-Builds and evaluates the two placebo controls for each trigger
-schedule: a random-date trigger-panel placebo (assigns the schedule to the
-same number of randomly selected real market dates) and a circular-shift
-placebo (translates the whole schedule by a random offset, preserving its
-inter-event gaps). Both retrain a fresh policy rather than re-evaluating an
-existing one.
+```bash
+uv run --frozen python -m utils.valuation_reconcile run      # run the saved models
+uv run --frozen python -m utils.valuation_reconcile check    # compare the original valuation with notebooks 3 to 5
+uv run --frozen python -m utils.valuation_reconcile build    # write the corrected results
+uv run --frozen python -m utils.valuation_reconcile figures  # draw the figures (also done by dow_6)
+uv run --frozen python -m utils.valuation_reconcile exposure # invested share, costs and market beta
+```
 
-### `dow_6_figures.ipynb` — Figures
-Regenerates the descriptive and inferential figures from the exported
-result CSVs: the input-retention and performance-vs-benchmark descriptive
-figures, the random-vs-trigger and random-vs-daily seed-paired
-comparisons, and the schedule-component heatmap. `utils/descriptive_figures.py`
-is the shared plotting implementation.
+### Trading-date fraction
 
-The notebook retains historical labels. The paper repository renders the
-submission figures from the corrected exports with `docs/analysis/kbs_figures.py`.
+`utils/tdf_sweep.py` and `utils/tdf_benchmark.py` run the saved models on 20 sets of random dates per setting and write `tdf_runs.csv` and `tdf_runs_benchmark.csv`, which `dow_7` and `tdf_explorer/` read. Both files describe their commands at the top. `utils/trading_date_fraction.py` holds the schedules, the evaluation and the statistics (functions `analyse` and `write_tables`; it has no command). It has not changed since the main analysis was fixed (Git tag `tdf-v1-freeze`).
 
-### `dow_7_trading_date_fraction.ipynb` — Trading frequency
-Replays saved policies on common trading dates without retraining. Figure 4
-uses daily trading and 20 random calendars at each of 10%, 20%, 40%, 60%
-and 80% of eligible dates. Compare training schedules at the same frequency
-and on the same calendars.
+## Tests
+
+```bash
+uv run --frozen --with pytest python -m pytest tests
+```
+
+`tests/test_published_numbers.py` recomputes the values behind the figures on input retention, schedules and the daily benchmark, and the trading-date fraction results, from the saved results. Tests whose result files are missing are skipped.

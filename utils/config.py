@@ -1,41 +1,15 @@
 # ---------------------------------------------------------------------------
-# Dow Jones 30 stock universe — research list (training start: 2009-01-01)
+# The 30 Dow Jones stocks used in the paper, with complete prices from 2009-01-01
 #
-# Decision (PAL consensus GPT-5 8.5/10, Gemini 9/10, Grok-4 9/10):
-#   Start from 2009, aligned with FinRL/ESWA standard. The research question
-#   is about STATE REPRESENTATIONS, not training period. 11-16 years of data
-#   is ample; test windows (COVID 2020, bear 2022) already validate crisis
-#   robustness. Starting from 2005 adds complexity without adding signal.
-#
-# DJIA composition changes 2005-2026 (for paper documentation):
-#   2008-09-22  KFT  in, AIG  out (crisis)
-#   2009-06-08  TRV+CSCO in, GM+C out (bankruptcy)
-#   2012-09-24  UNH  in, KFT  out
-#   2013-09-23  GS+NKE+V in, AA+BAC+HPQ out   ← V (Visa) joins DJIA
-#   2015-03-19  AAPL in, T   out
-#   2018-06-26  WBA  in, GE  out               ← GE leaves; WBA joins
-#   2019-04-02  DOW  in, DWDP out (spin-off)
-#   2020-08-31  AMGN+HON+CRM in, XOM+PFE+RTX out
-#   2024-02-26  AMZN in, WBA out               ← AMZN literally replaces WBA
-#   2024-11-08  NVDA+SHW in, INTC+DOW out      ← NVDA literally replaces DOW
-#
-# Two tickers in FinRL's default list have NO yfinance data from 2009-01-01:
-#   - WBA (Walgreens Boots Alliance): ticker created Dec 2014 → NaN 2009-2013
-#   - DOW (Dow Inc.):                 spin-off April 2019     → NaN 2009-2018
-#   V (Visa, IPO March 2008) is fine from 2009 ✓
-#
-# Replacements — full-period continuous series, no splicing:
-#   Position 26:  WBA → AMZN  (Amazon literally replaced WBA in DJIA Feb 2024)
-#   Position 29:  DOW → NVDA  (Nvidia literally replaced DOW in DJIA Nov 2024)
-#
-# Splicing (e.g., WBA 2014+ | AMZN before) was explicitly rejected: technical
-# indicators (SMA, MACD, RSI) generate invalid signals at the splice boundary,
-# corrupting the state representation under study. Full replacement is cleaner.
-#
-# INTC (Intel) kept: in DJIA until Nov 2024, full data from 2009.
+# Two stocks in FinRL's default list have no prices from 2009 and are replaced by the
+# stocks that later took their place in the index:
+#   WBA (listed December 2014) -> AMZN (replaced WBA in February 2024)
+#   DOW (spun off April 2019)  -> NVDA (replaced DOW in November 2024)
+# Each series is used in full. Joining two stocks would create false indicator values and
+# crossovers at the join.
 # ---------------------------------------------------------------------------
 
-# PRIMARY research list — 30 stocks, clean data from 2009-01-01
+# Stock list used in the paper
 # Use: df = YahooDownloader(..., ticker_list=DOW_30_TICKER).fetch_data()
 DOW_30_TICKER = [
     "AXP",  "AMGN", "AAPL", "BA",   "CAT",  "CSCO", "CVX",  "GS",
@@ -74,7 +48,8 @@ SEEDS = [42, 123, 456, 789, 1234]    # 5 seeds per run
 FULL_DATE = "2009-01-01_to_2026-01-01"
 
 # ---------------------------------------------------------------------------
-# Walk-forward windows — train ends 1 month before test (purge embargo)
+# Evaluation windows. Training ends one month before the test period.
+# Paper names: w1 = W1 (2020), w4 = W2 (2022), w3 = W3 (2025). w2 is not used in the paper.
 # ---------------------------------------------------------------------------
 WINDOWS: dict[str, dict[str, tuple[str, str]]] = {
     "w1": {
@@ -188,7 +163,7 @@ INDICATORS_BOLLMVX2 = [
 
 
 
-# Phase 2 — Advanced Trigger: Triple EMA Cross (3MVX)
+# Not used in the paper: triple EMA crossover (3MVX)
 # EMA-5 crosses EMA-10 while EMA-10 > EMA-50
 # Compound flag (ema_xu_5_10_50 / ema_xd_5_10_50) computed post-FeatureEngineer
 INDICATORS_3MVX1 = [
@@ -213,7 +188,7 @@ INDICATORS_3MVX2 = [
 
 
 
-# Phase 2 — Advanced Trigger: Bollinger Bands + RSI gate (BOLLRSIX)
+# Not used in the paper: Bollinger bands with RSI (BOLLRSIX)
 # Lower band touch + RSI < 35 → long signal
 # Upper band touch + RSI > 65 → short signal
 # Compound flags (bb_xrsi_long / bb_rsi_short) computed post-FeatureEngineer
